@@ -1,67 +1,66 @@
 ---
-title: Create
+title: Create a BioModel
+sidebar_label: Create
 ---
 
-
 import config from '@generated/docusaurus.config'
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import blankDemo from '@site/static/img/tutorials/biomodel/create/blank-en.gif'
+import templateDemo from '@site/static/img/tutorials/biomodel/create/import-template-en.gif'
+import publicModelDemo from '@site/static/img/tutorials/biomodel/create/clone-public-model-en.gif'
+import projectDemo from '@site/static/img/tutorials/biomodel/create/with-project-en.gif'
+import publicProjectDemo from '@site/static/img/tutorials/biomodel/create/clone-public-project-en.gif'
+import LegacyGuideFragment from '@site/src/components/Tutorials/LegacyGuideFragment'
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment'
 
+<LegacyGuideFragment guide="Create" />
 
-BioModel is where you build your own biochemical models.
+<PreviewFragment />
 
+You can create a BioModel from the **BioModels** list or create one when you start a Project. In both cases, you will find the draft under **BioModels → Personal**. To filter or group models in this list, see [Manage your BioModels](./Manage.mdx).
 
-There are several ways to create a BioModel:
- {/* (choose one of the six methods below) */}
+## Create a model from the BioModels list
 
-## <a id="way_1"></a>1. Create from Blank
+### <a id="way_1"></a>Start with a blank model {#1-create-from-blank}
 
-Create an empty BioModel, edit  and save it to take effect.
-- Add new Components.
-- Add new Parameters.
-- Add new Processes (in the Matrix).
+1. Open **BioModels → Personal** and click **+ New**.
+2. Enter a model name, such as `Blank Model`, leave the template file field empty, and click **Submit**.
+3. Click the new model's name and open **Detail**. Edit the default components and parameters, add processes to the matrix, then click **Parse** to validate and save your work. [Edit a BioModel](./Edit/Detail.mdx)
 
+<img className={styles.demo} src={blankDemo} width={1488} height={930} loading="lazy" alt="Create a BioModel without a template and find the new draft in the Personal list" />
 
-  <br />
-  <div align="center" style={{marginTop: "0vh"}}>
-    <img src={config.customFields.imgUrlBioModel_1} width="80%"/>
-  </div>
+### <a id="way_3"></a>Import an Excel template {#3-import-from-a-template}
 
+1. Download and fill in the <a href={config.customFields.urlDownloadUrlplateBioModel} download>BioModel Excel template</a>. The template file field in the **+ New** form also has a download button.
+2. Open **BioModels → Personal**, click **+ New**, enter a name, and select your completed `.xlsx` workbook in the BioModel template file field.
+3. Click **Submit**. Open the new model from the Personal list (`ASM1_Example` in the demonstration) to check its components, parameters, and process matrix.
 
+<img className={styles.demo} src={templateDemo} width={1488} height={930} loading="lazy" alt="Select ASM1.xlsx, submit the workbook, and find the imported BioModel in the Personal list" />
 
-## <a id="way_2"></a>2. Create Along with a New Project
+### <a id="way_4"></a>Clone a public BioModel {#4-create-by-cloning-from-the-public-biomodel-repository}
 
-If you do not specify a BioModel when creating a new Project, an empty BioModel will be created automatically.
+Open **BioModels → Public** and click **Clone to Personals** at the right of the model's row. Keep the suggested name or enter an unused name and click **Submit**. For example, cloning `ASM1` creates `ASM1_clone` under **BioModels → Personal** when you accept the suggested name.
 
-## <a id="way_3"></a>3. Import from a Template
+<img className={styles.demo} src={publicModelDemo} width={1488} height={930} loading="lazy" alt="Clone ASM1 from the Public BioModels list and open the Personal list to find ASM1_clone" />
 
+## Create a BioModel with a Project
 
-Import a BioModel from a template: <a href={config.customFields.urlDownloadUrlplateBioModel} target="_self" download>BioModel template xlsx file</a>
+### <a id="way_2"></a>Create a model with a new Project {#2-create-along-with-a-new-project}
 
+In **Projects → Personal**, click **+ New**, enter a project name, leave the **BioModel** field empty, and click **Submit**. SIMPO creates a default BioModel draft and links it to the project. For example, creating `Tutorial Project` adds `Tutorial Project@BioModel` to **BioModels → Personal**. If that model name is taken, SIMPO appends `_1`, `_2`, and so on until it finds an available name.
 
-  <div align="center" style={{marginTop: "0vh"}}>
-    <img src={config.customFields.imgUrlBioModel_2} width="80%"/>
-  </div>
+If you select an existing BioModel in the form, the new project uses that model.
 
+<img className={styles.demo} src={projectDemo} width={1488} height={930} loading="lazy" alt="Leave BioModel empty when creating a project, then find its automatically created BioModel draft" />
 
-## <a id="way_4"></a>4. Create by Cloning from the Public BioModel Repository
+### <a id="way_5"></a>Clone a public Project and its model {#5-create-by-cloning-from-the-public-project-repository}
 
-Clone a BioModel from the public BioModel repository.
+1. Open **Projects → Public** and click **Clone to Personals** at the right of the project you want to copy.
+2. Choose a name that is available in all three of your Personal lists. The new Project, BioModel, and DataSet will share it.
+3. Click **Submit**. SIMPO links the new project to the copied BioModel and DataSet. For example, if you name the project copy `BSM1_clone`, look for `BSM1_clone` under **BioModels → Personal** as well.
 
-  <div align="center" style={{marginTop: "0vh"}}>
-    <img src={config.customFields.imgUrlBioModel_3} width="80%"/>
-  </div>
+<img className={styles.demo} src={publicProjectDemo} width={1488} height={930} loading="lazy" alt="Clone the public BSM1 project and find its BioModel under the same name, BSM1_clone" />
 
+{/* ## <a id="way_6"></a>6. Create from a Paper Using AI
 
-## <a id="way_5"></a>5. Create by Cloning from the Public Project Repository
-
-When you clone a Project from the public Project repository, its corresponding BioModel is cloned as well.
-
-
-  <div align="center" style={{marginTop: "0vh"}}>
-    <img src={config.customFields.imgUrlBioModel_4} width="80%"/>
-  </div>
-
-
-## <a id="way_6"></a>6. Create from a Paper Using AI
-
-
-Select an AI model and upload the PDF of an SCI paper. The AI will attempt to parse the paper and generate a BioModel.
+Select an AI model and upload the PDF of an SCI paper. The AI will attempt to parse the paper and generate a BioModel. */}

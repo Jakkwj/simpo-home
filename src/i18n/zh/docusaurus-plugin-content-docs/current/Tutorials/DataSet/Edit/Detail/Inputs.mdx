@@ -1,0 +1,38 @@
+---
+title: 进水、流量与连接
+---
+
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import inputsDemo from '@site/static/img/tutorials/dataset/inputs-zh.gif'
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment'
+
+<PreviewFragment />
+
+同一条进水管在数据集中对应三项数据。**入流**记录各指标的浓度，**流量**记录输送量，**连接**把来源、流量和去向关联起来。以进水进入反应池为例，可以使用入流 `Influent`、流量 `Qin` 和池体 `Tank1`。
+
+## 进水与实测序列 {#inflows-和测量数据}
+
+Inflow 时间序列第一列为 `Time`，后续列为 Target 数值。Time 不能为空、不能
+为负数或重复。支持添加、复制、删除、排序、Step Add，以及 CSV 导入/导出。
+
+打开**列表 → 入流**，点击入流名称，填写起始时间和各指标的浓度。已有池体观测时，在相应池体的**实测 / Measured** 视图中填写采样时间和指标值，供项目比较模拟结果。
+
+<img className={styles.demo} src={inputsDemo} width={1488} height={930} loading="lazy" alt="打开入流 I1，将首行 COD 从 420 改为 450 mg/L" />
+
+## 流量 {#flows}
+
+Flow 表为每条命名输入保存时间和数值。例如 BSM1 的内回流 `Q_a` 用 m³/d，KLaPump 的 `KLa_5` 用 d⁻¹，即使时间轴显示小时也一样。可用 Step Add、行编辑或 CSV 维护数据。
+
+**闭环怎么填？** 保留名称及其管线连接，在第 0 时刻填写有效数值，例如 0。此后若只需一个恒定占位值，后续数值可以留空。启用 Controller 时，每个内部计算步都用执行器的实际输出覆盖该操纵量。DataSet 的 Flow 图展示配置输入，运行时的实际值见计算结果中的控制器或运行时输入记录。移除控制回路后，应把该列及 Project 中相应的初始流量设成希望执行的开环值。
+
+## 连接 {#connections}
+
+Connections 包含 `From`、`Flow` 和 `Into`：
+
+- `From`：Tank、Point Settling 的 `Outlet`/`Blanket`、Inflow 或 Pump。
+- `Into`：Tank、`Outflow` 或 `Wasted`。
+- Pump 只能连接到 CSTR Tank。
+
+保存前请在 Flowchart 中检查方向和连接端点。
+
+在**列表 → 连接**中，检查这条进水管的 `From=Influent`、`Flow=Qin`、`Into=Tank1`。回到流程图确认箭头指向 Tank1，再检查回流、出水及排泥的去向。

@@ -1,0 +1,30 @@
+---
+title: 版本
+---
+
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import publishDemo from '@site/static/img/tutorials/project/publish-zh.gif'
+import versionDemo from '@site/static/img/tutorials/project/version-zh.gif'
+
+## 发布当前项目 {#publish}
+
+1. 在个人草稿中点击**详情 → 解析保存**，完成要保留的计算。发布需要已有计算结果；如果关联草稿已更改，或某项已有结果标为需要重算，请先更新相应结果。
+2. 打开**版本 → 发布 / Release**。核对下一个版本号，选择**私有 / Private** 或**公开 / Public**，填写本次变更说明并点击**提交**。
+3. 打开新发布的版本，到**资料**核对对应的模型和数据集版本。项目发布时会固定引用的两个输入版本；输入仍为草稿时，系统会复用符合条件且内容相同的已发布版本，或创建新的输入版本。项目快照同时包含求解配置和已保存结果。
+
+<img className={styles.demo} src={publishDemo} width={1488} height={930} loading="lazy" alt="填写发布说明并将项目发布为 v2" />
+
+有两个及以上版本时可以**排序**；点击**打印**可打印版本历史或保存为 PDF。
+
+## 设置版本使用权限 {#sharing}
+
+打开该版本的菜单，选择**隐私 / Privacy**。设为**公开**时，项目和它引用的两个输入版本都会公开、允许分享并允许克隆。确认前应核对关联资源名和版本。
+
+设为**私有**时，打开**允许分享**可使用共享链接；如需让接收者创建可编辑的副本，还要打开**允许克隆**。启用**同步权限**会把项目的私有、分享和克隆设置一并应用到引用的模型和数据集版本。若其他公开项目仍使用其中某个输入版本，可关闭「同步权限」以保留输入原有权限。保存后再复制分享链接。
+
+<img className={styles.demo} src={versionDemo} width={1488} height={930} loading="lazy" alt="查看项目 v1 的可见性，以及私有设置下的同步权限开关" />
+
+## 恢复或移除单个版本 {#restore}
+
+- 在版本条目的菜单中点击**同步 / Sync**，核对版本号并确认。系统将该版求解配置、结果和所引用的输入恢复到项目草稿。恢复后，草稿可能引用已发布的输入，继续编辑前先到「资料」核对。
+- 在该条目的菜单中点**删除**，只移除选中的项目版本。需要删除整个项目及全部版本时，请到[个人列表](../Manage.mdx#row-menu)操作。

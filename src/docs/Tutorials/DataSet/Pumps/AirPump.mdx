@@ -1,0 +1,42 @@
+---
+title: Set up an AirPump
+sidebar_label: AirPump
+description: Supply airflow, fit a diffuser SOTE curve and configure the receiving CSTR.
+---
+
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment'
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import pumpsDemo from '@site/static/img/tutorials/dataset/pumps-en.gif'
+
+<PreviewFragment />
+
+Use an **AirPump** when your operating data give the volume of air sent to a tank. SIMPO calculates oxygen transfer using the pump's diffuser performance curve and the receiving CSTR's aeration settings.
+
+Choose **Add → New Pump → AirPump** on the flowchart. Connect a named Flow such as `Qair` from the pump to the receiving CSTR. Enter the airflow values in m³/d. Open the pump details to enter the coefficients below, then click **Apply**. [Create the pump and its connection](../Pumps.mdx#connect)
+
+## AirPump fields and the SOTE curve {#airpump}
+
+Standard oxygen transfer efficiency (SOTE) is the fraction of oxygen in the supplied air that transfers to clean water under standard conditions. It depends on **airflow through one diffuser** and **diffuser submergence**. Enter the manufacturer's fitted coefficients if supplied. If you have efficiency measurements at different operating points, fit the curve in Dash.
+
+| Field | Meaning and entry |
+| --- | --- |
+| `SOTEa` | Efficiency coefficient a. At an airflow of 1 m³/h per diffuser and a depth of 1 m, a equals the efficiency as a fraction. Enter `0.05` for 5%. |
+| `SOTEb` | Airflow exponent b. At a fixed depth, doubling the flow per diffuser multiplies efficiency by $2^{-b}$. |
+| `SOTEc` | Depth exponent c. At a fixed flow per diffuser, doubling the depth multiplies efficiency by $2^c$. |
+| `θ` | Positive, dimensionless temperature factor. A new AirPump starts at `1.024` and uses a fixed reference temperature of 20 °C. Each 1 °C increase in tank temperature multiplies KLa by θ. Enter `1` to disable this correction. |
+
+A new AirPump starts with a, b and c set to `1, 0, 0`, giving 100% SOTE at every operating point. For a plant model, enter the coefficients for the installed diffusers. In the [receiving CSTR](../Tanks/CSTR.mdx), enter the number of operating diffusers $N$ and the submergence $H$ in metres. Both must be positive for the air to transfer oxygen. The α factor adjusts the clean-water transfer coefficient for process water. The β factor adjusts oxygen saturation for the Freshwater model. Set the tank water temperature as `T` in **Environment**. A tank without a temperature series uses 20 °C. [Water temperature and oxygen saturation](../Edit/Detail/Environment.mdx)
+
+**Try fitting a curve.** Open **Fit SOTE curve** in the AirPump details. Enter one test point per row, with positive values in all three columns and at least three complete rows. The data below are for practice. For a plant model, enter or import the device's test data from CSV. Vary the airflow and the depth independently so the data distinguish the two exponents.
+
+| Qd, airflow per diffuser (m³/h) | Diffuser Depth (m) | SOTE (%) |
+| ---: | ---: | ---: |
+| 1 | 2 | 10 |
+| 4 | 2 | 5 |
+| 4 | 4 | 10 |
+
+Run the fit using the button at the upper right of the curve dialog. It fills the three fields in the pump details. Select **Apply**. These example points give approximately `0.05, 0.5, 1`. **Enter 10 for 10% in the fitting table**. SIMPO converts it to 0.10 internally. Suppose the Flow supplies 9,600 m³/d to 100 diffusers sharing the air equally. Each receives $Q_d=9600/(24\times100)=4$ m³/h. At a depth of 4 m, $\mathrm{SOTE}=aQ_d^{-b}H^c=0.05\times4^{-0.5}\times4=0.10$, matching the final test point.
+
+The recording changes `SOTEa` on P1 to 0.035, applies the change, and opens P1 again to verify it. For your own diffusers, use the coefficients for their measured curve.
+
+<img className={styles.demo} src={pumpsDemo} width={1488} height={930} loading="lazy" alt="Open AirPump P1, set SOTEa to 0.035 and reopen its settings to check the value" />

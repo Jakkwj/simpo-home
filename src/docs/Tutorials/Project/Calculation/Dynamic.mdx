@@ -1,0 +1,56 @@
+---
+title: Dynamic input interpolation
+sidebar_label: Dynamic inputs
+---
+
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment'
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import inputDemo from '@site/static/img/tutorials/project/dynamic-inputs-en.gif'
+
+<PreviewFragment />
+
+In **Calculation → Console**, choose **Dynamic** or **Steady-State Dynamic**. Then set **Dynamic Input Interpolation Method** for values between time points.
+
+<img className={styles.demo} src={inputDemo} width={1488} height={930} loading="lazy" alt="Choose Linear for dynamic input interpolation in Console" />
+
+## Dynamic Input Interpolation {#dynamic-input-interpolation}
+
+`dynamic_input_interpolation_method` controls how dynamic `Flow`, `Inflow`, and
+`Environment` inputs are evaluated between recorded input times. It does not
+compress a time series into a steady-state value:
+
+| Method | Dynamic boundary signal |
+| --- | --- |
+| `previous` | Zero-order hold: the latest value remains constant until the next input event. |
+| `linear` | Linear interpolation between adjacent input events; the final value is held after the last event. |
+
+For example, if an input concentration is `10 mg/L` at `0 h` and `20 mg/L` at
+`2 h`, `previous` supplies `10 mg/L` during the interval, while `linear`
+supplies `15 mg/L` at `1 h`. The same interpolation choice is applied to
+dynamic `Flow` values and each Tank's temperature. Choose `previous` for stepwise/event inputs and `linear`
+when the measurements represent a continuously varying signal.
+
+Temperature interpolation uses each column's own valid samples; another Tank's
+timestamps do not change its trend. Integration steps stop at Flow, Inflow, and
+temperature input events before continuing with the updated values. These input
+events remain protected from `resolution_rate` downsampling even when result
+output is sparse. Temperature-dependent Rate and aeration calculations currently
+use Forward Euler.
+
+The Dashboard exposes this setting separately from
+`steady_state_input_average_method`:
+
+- Dynamic calculations use `dynamic_input_interpolation_method`; the steady-
+  state averaging choice is ignored.
+- Steady-State calculations use `steady_state_input_average_method` to reduce
+  the input series; the dynamic interpolation choice is ignored.
+- Steady-State Dynamic calculations use the steady-state averaging method for
+  initialization, then the dynamic interpolation method when the original time
+  series resumes.
+
+The dynamic interpolation methods are `previous` and `linear`. The steady-state
+average methods are `previous`, `linear`, and `arithmetic`; see [Steady-state inputs and convergence](./SteadyState.mdx) for their formulas and flow-weighting rules. The API field is
+`dynamicInputInterpolationMethod`. The older `inputInterpolation` field remains
+accepted for backward compatibility, but new integrations should use the
+explicit name. Neither setting affects `Measured` observations or the
+independent interpolation selected for `Solution.Constraint`.

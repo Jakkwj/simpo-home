@@ -1,0 +1,42 @@
+---
+title: AirPump 曝气泵
+sidebar_label: AirPump
+description: 输入曝气风量，设置曝气器 SOTE 曲线和接收 CSTR 的传氧参数。
+---
+
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment'
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import pumpsDemo from '@site/static/img/tutorials/dataset/pumps-zh.gif'
+
+<PreviewFragment />
+
+现场有送入池体的**空气体积流量**时，选择 AirPump。SIMPO 根据泵的曝气器效率曲线和接收 CSTR 的曝气设置计算传氧。
+
+在流程图中选择**添加 → 新建泵 → AirPump**。从泵向接收 CSTR 连接一条命名流量，例如 `Qair`，风量数值用 m³/d。进入泵详情填写下列系数，点击**应用**。[创建泵和连接的完整步骤](../Pumps.mdx#connect)
+
+## AirPump 字段与 SOTE 拟合 {#airpump}
+
+SOTE 是标准条件下，送入空气中的氧转移到清水的比例。它随**单个曝气器的风量**和**浸没深度**而变。厂商提供现成的拟合系数时可直接输入；提供不同工况的效率表时可在 Dash 中拟合。
+
+| 字段 | 含义和填法 |
+| --- | --- |
+| `SOTEa` | 效率曲线的系数 a。单个曝气器风量为 1 m³/h、深度为 1 m 时的效率，按小数填写，如 5% 填 `0.05`。 |
+| `SOTEb` | 风量指数 b。深度固定时，单个曝气器风量加倍，效率乘以 $2^{-b}$。 |
+| `SOTEc` | 深度指数 c。单个曝气器风量固定时，深度加倍，效率乘以 $2^c$。 |
+| `θ` | 传氧系数的水温修正因子，填正数，无单位。新建 AirPump 预填 `1.024`。以 20 °C 为固定参考温度，每升高 1 °C，KLa 乘以一次 θ。填 `1` 可关闭这项修正。 |
+
+新建 AirPump 的 a、b、c 初值为 `1, 0, 0`，这会使所有工况的 SOTE 都等于 100%。实际设备应填对应的曲线系数。在[接收 CSTR](../Tanks/CSTR.mdx) 中，填写实际运行的曝气器数量 $N$ 和浸没深度 $H$（m）。两者均大于零时才有空气传氧。α 修正清水与工艺水的传氧系数，β 在淡水饱和模型下修正饱和溶解氧浓度。池内水温由 **Environment** 的 `T` 提供，缺省为 20 °C。[水温和饱和溶解氧的填写方法](../Edit/Detail/Environment.mdx)
+
+**练习一次拟合。** 打开 AirPump 详情的**拟合 SOTE 曲线**。每行填一个试验点，各列都要填正数，至少三行。下面三行是教学用数据，实际使用时可输入或通过 CSV 导入设备试验点。分别改变风量和深度，才能从数据中区分两个指数的影响。
+
+| Qd：单个曝气器风量（m³/h） | Diffuser Depth：浸没深度（m） | SOTE：效率（%） |
+| ---: | ---: | ---: |
+| 1 | 2 | 10 |
+| 4 | 2 | 5 |
+| 4 | 4 | 10 |
+
+点击曲线弹窗右上角的拟合按钮，系数会回填至泵详情，再点击**应用**。本例可得到约 `0.05, 0.5, 1`。**拟合表里 10% 填 10**，SIMPO 在内部换成 0.10。若 Flow 的总风量是 9,600 m³/d，100 个曝气器均匀供气，则 $Q_d=9600/(24\times100)=4$ m³/h。深度 4 m 时，$\mathrm{SOTE}=aQ_d^{-b}H^c=0.05\times4^{-0.5}\times4=0.10$，正好对应最后一个试验点。
+
+下图将 P1 的 `SOTEa` 改为 0.035，应用后重新打开 P1 核对数值。填写实际设备时，应使用该设备所对应的曲线系数。
+
+<img className={styles.demo} src={pumpsDemo} width={1488} height={930} loading="lazy" alt="打开 P1 的 AirPump 设置，将 SOTEa 改为 0.035 后重新打开核对" />

@@ -1,0 +1,31 @@
+---
+title: Version
+---
+
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import versionDemo from '@site/static/img/tutorials/dataset/version-en.gif'
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment'
+
+<PreviewFragment />
+
+Publish a release when you want a Project to keep using a fixed plant configuration while the DataSet draft continues to change. Version numbers identify successive releases of the same DataSet.
+
+## Publish and review a release {#publish-version}
+
+1. Open [Detail](./Detail.mdx), finish the changes and click **Parse**. Return to **Version** and click **Release**.
+2. Check the next number in the dialog, choose **Private** or **Public**, and enter a short description of the change, for example which tank volume or influent series was updated. Click **Submit**.
+3. Open the version number on the timeline to inspect the published DataSet. SIMPO checks for matching saved detail and time, volume and flow units across previous releases. If they match, a new description alone will not produce a new version.
+
+With releases on the timeline, **Print** opens the version history for printing or saving to PDF. With two or more releases, use **Sort** to reverse the order.
+
+<img className={styles.demo} src={versionDemo} width={1488} height={930} loading="lazy" alt="Publish a private DataSet release and check the new entry in the version history" />
+
+## Set who can use a release {#sharing}
+
+Open the release's **⋯ → Privacy**. **Public** makes it available in the public DataSets list. To share a private release by link, keep **Private**, turn on **Is Private Shareable?**, and submit. Turn on **Is Private Cloneable** as well if a signed-in recipient should be able to create an editable copy. Reopen the privacy dialog and click the share icon to copy the link. If a published Project controls these permissions, open that Project version's privacy settings to use **Sync permissions**.
+
+## Restore or delete a version {#restore}
+
+**⋯ → Sync** copies the selected version's inputs and description into the current draft after confirmation. Preserve any draft changes you want to keep by exporting or releasing them first. Project drafts that directly reference the changed DataSet draft are refreshed. Reopen the draft to check the restored layout or input values.
+
+**⋯ → Delete** applies to the selected release. If a Project references it, SIMPO keeps it. Check [Quoted By in Profile](./Profile.mdx#quoted-projects) for the Project and version involved.

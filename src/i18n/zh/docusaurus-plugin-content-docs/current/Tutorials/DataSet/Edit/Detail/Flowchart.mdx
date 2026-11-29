@@ -1,0 +1,56 @@
+---
+title: 流程图、单位与指标
+---
+
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import flowchartDemo from '@site/static/img/tutorials/dataset/flowchart-zh.gif'
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment'
+import targetsDemo from '@site/static/img/tutorials/dataset/targets-zh.gif'
+
+<PreviewFragment />
+
+从**添加**菜单选择池体、泵、入流、出流、排泥或控制器，使用**列表**打开数据表。点击流程图上的设备可查看其参数或时间序列。
+
+在**工具**中，点**适应视图**查看全图，点**网格**切换背景，点**信号**显示或隐藏控制器信号线。**布局**自动排列流程图，**导出**可将当前图保存为 PNG。Ctrl 加滚轮缩放，Shift 加滚轮水平移动，滚轮上下移动。全屏查看后按 Esc 返回。
+
+草稿工具栏中的**撤销**和**重做**可以回退或恢复编辑。拖错设备或连线后，先用 Ctrl+Z 撤销（macOS 用 ⌘Z），再继续编辑。完成后回到详情页顶部点**解析保存**。
+
+<img className={styles.demo} src={flowchartDemo} width={1488} height={930} loading="lazy" alt="从流程图打开列表中的连接，核对来源、流量和去向" />
+
+## 单位 {#unit}
+
+在网页 Flowchart 的 `List` 菜单中打开 `Unit`：
+
+- `Time`：`day`、`hour`、`minute` 或 `second`，只有它可以修改。
+- 体积流量用 **m³/d**，适用于水流和 AirPump 的进气量。
+- `KLa` 用 **d⁻¹**（`/d`）。此项在 Unit 弹窗只读。求解器根据该命名 Flow 是否由 KLaPump 接出识别单位，工作簿的 `Unit` 表无需增加一列。
+- `Volume`：固定为 `m3`。
+- `Area`：固定为 `m2`。
+- `Height`：固定为 `m`。
+- `T`：固定为 `℃`。
+
+修改 Time 后，Tank 测量数据、Environment、Inflows 和 Flows 的时间索引标签会同步更新。
+
+本地 XLSX 的 `Unit` 工作表还支持 `T` 列，位于 `Height` 之后，
+即第六列。第一行填写 `T`，第二行填写 `℃`；也接受 `°C`、`degC`。
+缺少该列时默认使用摄氏度。此单位用于下文的 [Environment](./Environment.mdx) 温度输入。
+
+## 指标 {#targets}
+
+Targets 是测量变量，也是 DataSet 与 BioModel Components 的连接对象，包含
+`Symbol`、`Unit`、`StandardTarget`、`Name` 和 `Description`。
+
+- `Symbol` 和 `Unit` 必填。
+- Symbol 以字母开头，只能使用字母、数字和下划线，不能连续使用下划线。
+- Symbol 必须唯一，不能与 DataSet 中的其他名称或保留字冲突。`Volume` 和 `KLa` 是保留字，匹配时不区分大小写。`KLa_34` 是合法的信号名。
+
+**标准指标**只有两个选项。`COD`、`NH4` 等普通测量指标在这一列留空。测量口径可以填在**描述**中，例如在 `NH4` 行注明“以氮计的氨氮浓度”。
+
+| 标准指标 | 选在哪一行 |
+| --- | --- |
+| 溶解氧（Dissolved Oxygen） | 在测量溶解氧的指标行（例如 `O2`）选择，供 SIMPO 识别曝气计算所用的溶解氧指标。 |
+| 总悬浮固体（Total Suspended Solids） | 在测量总悬浮固体的指标行（例如 `TSS`）选择，供 Takacs 分层沉淀及稳态污泥龄（SRT）计算使用。 |
+
+在草稿的 `O2` 行点击**标准指标**单元格，选择**溶解氧**，再点**设置**。同一数据集中的每个选项最多只能分配给一行。接着打开 `TSS` 行的下拉框，此时只剩**总悬浮固体**可选。
+
+<img className={styles.demo} src={targetsDemo} width={1488} height={930} loading="lazy" alt="为 O2 选择溶解氧，为 TSS 选择总悬浮固体，并核对 COD 和 NH4 的标准指标列为空" />

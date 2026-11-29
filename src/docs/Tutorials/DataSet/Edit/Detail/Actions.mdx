@@ -1,0 +1,34 @@
+---
+title: Save, edit, and export
+---
+
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment'
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import actionsDemo from '@site/static/img/tutorials/dataset/actions-en.gif'
+
+<PreviewFragment />
+
+Use the buttons at the top of the DataSet draft after editing the flowchart or a table. Close the equipment dialog first. If a cell editor offers **Set**, confirm the value there before closing it.
+
+| Detail button | Use it to |
+| --- | --- |
+| **Temp** | Save an incomplete draft and reopen it later. Temporary Save skips full format validation. |
+| **Parse** | Validate and save the DataSet. If validation reports a tank, flow, connection or target, return to that entry, correct it, then run **Parse** again. |
+| **Edit** | Change the DataSet name, source paper or description. Upload an edited XLSX workbook here when you intend to replace the draft's input tables. |
+| **Export** | Download the saved DataSet as an XLSX workbook. To include the changes you just made, save first. |
+
+## Save changes used by Projects {#save-draft}
+
+For example, after changing a reactor volume, select **Parse**. A Project draft that directly references this DataSet draft also receives the saved inputs. Projects tied to an earlier DataSet release keep their selected version. To identify the affected Projects, check [Profile → Quoted By](../Profile.mdx#quoted-projects).
+
+In the example, **Undo** and **Redo** reverse and restore the volume change on the draft before **Temp** saves it. Reopen the tank to check the stored value.
+
+<img className={styles.demo} src={actionsDemo} width={1488} height={930} loading="lazy" alt="Undo and redo a tank volume edit, temporarily save the draft, and check the value" />
+
+## Filter a table {#column-filters}
+
+In a list such as **List → Environment**, type a tank name in the search field or use the column filters to show the rows you need. Choose **Clear all filters** to restore the rows. Click a tank name to edit its temperature series. [Water temperature and oxygen transfer](./Environment.mdx)
+
+## Change or reuse a workbook {#export}
+
+To keep a snapshot for offline editing, click **Export** after you save. To make the edited workbook a separate scenario, import it from [DataSets → Personal → + New](../../Create.mdx#import-from-an-xlsx-template). Use [the row menu](../../Manage.mdx#row-menu) to clone or delete an entire DataSet.

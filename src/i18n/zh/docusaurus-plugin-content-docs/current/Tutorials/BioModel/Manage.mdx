@@ -1,0 +1,52 @@
+---
+title: 管理个人生化模型
+sidebar_label: 管理
+---
+
+import toolbarDemo from '@site/static/img/tutorials/biomodel/manage/list-toolbar-zh.gif'
+import rowMenuDemo from '@site/static/img/tutorials/biomodel/manage/list-row-menu-zh.gif'
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment'
+
+<PreviewFragment />
+
+在控制台打开 **生化模型 → 个人**，即可管理你[新建或克隆](./Create.mdx)的模型。
+
+## 表头工具栏
+
+下表按工具栏中从左到右的顺序列出按钮。
+
+<div className={styles.actions}>
+
+| 按钮 | 操作 |
+| --- | --- |
+| **筛选 / Filter** | 点击后，再打开「名称」等列标题旁的下拉菜单。勾选要显示的值，点「确定」。再次点击「筛选」会收起按钮，已设条件仍然生效。点「清除全部筛选」可移除这些条件。 |
+| **选择 / Select** | 勾选模型左侧的复选框。按住 Ctrl 可加选其他行，按住 Shift 点选末行可选中连续多行。表头复选框可全选当前页。再次点击「选择」会清空勾选并退出选择模式。 |
+| **删除 / Delete** | 勾选至少一个模型后，此按钮可用。核对勾选项，点击「删除」，在确认框中点「是」即可批量删除。 |
+| **分组 / Group** | 点击后，选组名可查看组内模型，选「全部」可返回个人列表。点菜单顶部的「创建分组」可添加新分组。 |
+
+</div>
+
+要把模型加入分组，在「全部」视图勾选模型，点击工具栏新出现的「将选中资源加入分组」，再选择目标分组。在分组内勾选模型，可以将其移出该组，模型仍保留在个人列表中。
+
+<img className={styles.demo} src={toolbarDemo} width={1488} height={930} loading="lazy" alt="按名称筛选模型，勾选结果并打开分组菜单" />
+
+## 行右侧菜单
+
+点击模型所在行最右侧的箭头图标，展开该模型的操作菜单。
+
+<div className={styles.actions}>
+
+| 菜单项 | 操作 |
+| --- | --- |
+| **编辑 / Edit** | 修改模型名称、关联论文或描述，点击「提交」保存。需要整体更新模型内容时，可在同一对话框中上传编辑好的 `.xlsx` 模板。 |
+| **克隆 / Clone** | 以当前模型为基础创建副本。例如，克隆 `ASM1` 时，默认名称是 `ASM1_clone`。确认名称或改用其他未占用的名称，再点「提交」，副本就会出现在个人列表中。 |
+| **删除 / Delete** | 打开该行模型的删除确认框。核对模型名称，点「是」删除，或点「取消」返回列表。 |
+
+</div>
+
+<img className={styles.demo} src={rowMenuDemo} width={1488} height={930} loading="lazy" alt="从 ASM1 的行菜单克隆模型，提交后在个人列表中看到副本 ASM1_clone" />
+
+## 删除时的版本保护
+
+从表头或行菜单删除模型时，系统会逐个检查草稿和已发布版本。所有版本都被项目引用时，一个也不会删除。例如，只有 v1 被引用时，会保留 v1，删除其他未被引用的版本。如果没有任何版本被引用，整个模型都会被删除。

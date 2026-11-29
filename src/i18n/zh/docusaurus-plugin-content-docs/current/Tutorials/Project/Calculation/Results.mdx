@@ -1,0 +1,26 @@
+---
+title: 查看计算结果
+sidebar_label: 结果
+---
+
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import resultsDemo from '@site/static/img/tutorials/project/results-zh.gif'
+
+计算完成后，等待报告与图表加载完毕，在**计算**中选择与任务同名的结果标签。先展开报告，核对运行模式、引擎与设置。若输入草稿的变更已使结果标记为需要重新计算，应先重跑对应任务。
+
+| 结果标签 | 查看内容 |
+| --- | --- |
+| [模拟 / Simulation](./Simulation.mdx#results) | 对比同一池、同一指标的预测与实测。稳态任务查看收敛状态以及 HRT、SRT；先稳态后动态的任务需区分稳态结果与后续动态轨迹。 |
+| [灵敏度分析 / Sensitivity](./Sensitivity.mdx#results) | 查看单个变量的扰动响应和变量排序。相关性图需要在计算时启用相关性绘图，并至少选中两个评价变量。 |
+| [不确定性分析 / Uncertainty](./Uncertainty.mdx#results) | 查看预测区间和可用的分布图，再检查采样得到的最优解。 |
+| [参数估计 / Estimation](./Estimation.mdx#results) | 核对最优变量、目标函数和最优预测。比较两次估计前，记录种子、算法、评估预算和变量边界。 |
+
+## 查看模拟结果 {#simulation}
+
+1. 选择池或图组，再选择指标，核对坐标轴单位及实测数据对应的序列。点击图例可聚焦某条曲线，也可以将图表展开。
+2. 如果数据集中配置了考核指标或控制器，可通过相应结果控件查看考核值、控制器指标或时间曲线。在相同计算时段内比较同一物理量。
+3. 草稿中如有稳态结果，点击**稳态结果 / Steady State Result** 查看已保存的结果表。使用**平衡分析 / Balance Analysis** 可追踪进出流、反应和库存变化的贡献。不确定性分析和参数估计也可提供最优解的平衡结果。见[平衡分析](../BalanceAnalysis.mdx)。
+
+<img className={styles.demo} src={resultsDemo} width={1488} height={930} loading="lazy" alt="在模拟结果中选择 T2 池和 NH4 指标，查看对应曲线" />
+
+需要调整计算设置时，返回[控制台](../Calculation.mdx#console-settings)。

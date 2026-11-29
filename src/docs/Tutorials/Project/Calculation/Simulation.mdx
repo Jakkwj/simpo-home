@@ -1,0 +1,35 @@
+---
+title: Simulation
+---
+
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment'
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import demo from '@site/static/img/tutorials/project/simulation-en.gif'
+
+<PreviewFragment />
+
+Simulation runs the project with the values already in **Solution**. Use it to answer a question such as “How does ammonium in the outlet change as the influent varies?” A single run also gives you a baseline for comparing sensitivity, uncertainty and estimation results.
+
+## Prepare a baseline {#setup}
+
+1. In **Detail → Solution**, check the [variable values](../Edit/Detail/Variables.mdx#value), including tank starting concentrations and inlet or flow values. Simulation uses **Value** and requires no selection in **Evaluation**.
+2. Check the linked DataSet's flow directions, time units and input series. To compare with a measured concentration, identify the tank and target, then verify that the [conversion](../Edit/Detail/Conversions.mdx#conversions) expresses the prediction in the same units.
+3. Click **Parse** to validate and save edits. Open **Calculation → Console**, select **Simulation**, then open **General**.
+
+## Select the execution mode and start {#run}
+
+| Execution mode | When to use it | Setting to check |
+| --- | --- | --- |
+| **Dynamic** | Follow a change in influent, temperature or operation over time. | Select the [dynamic input interpolation](./Dynamic.mdx). Previous holds a value until the next record. Linear connects two consecutive values. |
+| **Steady-State** | Find the operating point under constant representative inputs. | Select the [steady-state input average method](./SteadyState.mdx). Review the convergence status before using the final concentrations. |
+| **Steady-State Dynamic** | Start a dynamic run from an equilibrated plant. | Set both methods. The first phase solves for the starting state, and the second uses the original time series. |
+
+Check the solver, step tolerance and output resolution. Click **Start** and allow the browser to open **SimpoClient** if prompted. When the console finishes saving results, open **Calculation → Simulation**. In the example, the console settings and the saved result are shown in turn.
+
+<img className={styles.demo} src={demo} width={1488} height={930} loading="lazy" alt="Select Simulation, review the execution settings, and open the saved Simulation result" />
+
+## Read the result {#results}
+
+- Check the execution mode and model and DataSet versions in the report. For a dynamic run, select one tank and one target in the figure, for example outlet ammonium. Compare the timing and magnitude of peaks with observations for that tank.
+- In a steady-state run, check **Converged** and the saved steady-state values. For a two-stage run, read the steady-state values as the starting point and the dynamic curve as the subsequent response. [Steady-state convergence](./SteadyState.mdx#steady-state-convergence-and-constraint)
+- Open [Balance Analysis](../BalanceAnalysis.mdx) to investigate an unexpected concentration in terms of flow, reactions and storage. When the DataSet defines assessment metrics or controllers, inspect their results for the same run. [Using the result charts](./Results.mdx#simulation)

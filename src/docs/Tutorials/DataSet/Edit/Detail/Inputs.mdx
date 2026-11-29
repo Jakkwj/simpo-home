@@ -1,0 +1,39 @@
+---
+title: Inflows, flows, and connections
+---
+
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import inputsDemo from '@site/static/img/tutorials/dataset/inputs-en.gif'
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment'
+
+<PreviewFragment />
+
+A feed pipe uses three entries in a DataSet. **Inflow** holds the target concentrations, **Flow** holds the amount transported, and **Connection** ties the source, flow and destination together. For example, an inflow called `Influent` can enter `Tank1` through the flow `Qin`.
+
+## Inflows and measured data {#inflows-and-measured-data}
+
+An inflow time series starts with `Time`; subsequent columns contain target
+values. Time indices must be present, non-negative, and unique. Rows can be
+added, copied, deleted, reordered, step-added, imported, or exported as CSV.
+
+Open **List → Inflows**, click the inlet name, and enter a time and concentration for each target measured at the inlet. To enter observations taken inside a tank, open that tank and select **Measured**. The Project can compare these samples with its simulated values.
+
+<img className={styles.demo} src={inputsDemo} width={1488} height={930} loading="lazy" alt="Open inflow I1 and change the first COD concentration from 420 to 450 mg/L" />
+
+## Flows {#flows}
+
+Each named Flow has a time column and a value column. For example, BSM1 internal recycle `Q_a` uses m³/d and the KLaPump signal `KLa_5` uses d⁻¹, including when the time axis is in hours. Maintain the series with Step Add, row editing or CSV import/export.
+
+**What goes in a controlled Flow?** Keep the name and its connections. Supply a valid value at time zero, such as 0. Later values can be left blank when a single constant placeholder suffices. While the Controller operates, its actuator supplies the effective value at each internal simulation step. The DataSet Flow plot shows the configured input. Read the controller or runtime input records for the values applied during a run. After removing a loop, set that series and its corresponding Project initial flow to the intended open-loop values.
+
+## Connections {#connections}
+
+Connections contain `From`, `Flow`, and `Into`:
+
+- `From`: Tank, Point Settling `Outlet`/`Blanket`, Inflow, or Pump.
+- `Into`: Tank, `Outflow`, or `Wasted`.
+- A Pump can connect only to a CSTR Tank.
+
+Check the direction and endpoints in the Flowchart before saving.
+
+In **List → Connections**, check that the feed row reads `From=Influent`, `Flow=Qin`, and `Into=Tank1`. Return to the diagram to confirm the arrow points into Tank1. Check recycle, effluent and waste connections in the same way.

@@ -1,80 +1,60 @@
 ---
-title: 新建
+title: 新建数据集
+sidebar_label: 新建
 ---
 
 import config from '@generated/docusaurus.config'
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import createDemo from '@site/static/img/tutorials/dataset/create-zh.gif'
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment'
+import importDemo from '@site/static/img/tutorials/dataset/import-zh.gif'
+import publicCloneDemo from '@site/static/img/tutorials/dataset/clone-public-zh.gif'
+import presetDemo from '@site/static/img/tutorials/dataset/create-preset-zh.gif'
+import withProjectDemo from '@site/static/img/tutorials/dataset/with-project-zh.gif'
+import publicProjectDemo from '@site/static/img/tutorials/dataset/clone-public-project-zh.gif'
 
-# 新建 DataSet
+<PreviewFragment />
 
-DataSet 用于保存 SIMPO Project 使用的测量数据和工艺流程。流程图由 DataSet
-中的 Tanks 和 Connections 自动生成。
+数据集为项目提供工艺流程、指标、流量及实测记录。在**数据集 → 个人 → + 新建**中可以直接创建；新建项目时让系统配套创建数据集，或克隆公开项目，也会在个人列表得到数据集草稿。
 
-## 空白新建
+## <a id="way_1"></a>无模板新建 {#空白新建}
 
-创建空白 DataSet，编辑 Detail，并通过 `Parse` 保存后再用于计算。
+1. 输入一个新的数据集名称，模板文件留空。保留默认的 **Batch** 布局，会得到一个完全混合反应池。
+2. 如果已准备好生化模型，在**指标 / Targets** 中选择该模型，以其组分初始化指标表。留空时使用默认指标。
+3. 点击**提交**，在个人列表中点击新数据集的名称。进入**详情 → 列表 → 指标**核对符号和单位，再点击反应池填写容积及实测记录，完成后点**解析保存**。[查看详情编辑说明](./Edit/Detail.mdx)
 
-- 添加必需的 Targets 和 Tanks。
-- 有测量数据时，为 Tanks 和 Inflows 添加数据。
-- 存在进流、回流、泵、出水或排泥时，添加 Flows 和 Connections。
+<img className={styles.demo} src={createDemo} width={1488} height={930} loading="lazy" alt="无模板新建数据集，提交后在个人列表中查看草稿" />
 
-<div align="center" style={{marginTop: "0vh"}}>
-  <img src={config.customFields.imgUrlDataSet_1} width="80%"/>
-</div>
+## <a id="way_3"></a>从预设布局新建 {#从预设布局新建}
 
-## 随新建 Project 一起新建
+在新建表单中将模板文件留空，打开**布局 / Layout**。**Batch** 为单池批式反应，**Chemostat** 带有连续进出流。其余布局包括 **CAS**、**AO**、**AAO** 和 **UCT (AAAO)**，各有一个带 **-Pump** 后缀的曝气泵版本。也可以同时在**指标**中选择生化模型。
 
-创建 Project 时如果不指定 DataSet，SIMPO 会自动创建一个空白 DataSet。
+点击**提交**后打开草稿，从进水端沿箭头检查各池、出水、回流与排泥去向。打开**列表 → 流量**，将预设值换成实际工况。选择带泵布局时，还要核对泵和受气池的曝气设置。
 
-## 从预设布局新建
+<img className={styles.demo} src={presetDemo} width={1488} height={930} loading="lazy" alt="在新建表单选择 CAS-Pump 布局并提交，在个人列表核对新数据集" />
 
-预设布局会创建初始工艺结构。模板文件为空时，可以选择 BioModel，并将其
-Components 作为 DataSet 的 Targets。
+## <a id="way_4"></a>从 Excel 工作簿导入 {#从-xlsx-模板导入}
 
-可选布局包括：
+下载 <a href={config.customFields.urlDownloadUrlplateDataSet} download>DataSet Excel 模板</a>，或者导出现有数据集作为起点。在**新建**中填写名称，选择已填好的 `.xlsx` 文件并**提交**。系统读取工作簿中的布局和指标。打开新草稿的**详情**，核对连接、时间单位和实测记录。
 
-- `Batch`
-- `Chemostat`
-- `CAS`
-- `CAS-Pump`
-- `AO`
-- `AO-Pump`
-- `AAO`
-- `AAO-Pump`
-- `UCT (AAAO)`
-- `UCT (AAAO)-Pump`
+<img className={styles.demo} src={importDemo} width={1488} height={930} loading="lazy" alt="选择 DataSet.xlsx 并提交工作簿，在个人数据集列表中找到导入示例" />
 
-名称以 `-Pump` 结尾的布局包含曝气计算所需的 Pump。保存前请检查生成的
-Targets、Tanks 和 Connections。
+如果原始资料是设计说明、论文或仍需整理的表格，可参照[使用 SimpoCLI 的数据集创建技能](../SimpoCLI/dataset-skill.mdx)整理输入并审核草稿。
 
-<div align="center" style={{marginTop: "0vh"}}>
-  <img src={config.customFields.imgUrlDataSet_2} width="80%"/>
-</div>
+## <a id="way_2"></a>随新建项目一起创建 {#随新建-project-一起新建}
 
-## 从 XLSX 模板导入
+打开**项目 → 个人 → + 新建**，将**数据集**留空。例如，项目名为 `Pilot` 时，系统会创建并关联 `Pilot@DataSet` 草稿。重名时在末尾追加 `_1`、`_2` 等。这个草稿采用 Batch 布局。如果选了已有生化模型，就用它的组分初始化指标。在新建表单中直接选择已有数据集，则项目引用所选数据集。[新建项目](../Project/Create.mdx)
 
-下载 <a href={config.customFields.urlDownloadUrlplateDataSet} target="_self" download>DataSet XLSX 模板文件</a>，填写工作表后上传。已有 DataSet 也可以先导出、在本地修改，再次导入。
+<img className={styles.demo} src={withProjectDemo} width={1488} height={930} loading="lazy" alt="在 Pilot 项目中将数据集留空，提交后到个人数据集列表查找自动创建的 Pilot@DataSet 草稿" />
 
-<div align="center" style={{marginTop: "0vh"}}>
-  <img src={config.customFields.imgUrlDataSet_3} width="80%"/>
-</div>
+## <a id="way_5"></a>克隆公开数据集 {#从公开-dataset-库克隆}
 
-## 从公开 DataSet 库克隆
+在**数据集 → 公开**中找到需要的版本，点击该行右侧的**克隆到个人资源库**。沿用建议名称或填写未占用的名称，点击**提交**。回到**数据集 → 个人**，打开副本即可编辑。
 
-将公开 DataSet 克隆到个人 DataSet 列表。克隆结果是可以继续编辑的 Draft。
+<img className={styles.demo} src={publicCloneDemo} width={1488} height={930} loading="lazy" alt="从公开数据集列表克隆 CAS-Pump，在个人列表中查看 CAS-Pump_clone" />
 
-<div align="center" style={{marginTop: "0vh"}}>
-  <img src={config.customFields.imgUrlDataSet_4} width="80%"/>
-</div>
+## <a id="way_6"></a>克隆公开项目及其数据集 {#从公开-project-库克隆}
 
-## 从公开 Project 库克隆
+在**项目 → 公开**中点击目标行的**克隆到个人资源库**。选择一个在个人项目、生化模型和数据集列表中都未使用的名称并**提交**。三份副本使用相同名称，新项目关联复制出的数据集。需要同时取得工艺流程、生化模型和项目方案时，可使用这一入口。[项目的新建与克隆](../Project/Create.mdx)
 
-克隆公开 Project 时，系统也会克隆其对应的 BioModel 和 DataSet。
-
-<div align="center" style={{marginTop: "0vh"}}>
-  <img src={config.customFields.imgUrlDataSet_5} width="80%"/>
-</div>
-
-## 使用 AI 新建
-
-在新建 DataSet 对话框中点击名称旁的 AI 按钮，选择可用模型并详细填写设计
-条件。使用前请人工检查生成的 DataSet。AI 创建最长可能需要十分钟。
+<img className={styles.demo} src={publicProjectDemo} width={1488} height={930} loading="lazy" alt="克隆公开项目 BSM1，再到个人数据集列表核对同名的 BSM1_clone 配套草稿" />

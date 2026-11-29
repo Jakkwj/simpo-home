@@ -1,0 +1,25 @@
+---
+title: 组分公式
+---
+
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import formulaDemo from '@site/static/img/tutorials/biomodel/edit/formula-zh.gif'
+
+<span id="Formula" className={styles.sectionAnchor} />
+
+Formula 是可选表。当一个组分的浓度由其他组分和参数决定时，可以在这里定义它。模拟时，SIMPO 根据进水和各池中相应组分的浓度分别求值，无需对这个组分单独积分。
+
+例如，假设模型中只有两种颗粒组分 `X_H` 和 `X_I` 对总悬浮固体（TSS）有贡献，两者的单位均为 gCOD/m³。先在 Components 中定义这两个组分和 `X_TSS`（gTSS/m³），再在 Parameters 中定义各自的换算系数 `i_TSS_H` 和 `i_TSS_I`（gTSS/gCOD）。在公式表中填入下列一行即可计算总量。
+
+| 组分（Component） | 公式（Formula） |
+| --- | --- |
+| `X_TSS` | `i_TSS_H*X_H+i_TSS_I*X_I` |
+
+1. 打开 BioModel 草稿的**详情**，点击矩阵工具栏中电离按钮右侧的 **Σ（公式）**。
+2. 点击 **+** 新增一行，在**组分**列选择要计算的组分（本例为 `X_TSS`），点击**设置 / Set**。每个组分只能定义一次。
+3. 点击**公式**单元格，仅填写等号右侧的表达式。输入字母或下划线可打开符号列表，点击候选项，或用方向键选择后按 Enter 插入。也可以直接粘贴完整表达式。点击**设置**确认本次单元格修改。
+4. 如需删除公式，勾选对应行后点击垃圾桶。关闭弹窗，回到详情页点击**解析保存**，校验并保存 BioModel 草稿。
+
+每行表达式都必须填写。可使用已登记的普通组分、参数、数字、括号和四则运算符 `+`、`-`、`*`、`/`。表达式不能引用目标组分自身或其他由 Formula 定义的组分。幂运算 `**`、`If` 等 Rate 函数以及内置符号 `T`、`pH` 均不适用于 Formula。
+
+<img className={styles.demo} src={formulaDemo} width={1488} height={930} loading="lazy" alt="在公式表选择 X_TSS，填写换算表达式，解析保存后重新打开核对" />

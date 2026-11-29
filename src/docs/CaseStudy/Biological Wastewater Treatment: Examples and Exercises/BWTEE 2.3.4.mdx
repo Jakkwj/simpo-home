@@ -160,7 +160,7 @@ The aforementioned calculation method is more suitable for simple laboratory sim
 *   Where:
     *   θ is the water-temperature correction factor, commonly taken as 1.024; its value should be consistent with the aeration equipment and test data.
     *   T is the water temperature, ℃
-    *   $S_{O2,sat,std}$ is the saturated dissolved oxygen concentration under standard conditions (freshwater, 20°C, 1 atm). **SIMPO** uses the fixed table's 20°C value, approximately 9.09 mg/L; see [Edit a DataSet](../../Tutorials/DataSet/Edit.mdx#do-temperature) for the full precision and equation.
+    *   $S_{O2,sat,std}$ is the saturated dissolved oxygen concentration under standard conditions (freshwater, 20°C, 1 atm). **SIMPO** uses the fixed table's 20°C value, approximately 9.09 mg/L; see [Edit a DataSet](../../Tutorials/DataSet/Edit/Detail/Environment.mdx#do-temperature) for the full precision and equation.
     *   $S_{O2,sat}$ is the saturated dissolved oxygen concentration in clean water at each Tank's water temperature. A Tank without a temperature series defaults to 20°C, using the same concentration as the standard reference and a temperature correction multiplier of 1.
     *   α is the Oxygen Transfer Ratio: $k_{L}a(Wastewater)/k_{L}a(Clean Water)$
     *   β is the Oxygen Solubility Ratio: $S_{O2,sat}(Wastewater)/S_{O2,sat}(Clean Water)$
@@ -179,7 +179,7 @@ The aforementioned calculation method is more suitable for simple laboratory sim
 
 ##### Water-Temperature Correction of Saturated Dissolved Oxygen {#do-temperature}
 
-For the water-temperature correction formula, temperature input, and sampling rules, see [Edit a DataSet: Water-Temperature Correction of Saturated Dissolved Oxygen](../../Tutorials/DataSet/Edit.mdx#do-temperature).
+For the water-temperature correction formula, temperature input, and sampling rules, see [Edit a DataSet: Water-Temperature Correction of Saturated Dissolved Oxygen](../../Tutorials/DataSet/Edit/Detail/Environment.mdx#do-temperature).
 
 ##### Solving the Equation
 
@@ -216,7 +216,7 @@ This case targets $k_{L}a=100 h^{-1}=2400 d^{-1}$ at the actual water temperatur
 *   $S_{O2,sat,std}$: 9.092426042885567 mg/L
 *   T (the Tank's temperature in `Environment`): 20.51°C, giving $\theta^{T-20}=1.024^{0.51}\approx1.01216887$
 
-Substituting into the [air-flow inversion equation in Edit a DataSet](../../Tutorials/DataSet/Edit.mdx#airflow-from-kla) gives:
+Substituting into the [air-flow inversion equation in Edit a DataSet](../../Tutorials/DataSet/Edit/Detail/Environment.mdx#airflow-from-kla) gives:
 $$
 Qair=\left[\frac{2400\times9.092426042885567\times0.1}
 {279\times0.55\times0.3259\times0.5^{0.2567}\times1.024^{20.51-20}\times(24\times1)^{0.3142}}\right]^{1/(1-0.3142)}
@@ -237,7 +237,7 @@ This case expresses oxygen concentration in mmol O₂/L. Divide concentrations i
 $$
 \frac{dC_{mmol}}{dt}=k_{L}a\left(\frac{S_{O2,sat}}{32}-C_{mmol}\right)
 $$
-Using the [water-temperature correction of saturated dissolved oxygen](../../Tutorials/DataSet/Edit.mdx#do-temperature), $S_{O2,sat}\approx9.00115704$ mg O₂/L at 20.51°C, or approximately 0.28128616 mmol O₂/L. Concentration and its rate of change are converted together, leaving $k_{L}a$, whose unit is inverse time, unchanged.
+Using the [water-temperature correction of saturated dissolved oxygen](../../Tutorials/DataSet/Edit/Detail/Environment.mdx#do-temperature), $S_{O2,sat}\approx9.00115704$ mg O₂/L at 20.51°C, or approximately 0.28128616 mmol O₂/L. Concentration and its rate of change are converted together, leaving $k_{L}a$, whose unit is inverse time, unchanged.
 
 The screenshots below show the original configuration; use the parameter values listed above. The linked online case and saved results have not been rerun with the current parameters and corrected calculation.
 

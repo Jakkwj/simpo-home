@@ -1,68 +1,67 @@
 ---
-title: 新建
+title: 新建生化模型
+sidebar_label: 新建
 ---
 
-
 import config from '@generated/docusaurus.config'
+import blankDemo from '@site/static/img/tutorials/biomodel/create/blank-zh.gif'
+import templateDemo from '@site/static/img/tutorials/biomodel/create/import-template-zh.gif'
+import publicModelDemo from '@site/static/img/tutorials/biomodel/create/clone-public-model-zh.gif'
+import projectDemo from '@site/static/img/tutorials/biomodel/create/with-project-zh.gif'
+import publicProjectDemo from '@site/static/img/tutorials/biomodel/create/clone-public-project-zh.gif'
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import LegacyGuideFragment from '@site/src/components/Tutorials/LegacyGuideFragment'
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment'
+
+<LegacyGuideFragment guide="Create" />
+
+<PreviewFragment />
+
+在控制台的「生化模型」中，可以直接创建或克隆模型。如果你从「项目」开始，也可以让系统随项目创建模型。两种入口创建的草稿都可以在「生化模型 → 个人」中找到。要在个人列表中筛选或分组，请参阅[管理个人生化模型](./Manage.mdx)。
+
+## 在生化模型列表中创建
+
+### <a id="way_1"></a>空白新建 {#1-空白新建}
+
+1. 打开「生化模型 → 个人」，点击「+ 新建」。
+2. 填写生化模型名称，将模板文件留空，点击「提交」。
+3. 在个人列表中点击新模型的名称，进入「详情」。可以修改默认组分和参数，在矩阵中添加反应过程，完成后点击「解析保存」。[查看模型编辑说明](./Edit/Detail.mdx)
+
+<img className={styles.demo} src={blankDemo} width={1488} height={930} loading="lazy" alt="在个人生化模型列表点击新建，填写名称，提交后查看新增的草稿" />
+
+### <a id="way_3"></a>从 Excel 模板导入 {#3-从模板导入}
+
+1. 下载并填写 <a href={config.customFields.urlDownloadUrlplateBioModel} download>BioModel Excel 模板</a>。也可以在新建表单的模板文件栏点击下载按钮。
+2. 在「生化模型 → 个人」点击「+ 新建」，填写模型名称，在「生化模型模板文件」中选择填好的 `.xlsx` 文件。
+3. 点击「提交」。导入成功后，从个人列表打开新模型，核对组分、参数和反应矩阵。
+
+<img className={styles.demo} src={templateDemo} width={1488} height={930} loading="lazy" alt="在新建表单选择 ASM1.xlsx 并提交，在个人列表中找到导入的 ASM1_示例" />
+
+### <a id="way_4"></a>克隆公开生化模型 {#4-从公开-biomodel-库克隆新建}
+
+打开「生化模型 → 公开」，找到要使用的模型，点击该行右侧的「克隆到个人资源库」。确认或修改副本名称，点击「提交」，再到「个人」查看副本。例如，克隆 `ASM1` 时可沿用默认名称 `ASM1_clone`。
+
+<img className={styles.demo} src={publicModelDemo} width={1488} height={930} loading="lazy" alt="从公开生化模型列表克隆 ASM1，并在个人列表查看 ASM1_clone" />
+
+## 随项目创建生化模型
+
+### <a id="way_2"></a>新建项目时自动创建模型 {#2-在-project-新建时同时新建}
+
+在「项目 → 个人」点击「+ 新建」，填写项目名称，将「生化模型」留空，再点「提交」。系统会创建一个默认生化模型草稿并将它关联到新项目。例如，创建「教学项目」后，可以在「生化模型 → 个人」找到 `教学项目@BioModel`。遇到重名时，系统会在模型名后追加 `_1`、`_2` 等后缀。
+
+如果在表单里选择了已有生化模型，新项目会直接引用所选模型。
+
+<img className={styles.demo} src={projectDemo} width={1488} height={930} loading="lazy" alt="新建项目时将生化模型留空，再到个人生化模型列表查看教学项目@BioModel" />
+
+### <a id="way_5"></a>克隆公开项目及其模型 {#5-从公开-project-库克隆新建}
+
+1. 打开「项目 → 公开」，点击目标项目右侧的「克隆到个人资源库」。
+2. 确认副本名称。它会同时用于新项目、生化模型和数据集，因此要选一个在这三个个人列表中都未使用的名称。
+3. 点击「提交」。新项目会关联复制出的生化模型和数据集。例如，将项目克隆为 `BSM1_clone` 后，在「生化模型 → 个人」也能找到 `BSM1_clone`。
+
+<img className={styles.demo} src={publicProjectDemo} width={1488} height={930} loading="lazy" alt="克隆公开项目 BSM1，在个人生化模型列表中找到与新项目同名的模型 BSM1_clone" />
+
+{/* ## <a id="way_6"></a>6. 利用 AI 通过论文新建
 
 
-
-
-BioModel 是您建立自己的生化模型的地方。
-
-
-创建 BioModel 有以下几种方法：
-{/* （从下面的 6 种方法中选择一种） */}
-## <a id="way_1"></a>1. 空白新建
-
-创建一个空的 BioModel，编辑并保存后使其生效。
-- 添加新 Components。
-- 添加新 Parameters。
-- 添加新 Processes（在 Matrix 中）。
-
-
-  <br />
-  <div align="center" style={{marginTop: "0vh"}}>
-    <img src={config.customFields.imgUrlBioModel_1} width="80%"/>
-  </div>
-
-
-
-## <a id="way_2"></a>2. 在 Project 新建时同时新建
-
-如果在创建新 Project 时没有指定 BioModel，则会相应地创建一个空的 BioModel。
-
-## <a id="way_3"></a>3. 从模板导入
-
-
-从模板导入一个 BioModel：<a href={config.customFields.urlDownloadUrlplateBioModel} target="_self" download>BioModel template xlsx file</a>
-
-
-  <div align="center" style={{marginTop: "0vh"}}>
-    <img src={config.customFields.imgUrlBioModel_2} width="80%"/>
-  </div>
-
-
-## <a id="way_4"></a>4. 从公开 BioModel 库克隆新建
-
-从公开 BioModel 库克隆一个 BioModel。
-
-  <div align="center" style={{marginTop: "0vh"}}>
-    <img src={config.customFields.imgUrlBioModel_3} width="80%"/>
-  </div>
-
-
-## <a id="way_5"></a>5. 从公开 Project 库克隆新建
-
-从公开 Project 库克隆一个 Project 时，也会克隆相应的 BioModel。
-
-
-  <div align="center" style={{marginTop: "0vh"}}>
-    <img src={config.customFields.imgUrlBioModel_4} width="80%"/>
-  </div>
-
-
-## <a id="way_6"></a>6. 利用 AI 通过论文新建
-
-
-新建时选择一个 AI，然后上传 SCI 论文的 PDF 文件，AI 会尝试解析论文并生成 BioModel。
+新建时选择一个 AI，然后上传 SCI 论文的 PDF 文件，AI 会尝试解析论文并生成 BioModel。 */}

@@ -1,0 +1,28 @@
+---
+title: Save, edit, and export
+---
+
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import actionsDemo from '@site/static/img/tutorials/project/actions-en.gif'
+
+## Choose how to save
+
+| Detail button | What it does |
+| --- | --- |
+| **Temp** | Save work in progress. The draft can be reopened with incomplete tables. Do a full **Parse** before calculating. |
+| **Parse** | Validate and save the Solution with the editable BioModel and DataSet inputs loaded in this project. Wait for the confirmation before leaving the page. |
+| **Edit** | With **Solution** selected, change the project name, source paper, description or linked inputs, or import an edited Solution workbook. |
+| **Export** | With **Solution** selected, download its XLSX workbook. Save the latest edits first. To export a linked input instead, select its own tab. |
+
+<img className={styles.demo} src={actionsDemo} width={1488} height={930} loading="lazy" alt="Change a Solution value, validate the project with Parse and locate Export in the header" />
+
+## Saving related inputs together {#joint-save}
+
+Open the input you need in **BioModel** or **DataSet**, make its edits, then return to **Solution**. For example, mark a DataSet target as total suspended solids, select the tanks for **Retention → SRT**, and click **Parse** once. The check uses the updated target and the new tank selections together.
+
+- **What is saved.** SIMPO waits for the opened editors to finish loading, including the DataSet units. It submits the Solution and loaded, editable input drafts together. Unopened input editors and released dependencies keep their existing data. If a table failed to load, use **Retry loading** in the affected editor. It retries failed tables while preserving your loaded edits.
+- **Name changes.** Renaming tanks, targets, components, parameters or processes preserves compatible Solution values, including **Activator**, **Constraint** and **Retention** settings. New tanks get default retention selections. If a constraint still refers to a removed item, update that constraint and parse again.
+- **Shared drafts.** Saving changes to a linked draft also rebuilds your other draft projects that use it. A validation failure identifies the affected project and leaves the related drafts at their previous saved state. Correct the input and retry. If the save dialog asks about removing results, the selected results are removed only from the current project after a successful save.
+- **Temporary work and recovery.** **Temp** saves the draft inputs together with basic checks and clears the affected calculation caches. On a connection error, check what was saved before repeating the operation. **Parse** again before starting a run.
+
+For a recoverable snapshot of the project, inputs and results, see [Version](../Version.mdx).

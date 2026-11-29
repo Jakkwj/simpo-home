@@ -1,0 +1,56 @@
+---
+title: 版本
+---
+
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import publishDemo from '@site/static/img/tutorials/biomodel/version/publish-zh.gif'
+import historyDemo from '@site/static/img/tutorials/biomodel/version/history-print-zh.gif'
+import sharingDemo from '@site/static/img/tutorials/biomodel/version/sharing-zh.gif'
+import syncDemo from '@site/static/img/tutorials/biomodel/version/sync-zh.gif'
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment'
+
+<PreviewFragment />
+
+<span id="version" className={styles.sectionAnchor} />
+<span id="Version" />
+<span id="版本--version" />
+
+需要固定模型内容供项目引用时，在个人 BioModel 列表打开草稿，点击**版本 / Version**。版本号按 `v1`、`v2` 依次递增。发布后可以继续修改草稿，引用已发布版本的项目仍使用该版本的组分、参数和过程矩阵。
+
+## 发布一个版本 {#publish-version}
+
+1. 在[详情](./Detail.mdx)完成修改，点击**解析保存 / Parse**，确认草稿可以正常解析。发布使用已经保存的模型内容。
+2. 切到**版本 / Version**，点击右上角的**发布 / Release**。窗口会显示下一个版本号，例如 `v1`。在**可见性 / Privacy** 选择**私有 / Private**（默认）或**公开 / Public**，在**描述 / Description** 中按需写下此次变更。
+3. 点击**提交 / Submit**。新记录出现在时间轴上，点击蓝色版本号即可打开该版本。若提示重复发布，说明当前草稿的详情与某个已有版本相同。只改发布描述或可见性不会生成新版本。
+
+<img className={styles.demo} src={publishDemo} width={1488} height={930} loading="lazy" alt="从草稿打开版本页，填写发布说明并提交，在时间轴查看新版本" />
+
+## 查看和打印版本历史 {#version-history}
+
+时间轴默认按版本号从新到旧排列。每条记录显示发布时间、版本号、可见性，以及发布时填写的描述。点击时间轴左侧的小箭头可以收起或展开描述，点击蓝色版本号则会打开模型。已有两个或更多版本时，右上角的**排序 / Sort** 可以切换新旧顺序。
+
+需要留存发布记录时，先展开要保留的描述并选好顺序，再点击**打印 / Print**。浏览器会打开版本历史的打印窗口，可选择打印机或另存为 PDF。要导出含参数和矩阵的 Excel 工作簿，请用[详情页的导出按钮](./Detail/Actions.mdx)。
+
+<img className={styles.demo} src={historyDemo} width={1488} height={930} loading="lazy" alt="切换版本顺序并展开描述，在打印窗口中查看同一顺序的发布记录" />
+
+## 分享版本和设置克隆权限 {#version-sharing}
+
+点击目标版本右侧的 **⋯ → 可见性 / Privacy**。在这里可以修改该版本的描述，也可以选择让谁查看或克隆这个版本。
+
+| 希望对方怎样使用 | 设置方法 |
+| --- | --- |
+| 凭链接查看 | 保持**私有 / Private**，开启**允许分享私有版本？**，保留克隆开关为关闭，再点击**提交 / Submit**。 |
+| 凭链接建立自己的草稿 | 开启私有版本分享，再开启 **允许克隆私有版本？** 并提交。对方登录后即可克隆。 |
+| 从公开模型列表查找并克隆 | 选择**公开 / Public** 并提交。公开版本也可通过链接访问。 |
+
+提交后重新打开该版本的**可见性**，点击可见性选项右侧的分享图标，复制链接。要停止通过私有链接访问，可关闭分享并提交。若系统提示此版本正被**已发布的 Project** 引用，请到引用它的项目版本，在可见性设置中使用**同步权限**。
+
+<img className={styles.demo} src={sharingDemo} width={1488} height={930} loading="lazy" alt="打开私有版本的可见性设置，启用分享后提交并复制访问链接" />
+
+## 将历史版本同步回草稿或删除 {#restore-version}
+
+- **同步 / Sync**　要从历史版本继续编辑，在该版本右侧点击 **⋯ → 同步**，核对确认框中的版本号，再点**是 / Yes**。例如，把 `v1` 同步回草稿会用 `v1` 的模型详情和描述覆盖当前草稿。若还要保留当前草稿的修改，可先将草稿发布为另一个版本，或从详情页导出工作簿。同步后可回到**详情**核对组分或过程，再继续编辑。
+- **对项目的影响**　如果模型详情发生变化，直接引用此模型草稿的个人 Project 草稿也会更新。要得到对应新模型的计算结果，请重新运行相关计算。引用固定发布版本的项目仍使用原版本。
+- **删除 / Delete**　选择 **⋯ → 删除** 只针对该条发布记录。任一 Project（包括项目草稿）仍引用该版本时，系统会保留它。可先在[资料页的「被引用」](./Profile.mdx#quoted-projects)查找使用它的项目。
+
+<img className={styles.demo} src={syncDemo} width={1488} height={930} loading="lazy" alt="核对版本 1 后同步回草稿，再次查看详情，过程矩阵由两行恢复为一行" />

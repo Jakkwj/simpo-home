@@ -1,0 +1,29 @@
+---
+title: Profile
+---
+
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment'
+import profileDemo from '@site/static/img/tutorials/biomodel/profile/overview-en.gif'
+
+<PreviewFragment />
+
+<span id="Profile" className={styles.sectionAnchor} />
+<span id="profile" />
+
+Open **Profile** to check a model's source, size, and the projects that use it. A signed-in visitor to a released version sees **Detail** and **Profile**. Return to your Personal draft to manage versions. A signed-out visitor following a shared link sees only **Detail**. Each card has a fullscreen button in its upper-right corner. Click it to expand the card, then click the close button or press Esc to return.
+
+| Card | What it shows |
+| --- | --- |
+| **Description** | The description of the draft or release you are viewing. To change a draft's description, open [Detail → Edit](./Detail/Actions.mdx) and submit the changes. |
+| **Paper** | The title of the linked paper. Click the title to open its DOI in a new tab. If a **Resource** link appears beside it, click it to open the paper's entry in the SIMPO resource library. |
+| **Amount** | The number of parameters, soluble components, total components, reaction rates, and composition rows. The component total includes soluble components. The rate count matches the number of processes in the matrix. |
+| **Quoted By** | The projects that reference the model and the BioModel version each project uses. You can search by project name or creator. |
+
+## Find projects that use a particular version {#quoted-projects}
+
+1. From the BioModel draft, open **Profile → Quoted By** and enter a project name or creator in the search box. Use the card's fullscreen button to see more of the table.
+2. Compare **Name** with **BioModel Version**. The Name column includes the project's own draft or release status. BioModel Version identifies the model that project uses. For example, `Stepwise denitrification, Draft` references the published BioModel `v1` in the demonstration.
+3. Click a project name to open a project you have access to. From the BioModel draft's table, click a version badge such as `v1` to open that BioModel release. Its **Profile** lists projects that use that specific release.
+
+<img className={styles.demo} src={profileDemo} width={1488} height={930} loading="lazy" alt="Expand Quoted By, search for a project, and check the BioModel version it references" />

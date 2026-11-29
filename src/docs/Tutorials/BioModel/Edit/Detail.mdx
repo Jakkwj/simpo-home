@@ -1,0 +1,26 @@
+---
+title: Detail
+---
+
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import LegacyGuideFragment from '@site/src/components/Tutorials/LegacyGuideFragment'
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment'
+
+<LegacyGuideFragment guide="Detail" />
+
+<PreviewFragment />
+
+<span id="Detail" className={styles.sectionAnchor} />
+<span id="detail" />
+
+The process matrix has one row per biochemical process, one column per component, and a **Rate** column on the far right. Hover over a matrix toolbar icon to see its name.
+
+1. [Components](./Detail/Components.mdx) — Define the substances and biomass that the model tracks.
+2. [Parameters](./Detail/Parameters.mdx) — Define the symbols, units, and default values used in model expressions.
+3. [Compositions and balances](./Detail/Compositions.mdx) — Enter composition coefficients and check which processes conserve each quantity.
+4. [Ionization](./Detail/Ionization.mdx) — Set up the soluble components used to calculate pH.
+5. [Process matrix](./Detail/Processes.mdx) — Enter the stoichiometric coefficients and rate for each process.
+6. [Formula](./Detail/Formula.mdx) — Calculate a component's concentration from other components and parameters.
+7. [Save, edit, and export](./Detail/Actions.mdx) — Save the draft, edit its description, or download the model as an Excel workbook. To find a process or component, [filter the table by column](./Detail/Actions.mdx#column-filters).
+
+The model tables are editable in a draft. After changing a cell, click **SET**, close the table dialog, then click **Parse** at the top of the Detail page to validate and save the model.

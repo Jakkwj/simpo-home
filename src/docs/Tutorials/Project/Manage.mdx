@@ -1,0 +1,31 @@
+---
+title: Manage your Projects
+sidebar_label: Manage
+---
+
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import listToolbarDemo from '@site/static/img/tutorials/project/list-toolbar-en.gif'
+import manageDemo from '@site/static/img/tutorials/project/manage-en.gif'
+
+Open **Projects → Personal**. Click a project name to open it. Use the list to find projects, organize them into groups, or manage a copy.
+
+## List toolbar {#list-toolbar}
+
+| Button | How to use it |
+| --- | --- |
+| **Filter** | Show the column filters, open a column such as **Name**, select values and apply. Hiding the filter controls keeps the conditions active. **Clear all filters** restores the full set within the current group. |
+| **Select** | Show the row checkboxes. Ctrl-click to add individual rows, Shift-click to select a range, or use the header checkbox for the current page. Click **Select** again to clear the selection. |
+| **Delete** | After selecting projects, review the names before confirming the bulk deletion. |
+| **Group** | Choose an existing group, **All**, or **Create group**. Select projects in **All** to add them to a group. Within a group you can remove selected projects from that group and still find them under **All**. |
+
+<img className={styles.demo} src={listToolbarDemo} width={1488} height={930} loading="lazy" alt="Filter the list by project name, select the matching project and open the groups menu" />
+
+## Row menu {#row-menu}
+
+Open the arrow at the far right of the project row.
+
+- **Edit** changes the project name, description, source paper or selected inputs. You can also import a Solution workbook. Check the linked versions and parse the project after replacing inputs.
+- **Clone** creates a separate project and copies its linked BioModel and DataSet into your Personal lists. Choose an unused name for all three resources.
+- **Delete** opens a confirmation for this project. Deleting from the list removes the **project draft, all its published versions and their saved project results**. Its BioModel and DataSet remain in their own lists. To remove just one numbered release, use that entry's menu under [Version](./Edit/Version.mdx).
+
+<img className={styles.demo} src={manageDemo} width={1488} height={930} loading="lazy" alt="Open the Aeration study row menu, clone the project as Study copy and find the copy in the Personal list" />

@@ -4,7 +4,13 @@ sidebar_label: Assessment
 description: Define assessment metrics in the Dash DataSet editor, select signals and time windows, and check the results of a dynamic simulation.
 ---
 
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment'
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import assessmentDemo from '@site/static/img/tutorials/dataset/assessment-en.gif'
+
 # Edit plant assessment metrics
+
+<PreviewFragment />
 
 To find out how many kilograms of COD a plant discharged per day last week, you need the **effluent flow, effluent COD concentration and evaluation period**. In the DataSet flowchart, open **List → Assessment**. Each row defines one such calculation. A dynamic simulation of the linked Project returns one value per metric.
 
@@ -23,6 +29,10 @@ This example uses a plant with a final tank named `Eff`, a water-quality Target 
 Here flow is in m³/d and COD is in mg/L (numerically equal to g/m³). Multiplying them gives g COD/d. Divide by 1000 to get kg COD/d, then average over time. Suppose the first 6 hours have a flow of 100 m³/d at 80 mg/L, and the next 18 hours have 200 m³/d at 50 mg/L. The rates are 8 and 10 kg COD/d. The daily mean is **(8 × 6 + 10 × 18) / 24 = 9.5 kg COD/d**. To find the total discharge over the entire window, replace `Mean` with `Integral` and enter `kg COD` as the unit. If all seven days repeat this pattern, the total is **66.5 kg COD**.
 
 Select **Apply**, then **Parse** to validate and save the DataSet. Save the Project if you are editing its embedded DataSet. Run **Calculation → Simulation**. Open **Assessment** after **Balance Analysis** in the report toolbar. Select a metric name to expand its formula and check the value, unit and evaluation window. Run the simulation again after editing a definition to get the updated result.
+
+A shorter example is the mean oxygen concentration in one tank. The recording adds `Mean_DO`, enters `mg/L` and `Mean(T1.O2)`, then applies the metric to the DataSet.
+
+<img className={styles.demo} src={assessmentDemo} width={1488} height={930} loading="lazy" alt="Define a Mean_DO assessment metric with unit mg/L and formula Mean(T1.O2), then apply it" />
 
 ![Example of the report view. In the dry closed-loop BSM1 case, seven metrics are evaluated over days 7–14.](/img/bsm1/dry-closed-assessment-en.png)
 
@@ -58,3 +68,5 @@ In a standalone DataSet, select a Target for water quality. The editor inside a 
 **Add BSM1 set (7)** appears when the tanks, flows, aeration pumps, connections, Targets and units match the standard BSM1 layout. It adds missing definitions with the default ASM1 coefficients and a day 7–14 window, preserving existing entries with the same names. In this layout, adding OCI alone also adds its missing cost inputs. To reproduce the 500-day constant-influent cases, set all the windows to days 493–500. The case study walks through the seven formulas and their saved results. [BSM1 assessment example](../../CaseStudy/BSM1/Assessment.mdx#run)
 
 If the report says the window is outside the result, check the dates covered by the dynamic simulation. For a missing signal, check the connection direction, layer number and Target. Entering `Eff.COD` alone gives a time series. Choose `Mean(Eff.COD)`, `Max(Eff.COD)` or another aggregation that answers the question.
+
+For workbook entry, the optional `Assessment` sheet follows `Environment` and uses `Name`, `Unit`, `StartDay`, `EndDay` and `Formula`. The result workbook records calculated values under `PerformanceMetrics`.

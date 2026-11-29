@@ -1,0 +1,36 @@
+---
+title: Uncertainty
+---
+
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment'
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import demo from '@site/static/img/tutorials/project/uncertainty-en.gif'
+
+<PreviewFragment />
+
+Use Uncertainty to find how far predictions can spread when several input values are uncertain together. For example, give two kinetic parameters plausible lower and upper bounds, sample combinations inside those bounds, and examine the range of outlet ammonium predictions.
+
+## Define the ranges to sample {#setup}
+
+1. In **Detail → Solution**, enable **Evaluation** for the [variables to sample](../Edit/Detail/Variables.mdx#evaluation). Enter **LowerBound** and **UpperBound** for each in the displayed unit. A wider interval explores more extreme combinations. Keep known quantities fixed.
+2. To rank samples by agreement with measurements, check the tank, target conversion, measurement series and [relative weights](../Edit/Detail/Conversions.mdx#weights). Click **Parse**.
+3. Choose **Calculation → Console → Uncertainty** and set the execution mode under **General**. Keep the input and solver settings consistent when comparing two sets of bounds.
+
+## Choose the sampling method and run {#run}
+
+| Initial Method | How it covers the specified ranges |
+| --- | --- |
+| **LHS** | Latin hypercube sampling divides each variable's range into as many strata as there are samples and uses each stratum once. |
+| **Scrambled Sobol** | Uses a randomized low-discrepancy sequence to cover the joint input space. |
+| **Sobol** | Uses a deterministic low-discrepancy sequence. The seed controls are disabled. |
+| **Uniform** | Draws independent uniform random values over each range. |
+
+In **Task Settings**, set **Uncertainty Sample Number** to an integer greater than one. Each sample is one combination of all evaluated variables. For example, choose **LHS**, set 100 samples, enable **Fixed Initial Seed** and enter `17`. With the same variable list, bounds, method and sample count, reusing the seed reproduces the sampled inputs. Click **Start** and open **Calculation → Uncertainty** once the result has been saved.
+
+<img className={styles.demo} src={demo} width={1488} height={930} loading="lazy" alt="Configure 100 Latin hypercube samples and use a fixed initial seed of 17" />
+
+## Read the spread and the best sample {#results}
+
+- Open **Band** and choose a tank and target. Compare the observations with the envelope across all valid samples. SIMPO also draws envelopes for subsets ranked by the run’s fitting score. Dynamic and Steady-State Dynamic runs use weighted Nash–Sutcliffe efficiency (NSE) over the dynamic phase. A pure Steady-State run ranks the final prediction against the [arithmetic mean of the valid observations for each series](./SteadyState.mdx#steady-state-representation-of-measured) using weighted deviations. For example, the best 5% band spans the lowest and highest prediction at each time among that subset.
+- To see which inputs produced a good fit, inspect **Variable** or **Interval** when available. **Interval** shows the spread of each variable in the top 5% of samples by score. Its percentage is the difference between the highest and lowest values in that subset divided by the value in the best sample, multiplied by 100. Read the underlying values if the best value is close to zero.
+- Use **Optimum** and the **Best Variables** table to inspect the highest-scoring sampled combination. Record the sample count, bounds, method and seed with any reported range. To refine a candidate through a directed search, use [Estimation](./Estimation.mdx).

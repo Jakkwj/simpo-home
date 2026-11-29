@@ -1,0 +1,55 @@
+---
+title: Version
+---
+
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment'
+import publishDemo from '@site/static/img/tutorials/biomodel/version/publish-en.gif'
+import historyDemo from '@site/static/img/tutorials/biomodel/version/history-print-en.gif'
+import sharingDemo from '@site/static/img/tutorials/biomodel/version/sharing-en.gif'
+import syncDemo from '@site/static/img/tutorials/biomodel/version/sync-en.gif'
+
+<PreviewFragment />
+
+<span id="Version" className={styles.sectionAnchor} />
+<span id="version" />
+
+To give a Project a fixed model to reference, open the draft under **BioModels → Personal** and click **Version**. Releases are numbered `v1`, `v2`, and so on. You can continue editing the draft. Projects that reference a released version keep using that version's components, parameters, and process matrix.
+
+## Publish a version {#publish-version}
+
+1. Finish your changes in [Detail](./Detail.mdx) and click **Parse** to check that the draft can be parsed and saved. A release uses the saved model contents.
+2. Open **Version** and click **Release** at the top right. The dialog shows the next version number. Choose **Private** (the default) or **Public** under **Privacy**. Use **Description** to record what changed if you wish.
+3. Click **Submit**. The release appears on the timeline. Click its blue version number to open it. A duplicate-release message means that the draft's model tables match an existing release. Changing only the release description or privacy setting does not create a new version.
+
+<img className={styles.demo} src={publishDemo} width={1488} height={930} loading="lazy" alt="Open Version, enter release notes, submit the new version, and find it on the timeline" />
+
+## View and print version history {#version-history}
+
+The timeline lists the newest version first, with its release date and time, version number, privacy setting, and description if supplied. Click the arrow on the left to collapse or expand the description. Click the blue version number to open the model. Once there are two or more releases, **Sort** at the top right reverses their order.
+
+To keep a copy of the release history, choose the order, expand the descriptions you wish to include, and click **Print**. Select a printer or **Save as PDF** in the browser's print dialog. To download a workbook containing the parameters and matrix, use [Export on the Detail page](./Detail/Actions.mdx).
+
+<img className={styles.demo} src={historyDemo} width={1488} height={930} loading="lazy" alt="Reverse the version order, expand a description, and view the release history in the print window" />
+
+## Share a version and allow cloning {#version-sharing}
+
+Open **⋯ → Privacy** beside the version you want to share. Here you can edit the release description and choose who can view or clone this version.
+
+| What the recipient needs | What to set |
+| --- | --- |
+| View using a link | Keep **Privacy** set to **Private**, turn **Is Private Shareable?** on, leave **Is Private Cloneable** off, and click **Submit**. |
+| Make a draft from a private link | Turn on **Is Private Shareable?** and **Is Private Cloneable**, then click **Submit**. A signed-in recipient can clone the version. |
+| Find and clone the model from the Public list | Choose **Public** and click **Submit**. The public version can also be opened from a link. |
+
+After submitting, reopen **Privacy** for that version and click the share icon beside the privacy setting to copy the link. To stop access through a private link, turn sharing off and submit again. If SIMPO says a published Project uses this version, open the Project version's privacy settings and use **Sync permissions** there.
+
+<img className={styles.demo} src={sharingDemo} width={1488} height={930} loading="lazy" alt="Enable sharing and cloning for a private version, submit the settings, and open the copied link" />
+
+## Restore a release to the draft or delete it {#restore-version}
+
+- **Sync** opens a confirmation for the selected version. To continue editing from `v1`, choose **⋯ → Sync** beside `v1`, check the version number, then click **Yes**. **This replaces the current draft's model tables and description with those from v1.** To keep the current draft's changes, release them as another version or export a workbook first. After syncing, open **Detail** to check the restored components or processes.
+- **Effect on projects.** When the model contents change, your Project drafts that directly reference this BioModel draft are updated too. Rerun the relevant calculations to get results for the restored model. Projects that reference a fixed release keep using that release.
+- **Delete** in the version's **⋯** menu applies only to that release. If any Project, including a draft, uses it, SIMPO keeps the version. Use [Quoted By in Profile](./Profile.mdx#quoted-projects) to find the project that uses it.
+
+<img className={styles.demo} src={syncDemo} width={1488} height={930} loading="lazy" alt="Confirm that version 1 should replace the draft and check that its process matrix returns from two rows to one" />

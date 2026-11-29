@@ -1,0 +1,40 @@
+---
+title: Set up a KLaPump
+sidebar_label: KLaPump
+description: Supply a reference oxygen-transfer coefficient and apply the temperature correction in each receiving CSTR.
+---
+
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment'
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import klaPumpDemo from '@site/static/img/tutorials/dataset/kla-pump-en.gif'
+
+<PreviewFragment />
+
+Use a **KLaPump** when your operating data give the volumetric oxygen-transfer coefficient, KLa. Enter the reference KLa in d⁻¹. SIMPO applies it to the receiving CSTR with the pump's temperature correction.
+
+Choose **Add → New Pump → KLaPump**. In **Connections**, assign **From** to this pump, **Flow** to a single named KLa series such as `KLa_5`, and **Into** to the CSTR. Use separate named series for air or water flows. Set the pump parameters and click **Apply**, then **Parse** to save the DataSet. In the Project calculation console, select **Forward Euler**. [Create the pump and its connection](../Pumps.mdx#connect)
+
+## KLaPump fields and shared inputs {#klapump}
+
+| Field or location | Meaning and entry |
+| --- | --- |
+| `θ` in pump details | Positive, dimensionless factor, initially `1`. Keep 1 to apply the supplied KLa directly. If the series was established at a reference temperature and needs adjustment, enter its temperature factor. |
+| `TRef` in pump details | Reference water temperature for the input KLa, initially `20` °C. Enter `15` for coefficients established at 15 °C. |
+| Flow on the connection | Enter finite, nonnegative reference KLa values in d⁻¹. SIMPO uses the water temperature of each receiving CSTR to calculate $KLa_{tank}=KLa_{ref}\,\theta^{T-T_{ref}}$. |
+| Saturation model in the receiving CSTR | Determines the oxygen concentration approached by aeration. For BSM1 select **Constant** and enter **8 mg O₂/L**. Direct KLa bypasses the diffuser count, depth, α and β settings. [CSTR settings](../Tanks/CSTR.mdx) |
+
+A KLaPump can connect the same series to several reactors. Each receives the full reference coefficient and applies its own temperature correction. For example, supply **100 d⁻¹** to two tanks with `TRef = 15` and `θ = 1.024`. The tank at 15 °C receives 100 d⁻¹ and the tank at 20 °C receives about 112.59 d⁻¹. If several KLaPumps use the same series, they must agree on TRef. A CSTR accepts at most one direct KLa connection. A CSTR using direct KLa uses that as its sole aeration method. Other tanks in the same model can use AirPump.
+
+The recording uses **List → Pumps → +** to add a KLaPump. It sets `θ = 1` and `TRef = 20` °C and clicks **Apply**.
+
+<img className={styles.demo} src={klaPumpDemo} width={1488} height={930} loading="lazy" alt="Add a KLaPump from the Pumps list, set θ to 1 and TRef to 20 °C, and click Apply" />
+
+## Enter the BSM1 dry-weather open loop {#bsm1}
+
+| From | Flow | Into | Series value |
+| --- | --- | --- | ---: |
+| `KLaPump34` | `KLa_34` | `Tank3` | 240 d⁻¹ |
+| `KLaPump34` | `KLa_34` | `Tank4` | 240 d⁻¹ |
+| `KLaPump5` | `KLa_5` | `Tank5` | 84 d⁻¹ |
+
+Set both pumps to `θ = 1` and `TRef = 20`. At an instant when Tank5 has 2 mg/L of dissolved oxygen, the contribution of aeration to the concentration change is $84\times(8-2)=504$ mg O₂/(L·d). In the closed-loop case, the Controller adjusts `KLa_5`. In an Assessment formula, `KLa_5` reads the effective input signal, while `Tank5.KLa` reads the transfer coefficient actually applied to the tank, including its temperature correction. [Inspect these connections and values in the BSM1 cases](../../../CaseStudy/BSM1/Setup.mdx#aeration)

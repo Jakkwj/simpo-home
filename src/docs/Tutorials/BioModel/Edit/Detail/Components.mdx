@@ -1,0 +1,17 @@
+---
+title: Components
+---
+
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import componentsDemo from '@site/static/img/tutorials/biomodel/edit/components-en.gif'
+
+<span id="Components" className={styles.sectionAnchor} />
+<span id="1-components" />
+
+A component is a substance or biomass whose concentration the model tracks. Click **Components** in the matrix toolbar, click **+**, and enter a symbol and unit. For dissolved oxygen, for example, enter `S_O2` and `mg/L`. The name and description are optional. Close the dialog to see the new component as a column in the matrix.
+
+- **Symbol** must be unique. Use letters A–Z or a–z, digits, and underscores. Consecutive underscores are invalid. Start soluble component symbols with `S_` and particulate ones with `X_`, as in `X_OHO`. These two groups settle differently. After parsing, SIMPO places soluble components before particulate components.
+- **Unit** is required and appears on result plots. When you choose a standard-library symbol in either Components or Parameters, SIMPO fills in its unit, name, and description. Check these fields and edit them if needed.
+- Select rows to copy or delete them. Use Ctrl-click or Shift-click to select multiple rows. To change their order, click **Sort** and drag a row handle.
+
+<img className={styles.demo} src={componentsDemo} width={1488} height={930} loading="lazy" alt="Add S_NH, enter its name, and find the new component column in the matrix" />

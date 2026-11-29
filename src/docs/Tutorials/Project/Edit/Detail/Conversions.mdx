@@ -1,0 +1,62 @@
+---
+title: Conversions and weights
+---
+
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import conversionsDemo from '@site/static/img/tutorials/project/conversions-en.gif'
+import weightsDemo from '@site/static/img/tutorials/project/weights-en.gif'
+
+## Map BioModel components to DataSet targets {#conversions}
+
+:::info[This is where the BioModel and DataSet come together]
+**Conversions are the step that connects the BioModel and DataSet for a Project calculation.** Creating the Project selects the model and data set to use. The conversion table tells SIMPO which model components represent each reported target and how to express the prediction in the units of the measurement.
+
+For example, the BioModel calculates a component called `S_NH4`, while the DataSet records ammonium as `NH4` in tank T2. Mapping the two lets you compare the predicted and measured ammonium in T2 on the same plot. The mapping belongs to this Project's **Solution**, so you can pair the same model with another DataSet that uses different measurements or units.
+:::
+
+### Fill in the conversion table
+
+1. In the project draft, open **Detail → Solution → Conversions**. **Find the DataSet target in the rows and the BioModel components in the columns.** Read the units beside the target and component names, then check how the measurement is reported. For example, ammonium measured as nitrogen and the corresponding prediction should both be in mg N/L.
+2. Click the cell at the intersection, enter how much target concentration one unit of that component contributes, and click **Set**. For any tank at any time, **the predicted target is the sum of the component concentrations multiplied by their coefficients in that row**. Leave a cell empty or enter `0` when that component contributes nothing.
+3. When creating a project without a Solution workbook, SIMPO initially sets a coefficient of `1` for exact symbol matches. Map different names such as `NH4` and `S_NH4` yourself. Even for matching names, check the units and what the measurement represents. Close the table and click **Parse** to save.
+
+| DataSet target (row) | What to enter in the BioModel columns | Check the result |
+| --- | --- | --- |
+| `DO`, dissolved oxygen | Enter `1` under `S_O2` when both quantities are in mg O₂/L. | A model concentration of 2 mg O₂/L should give a predicted DO of 2 mg O₂/L. A target marked as **Dissolved Oxygen** in the DataSet can have at most one nonzero coefficient. |
+| `NH4`, ammonium as nitrogen | Enter `1` under `S_NH4` when both are expressed as nitrogen. | If `S_NH4` in T2 is 4 mg N/L, predicted `NH4` in T2 should also be 4 mg N/L. Compare it with the observation from that tank and sampling time. |
+| `TSS`, total suspended solids | In the BSM1 example, the columns `X_I`, `X_S`, `X_BH`, `X_BA` and `X_P` each use their model's solids conversion parameter, all set to `0.75`. | If those five particulate concentrations add up to 400 mg COD/L, predicted TSS is 300 mg/L. For a different model, use its particulate components and solids conversion factors. |
+
+<img className={styles.demo} src={conversionsDemo} width={1488} height={930} loading="lazy" alt="Read the conversion table by target row and component column, and check the DO to S_O2 and NH4 to S_NH4 mappings" />
+
+The same approach works for a custom nitrogen target. If the measurement is represented by `S_NH4 + S_NO3 + 0.1 × X_H`, enter `1`, `1` and `0.1` in those columns. Here `0.1` is the example's biomass-to-nitrogen factor. Use a value consistent with your model and the measurement method.
+
+### Split a measured influent total into components {#inflow}
+
+A DataSet can record the influent as a target, while the model needs an influent concentration for each component. When a single influent target covers several components, **also set their baseline values for that inlet under Solution → Inflow**. A total COD measurement alone cannot tell you how much is soluble and how much is particulate. [Set the influent component baselines](./Variables.mdx#value)
+
+Suppose a simplified influent contains only two COD components, `S_S` and `X_S`. Both have coefficient `1` in the COD row, and neither has a separate influent measurement. The first DataSet record is 100 mg COD/L. Set this inlet's component baselines to 30 and 70 mg COD/L in the Solution.
+
+| Influent record | DataSet COD | Assigned to `S_S` | Assigned to `X_S` |
+| --- | ---: | ---: | ---: |
+| First | 100 | 30 | 70 |
+| Next | 120 | 36 | 84 |
+
+All values are in mg COD/L. The baselines add up to the first measurement. SIMPO then allocates the next measurement in proportions of 30% and 70%, giving `36 + 84 = 120`. If a component has its own usable one-to-one influent series, SIMPO accounts for its contribution first and distributes the remainder to the other components. Use influent fractionation data to choose the proportions for your plant.
+
+### Add a target just for this Project {#additional-targets}
+
+Open **Additional Targets** from **Conversions**, then enter a new symbol and unit. For example, to report ammonium nitrogen plus nitrate nitrogen, add `NH4_NO3_N` in mg N/L. For the **predicted curve**, enter `1` under the model components `S_NH4` and `S_NO3` in the new row of the main conversion table. To overlay **points derived from measurements**, enter `1` under the existing DataSet targets `NH4` and `NO3` in the Additional Targets table. If both were measured in the same tank at the same time at 3 and 5 mg N/L, the derived observation is 8 mg N/L. These derived points are for plotting. Assign fitting weights to the original measurement series.
+
+## Weight measured targets {#weights}
+
+Once the mapping is in place, **Weights** determines the influence of each measured series on the score. First check [which targets were measured in each tank](../../../DataSet/Edit/Detail/Inputs.mdx). Then open **Solution → Weights**. Targets are still the rows, but **the columns are now tanks**.
+
+Suppose T2 has observations for both ammonium and dissolved oxygen, and ammonium is the calibration priority. Set the `NH4` row and `T2` column to `2`, leave `DO` in `T2` at `1`, confirm the edit and click **Parse** to save. The T2 ammonium series now has twice the scoring weight of T2 dissolved oxygen. At the same parameter values, the predicted ammonium concentration stays the same. Weights must be nonnegative. Use `0` to exclude a series when others have positive weights. If all the weights for the measured series are zero, SIMPO uses equal weights.
+
+<img className={styles.demo} src={weightsDemo} width={1488} height={930} loading="lazy" alt="Set the NH4 weight for tank T2 to 2, keep the DO weight at 1, and confirm the edit before saving" />
+
+In Uncertainty and Estimation, Dynamic runs use weighted Nash–Sutcliffe efficiency (NSE) over the time series. Steady-State Dynamic runs score the dynamic phase. A Steady-State run scores the weighted error between each final prediction and the arithmetic mean of the valid observations for that series. [How estimation scores are calculated](../../Calculation/Estimation.mdx#setup)
+
+## Verify the mapping with a simulation {#verify}
+
+After saving, run a [baseline Simulation](../../Calculation/Simulation.mdx#run). Under **Calculation → Simulation**, choose a tank and target with measurements, such as `T2 → NH4`. Check the units, sampling times and magnitudes of the predicted curve and observed points. If no observations appear, check where the DataSet stores the measurements for that tank and target. If predictions repeatedly differ by a fixed factor, recheck the measurement basis and conversion coefficients. Adjust the fitting weight once you have confirmed that the two series represent the same quantity. [Select a tank and target in the results](../../Calculation/Results.mdx#simulation)

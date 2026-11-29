@@ -24,7 +24,7 @@ import config from '@generated/docusaurus.config'
 
 例如，在分析一段水温逐渐下降的运行记录时，可以将对应的温度数据与进水、流量等输入一起用于模拟，再结合结果观察模型对这段运行条件的响应。
 
-**未填写温度时，默认按 20 ℃ 计算。** 对于恒温场景，也可以填写固定温度。具体操作可参阅 [Environment 温度输入教程](/zh/docs/Tutorials/DataSet/Edit#environment)。
+**未填写温度时，默认按 20 ℃ 计算。** 对于恒温场景，也可以填写固定温度。具体操作可参阅 [Environment 温度输入教程](/zh/docs/Tutorials/DataSet/Edit/Detail/Environment)。
 
 ---
 
@@ -34,7 +34,7 @@ import config from '@generated/docusaurus.config'
 
 同时，饱和溶解氧不再固定使用原来的 **9.02 mg/L**。当温度留空、采用默认的 **20 ℃** 时，对应的饱和溶解氧为 **9.092426042885567 mg/L**，约为 **9.09 mg/L**。
 
-这意味着，即使没有新增温度数据，默认温度下的饱和溶解氧取值也有调整。对比升级前后的曝气模拟结果时，可以结合这一变化核对溶解氧结果。计算方法可参阅[饱和溶解氧的水温修正](/zh/docs/Tutorials/DataSet/Edit#do-temperature)。
+这意味着，即使没有新增温度数据，默认温度下的饱和溶解氧取值也有调整。对比升级前后的曝气模拟结果时，可以结合这一变化核对溶解氧结果。计算方法可参阅[饱和溶解氧的水温修正](/zh/docs/Tutorials/DataSet/Edit/Detail/Environment#do-temperature)。
 
 ---
 
@@ -44,7 +44,7 @@ import config from '@generated/docusaurus.config'
 
 例如，对于采用 20 ℃ 参考值的动力学参数，可以在速率表达式中加入 `theta_H**(T-20)` 这样的温度修正因子，其中 `theta_H` 为模型中定义的温度系数。具体形式与系数取值应按所用模型设定。
 
-**动力学温度修正需要在 Rate 中明确写出。** 系统会计算含 `T` 的表达式，其他参数不会自动添加温度修正。写法与示例可参阅 [Rate 中的水温 T](/zh/docs/Tutorials/BioModel/Edit#rate-temperature)。
+**动力学温度修正需要在 Rate 中明确写出。** 系统会计算含 `T` 的表达式，其他参数不会自动添加温度修正。写法与示例可参阅 [Rate 中的水温 T](/zh/docs/Tutorials/BioModel/Edit/Detail/Processes#rate-temperature)。
 
 ---
 

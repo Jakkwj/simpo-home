@@ -1,0 +1,30 @@
+---
+title: Version
+---
+
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import publishDemo from '@site/static/img/tutorials/project/publish-en.gif'
+import versionDemo from '@site/static/img/tutorials/project/version-en.gif'
+
+## Publish the current project {#publish}
+
+1. In the personal draft, click **Detail → Parse**, then run the calculation you want to preserve. Publishing requires a saved result. If a linked draft changed or an existing result is marked for recalculation, refresh the affected results first.
+2. Open **Version → Release**. Review the next version number, choose **Private** or **Public**, enter a description of what changed and click **Submit**.
+3. Open the numbered entry. Under **Profile**, check the exact BioModel and DataSet versions. A project release pins its inputs. If an input is still a draft, SIMPO reuses a suitable matching release or creates an input release. The snapshot also includes the project's Solution and saved results.
+
+<img className={styles.demo} src={publishDemo} width={1488} height={930} loading="lazy" alt="Enter release notes and publish the project as version v2" />
+
+**Sort** changes the display order when there is more than one release. **Print** opens the version history for printing or saving as a PDF.
+
+## Control who can use a release {#sharing}
+
+Open the release entry's menu and choose **Privacy**. A **Public** project and its two pinned inputs are public, shareable and cloneable. Review the linked names and versions before confirming.
+
+For a **Private** project, enable **Allow sharing** to use a share link. To let a recipient make an editable copy, also enable **Allow cloning**. **Sync permissions** applies the same private, sharing and cloning settings to the two referenced input versions. Turn it off to leave the input permissions as they are, for example when another public project still uses an input version. Save the permissions before copying the enabled link.
+
+<img className={styles.demo} src={versionDemo} width={1488} height={930} loading="lazy" alt="Review the visibility of project version v1 and its Sync permissions control for private inputs" />
+
+## Restore or remove one version {#restore}
+
+- **Sync** in a numbered entry's menu restores that release to the project draft, including the saved Solution, results and exact input references. Confirm the version number. The draft may now reference released inputs, so check **Profile** before continuing work.
+- **Delete** in that entry's menu removes the selected project release. To remove the entire project and all versions, use the [Personal list](../Manage.mdx#row-menu).

@@ -1,0 +1,30 @@
+---
+title: 资料
+---
+
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import profileDemo from '@site/static/img/tutorials/biomodel/profile/overview-zh.gif'
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment'
+
+<PreviewFragment />
+
+<span id="profile" className={styles.sectionAnchor} />
+<span id="Profile" />
+<span id="资料--profile" />
+
+打开模型后点击**资料 / Profile**，可以核对模型来源、规模，以及哪些项目正在使用它。登录后打开具体发布版本时可见**详情**和**资料**两个标签。若要管理版本，请返回个人模型草稿。通过分享链接查看模型时，未登录只显示**详情**。每张卡片右上角都有全屏按钮，点击可放大该卡片，再点击右上角的关闭按钮或按 Esc 返回。
+
+| 卡片 | 可以查看什么 |
+| --- | --- |
+| **描述 / Description** | 当前草稿或所选版本的说明。要修改草稿描述，回到[详情 → 编辑](./Detail/Actions.mdx)并提交。 |
+| **论文 / Paper** | 已关联论文的标题。点击标题会在新窗口打开 DOI 页面。如果旁边还有**资源 / Resource**，可用它打开 SIMPO 收录的对应资料。 |
+| **数量 / Amount** | 参数数、溶解性组分数、组分总数、反应速率数和组成行数。溶解性组分包含在组分总数内，反应速率数对应过程矩阵的行数。 |
+| **被引用 / Quoted By** | 引用此模型的项目及其使用的 BioModel 版本。可搜索项目名称或创建者。 |
+
+## 查找引用某个版本的项目 {#quoted-projects}
+
+1. 从模型草稿进入**资料 → 被引用**，在搜索框输入项目名称或创建者。点击卡片右上角的全屏按钮，可以查看更多列。
+2. 对照**名称**和**生化模型版本 / BioModel Version** 两列。前者标明项目自身是草稿还是发布版本，后者才是它使用的模型版本。例如，项目名称带 `Draft`、模型版本为 `v1`，表示这个项目草稿使用已经发布的模型 `v1`。
+3. 点击项目名称可打开有权查看的项目。在模型草稿的引用表中点击 `v1` 等版本标记，可进入相应模型版本，再在**资料**中查看引用这一具体版本的项目。
+
+<img className={styles.demo} src={profileDemo} width={1488} height={930} loading="lazy" alt="在资料页查看模型信息，放大被引用卡片，搜索项目并核对它使用的模型版本" />

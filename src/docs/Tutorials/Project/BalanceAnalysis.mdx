@@ -4,6 +4,9 @@ title: Balance Analysis
 sidebar_label: Balance Analysis
 ---
 
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import balanceDemo from '@site/static/img/tutorials/project/balance-en.gif'
+
 # Balance Analysis
 
 Balance Analysis explains what enters and leaves your simulated system, what
@@ -12,9 +15,8 @@ for the change in stored material. Use it after a **Simulation**, or for the
 final best-solution simulation from **Uncertainty** or **Estimation**, to
 investigate an element such as nitrogen, an individual Component, or a combined Target.
 
-The usual workflow is: **run the simulation → open Balance Analysis → choose
-the accounting item → review its balance and any diagnostics → inspect the
-reaction contributions**.
+Run the simulation, open **Balance Analysis** and choose an accounting item.
+Check the total balance and any diagnostics before inspecting the individual reactions.
 
 ## Obtain balance results {#getting-results}
 
@@ -53,13 +55,7 @@ contain enough information to reconstruct balance results. If there is no
 usable best solution, no completed balance snapshot, or no saved information
 confirming its best-solution source, the analysis is unavailable in the dashboard.
 
-For **Composition**, supply the relevant coefficients in the BioModel. For
-**Target**, provide the corresponding Conversion in the Project Solution.
-Within a supplied Composition row, blank cells in existing Component columns
-mean zero, following the BioModel convention. Entirely blank rows are omitted.
-Missing Component columns and nonempty expressions that cannot be resolved
-remain accounting issues. Component analysis can still be available when no
-Composition was supplied.
+### Why are balance results missing from an older case?
 
 If an older result has no balance data, use an updated calculation client and
 run the simulation again. Enable **Recalculate** when necessary to avoid
@@ -102,6 +98,8 @@ there is no usable saved balance snapshot. An incomplete item or an excessive
 difference can still be opened for diagnosis; those findings do not by
 themselves disable the button.
 
+<img className={styles.demo} src={balanceDemo} width={1488} height={930} loading="lazy" alt="Open Balance Analysis and switch from Mass Balance to Reaction Analysis" />
+
 ## Choose what to account for {#dimensions}
 
 Choose the **Accounting dimension**, then the item in the second dropdown.
@@ -114,11 +112,22 @@ original order of items within each group.
 | Component | What happens to one modeled state variable? | Ammonium or dissolved oxygen |
 | Target | What is the balance of a reporting quantity defined by Conversion? | COD or TSS formed from several Components |
 
-Empty Composition rows are omitted. A Target with exactly one nonzero
-Conversion coefficient equal to `1` duplicates its Component, even when its
-name or unit label differs; select that **Component** instead. If no distinct
-Targets remain, Target is absent from the dimension selector. A nonempty
-definition with missing or unsupported coefficients may instead be shown as
+### Why is a Composition item missing?
+
+For **Composition**, supply the relevant coefficients in the BioModel. For
+**Target**, provide the corresponding Conversion in the Project Solution.
+Within a supplied Composition row, blank cells in existing Component columns
+mean zero, following the BioModel convention. Entirely blank rows are omitted.
+Missing Component columns and nonempty expressions that cannot be resolved
+remain accounting issues. Component analysis can still be available when no
+Composition was supplied.
+
+### Why are there fewer Targets than in the DataSet?
+
+A Target with one nonzero Conversion coefficient equal to `1` duplicates a
+Component, even if the name or unit label differs. Select that **Component**.
+If every Target duplicates a Component, the dimension selector omits Target.
+A nonempty definition with missing or unsupported coefficients may appear as
 incomplete.
 
 For a combined Target, the external-stream details show the weighted
@@ -144,6 +153,8 @@ the contributions.
 | Constraint contribution | Compensation needed to maintain an imposed concentration. It is not necessarily measured oxygen supply, dosing, or removal. Check the Constraints applied in this run and their saved details. |
 | Inventory increase or decrease | The change in material stored in tanks, calculated using saved concentrations and tank volumes. An increase is a sink; a decrease is a source. |
 
+### Which contributions enter the accounting?
+
 The accounting compares **inputs plus sources** with **outputs plus sinks**.
 It does not require inlet and outlet loads alone to be equal. If a Constraint
 contribution is inferred from the remaining gap, closure after that compensation
@@ -156,6 +167,8 @@ calculations use constraint values averaged with the selected steady-state
 input averaging method, without flow weighting; dynamic calculations use the
 time-dependent constraint values. Historical results must be interpreted using
 what was applied and saved for that run.
+
+### Read the ribbon widths and percentages
 
 The Sankey diagram flows from left to right. Ribbon width represents the
 quantity in the displayed unit. The left percentages use total inputs/sources;
@@ -222,6 +235,13 @@ unavailable analysis must not be interpreted as a successful check.
 | Steady state not converged / convergence unknown | The saved state cannot confirm steady-state closure. Review the calculation report. |
 | Closed with inferred Constraint compensation | The gap was used to infer compensation. Review the uncompensated gap and Constraint details before interpreting it as physical supply. |
 
+For negative or non-finite concentrations, review the affected Component,
+tank, anomaly type, first occurrence, minimum value, and affected sample count
+where saved. Older results may lack these details. A negative concentration
+is different from a negative Composition coefficient or a negative net reaction.
+
+### What does “Every reaction preserves this quantity” mean?
+
 **Every reaction preserves this quantity** is a separate property of the
 reaction definitions, including reactions that were inactive during this run.
 “Yes” means each reaction individually preserves the
@@ -229,10 +249,19 @@ weighted quantity. “No” means at least one reaction can change it, as with
 ammonium consumption. A complete balance can still close when that reaction
 contribution is included.
 
-For negative or non-finite concentrations, review the affected Component,
-tank, anomaly type, first occurrence, minimum value, and affected sample count
-where saved. Older results may lack these details. A negative concentration
-is different from a negative Composition coefficient or a negative net reaction.
+### Interpret the absolute difference, relative difference and tolerances
+
+For total inputs/sources `I` and total outputs/sinks `O`:
+
+```text
+Absolute difference = |I − O|
+Relative difference = |I − O| / (I + O) × 100%
+```
+
+Read the absolute tolerance in the item's unit and the relative tolerance as
+a percentage. A dynamic difference is flagged when **both** tolerances are
+exceeded. When the denominator is zero, use the reported status rather than
+dividing by zero. This percentage is not the relative error of a concentration.
 
 ## Understand dynamic accuracy {#dynamic-accuracy}
 
@@ -246,18 +275,6 @@ from every internal solver step. **Increasing resolution** usually provides
 more saved points and can improve this integration; solver tolerance controls
 the numerical solution itself. Cubic splines cannot reconstruct an event that
 was not adequately sampled and do not guarantee exact closure.
-
-For total inputs/sources `I` and total outputs/sinks `O`:
-
-```text
-Absolute difference = |I − O|
-Relative difference = |I − O| / (I + O) × 100%
-```
-
-Read the absolute tolerance in the item's unit and the relative tolerance as
-a percentage. A dynamic difference is flagged when **both** tolerances are
-exceeded. When the denominator is zero, use the reported status rather than
-dividing by zero. This percentage is not the relative error of a concentration.
 
 Large production and consumption may nearly cancel. A small integration
 difference can therefore be a large fraction of the remaining net amount.
@@ -306,16 +323,26 @@ generate image files in advance.
 
 ## Common questions {#faq}
 
-- **Why is Composition missing?** Check that the model used for this run had
-  a nonempty Composition definition. After correcting and saving the model and
-  Project, rerun; an old result does not acquire the new definition automatically.
-- **Why is Target missing?** All Targets may duplicate Components, or no usable
-  Conversion may be available. Check Component and the saved definitions.
-- **Why is there no ribbon?** A zero quantity has no ribbon. Incomplete data
-  can also prevent drawing; read the status and tables to distinguish the cases.
-- **Why do the reactions not balance by themselves?** They can draw on influent
-  or initial inventory, or feed effluent and other processes. Review Mass Balance
-  for the full accounting.
+### Can I trace ammonia in one inlet to nitrate, nitrogen gas or biomass?
+
+The saved balance reports each Component's sources and sinks and each reaction's
+production and consumption. It cannot assign molecules from an individual inlet
+to final products. Follow the Component balances and reaction details to inspect
+the transformations represented by the model.
+
+### How do I read ThOD or Charge when coefficients are negative?
+
+Use the signed terms and check reaction, physical and Constraint contributions
+for the selected quantity. The sign of an equivalent can put it on the other
+side of the diagram from the physical stream. The model's reaction-by-reaction
+check shows whether that definition is preserved.
+
+### Why is there no ribbon?
+
+A zero contribution has no ribbon. Missing or invalid results can also prevent
+drawing. Read the diagram status and consult the signed tables to distinguish a
+recorded zero from a missing value. If only consumption is present, look in Mass
+Balance for inflow or initial inventory supplying the reactions.
 
 For command-line retrieval of these saved results, see
 [`get-calculation-result`](../SimpoCLI/get-calculation-result).

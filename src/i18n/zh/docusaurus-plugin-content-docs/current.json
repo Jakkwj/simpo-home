@@ -7,9 +7,45 @@
     "message": "使用指南",
     "description": "The label for category Tutorials in sidebar docs"
   },
+  "sidebar.docs.category.Tutorials/BioModel/Edit": {
+    "message": "编辑",
+    "description": "The label for the BioModel editing guides in the docs sidebar"
+  },
+  "sidebar.docs.category.Tutorials/BioModel/Edit/Detail": {
+    "message": "详情",
+    "description": "The label for the BioModel detail guides in the docs sidebar"
+  },
   "sidebar.docs.category.Tutorials/DataSet/Edit": {
     "message": "编辑",
     "description": "The label for the DataSet editing guides in the docs sidebar"
+  },
+  "sidebar.docs.category.Tutorials/DataSet/Edit/Detail": {
+    "message": "详情",
+    "description": "The label for the DataSet/Edit/Detail guides in the docs sidebar"
+  },
+  "sidebar.docs.category.Tutorials/DataSet/Tanks": {
+    "message": "池体",
+    "description": "The label for the DataSet tank guides in the docs sidebar"
+  },
+  "sidebar.docs.category.Tutorials/DataSet/Pumps": {
+    "message": "泵",
+    "description": "The label for the DataSet pump guides in the docs sidebar"
+  },
+  "sidebar.docs.category.Tutorials/Project/Edit": {
+    "message": "编辑",
+    "description": "The label for the Project/Edit guides in the docs sidebar"
+  },
+  "sidebar.docs.category.Tutorials/Project/Edit/Detail": {
+    "message": "详情",
+    "description": "The label for the Project/Edit/Detail guides in the docs sidebar"
+  },
+  "sidebar.docs.category.Tutorials/Project/Calculation": {
+    "message": "计算",
+    "description": "The label for the Project/Calculation guides in the docs sidebar"
+  },
+  "sidebar.docs.category.Tutorials/Project/Calculation/Modes": {
+    "message": "执行模式",
+    "description": "The label for steady-state and dynamic execution settings in the docs sidebar"
   },
   "sidebar.docs.category.Change Log": {
     "message": "更新日志",

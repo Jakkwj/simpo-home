@@ -1,0 +1,19 @@
+---
+title: Profile
+---
+
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import profileDemo from '@site/static/img/tutorials/project/profile-en.gif'
+
+Open **Profile** from the draft or a release you can access. The cards identify the study and the versions of its model and data set.
+
+| Card | What to check |
+| --- | --- |
+| **Description** | Read the project description, including Markdown formatting. To change a draft's text, use **Detail → Solution → Edit**. |
+| **Paper** | Click the paper title to open its DOI. A **Resource** badge also links to the SIMPO resource entry when one exists. |
+| **BioModel** and **DataSet** | Read the linked resource name, version, creator and description. A draft is shown as **Draft**. Click a resource name to open the linked version when you have access. |
+| **Quoted** | Find the project version in the table. Read across the row to check its privacy, linked BioModel, linked DataSet and creation time. Use the search box to narrow the list. |
+
+For example, if two project releases use the same model name but give different results, open each release's Profile and compare the model **version** and data set **version**. Then compare the [calculation reports](../Calculation/Results.mdx) to check which inputs and settings changed. Use the fullscreen control on a card to read a long description or reference table.
+
+<img className={styles.demo} src={profileDemo} width={1488} height={930} loading="lazy" alt="Check the linked BioModel version and expand the DataSet card to inspect the project inputs" />

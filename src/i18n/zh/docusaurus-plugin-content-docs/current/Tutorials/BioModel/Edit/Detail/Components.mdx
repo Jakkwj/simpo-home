@@ -1,0 +1,17 @@
+---
+title: 组分
+---
+
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import componentsDemo from '@site/static/img/tutorials/biomodel/edit/components-zh.gif'
+
+<span id="1-components" className={styles.sectionAnchor} />
+<span id="Components" />
+
+组分是模型计算浓度的对象。在矩阵工具栏点击**组分 / Components**，用 **＋** 新增一行，填写符号和单位。例如，溶解氧可填 `S_O2` 和 `mg/L`。名称和描述可留空。关闭弹窗后，新增组分会出现在矩阵列中。
+
+- **符号 / Symbol** 必须唯一，只能使用英文字母、数字和下划线，不能连续使用下划线。溶解态组分以 `S_` 开头，颗粒态组分以 `X_` 开头，例如 `X_OHO`。两类组分的沉淀行为不同，解析保存后溶解态排在颗粒态之前。
+- **单位 / Unit** 必填，并用于计算结果图。选择标准库已有的符号时，组分表和参数表都会自动带入单位、名称和描述，可以核对后再修改。
+- 勾选行可复制或删除，也可以用 Ctrl 或 Shift 配合鼠标多选。点击**排序 / Sort** 后，拖动行柄调整顺序。
+
+<img className={styles.demo} src={componentsDemo} width={1488} height={930} loading="lazy" alt="在组分表新增 S_NH，填写名称后返回矩阵查看新增的列" />

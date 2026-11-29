@@ -1,0 +1,20 @@
+---
+title: Linked BioModel and DataSet
+---
+
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import linkedInputsDemo from '@site/static/img/tutorials/project/linked-inputs-en.gif'
+
+Open **Profile** first to identify the versions used by this project. In **Detail**, select **BioModel** or **DataSet** to display the corresponding editor.
+
+| View | What to change |
+| --- | --- |
+| **BioModel** | Edit components, parameters, composition coefficients, process stoichiometry and rate expressions in a linked editable draft. See [BioModel Detail](../../../BioModel/Edit/Detail.mdx). |
+| **DataSet** | Edit the flowsheet, targets, tanks, equipment, connections, boundary series and measurements in a linked editable draft. See [DataSet Detail](../../../DataSet/Edit/Detail.mdx). |
+| **Solution** | Return here to review starting values and conversions after changing either input. Check newly created rows and any mappings that use a renamed component, target or tank. |
+
+Clicking **Edit** or **Export** in the header acts on the selected view. **Solution → Export** downloads the project Solution, **BioModel → Export** the model workbook, and **DataSet → Export** the data workbook. Released inputs open read-only. To use a different input version, edit the project and check the version selection.
+
+<img className={styles.demo} src={linkedInputsDemo} width={1488} height={930} loading="lazy" alt="Switch between the linked ASM1 v1 process matrix and the draft DataSet flowsheet in Project Detail" />
+
+A linked draft can be shared by several of your draft projects. See [saving related inputs together](./Actions.mdx#joint-save) before changing it from this editor.

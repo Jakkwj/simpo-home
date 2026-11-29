@@ -4,7 +4,13 @@ sidebar_label: 控制器
 description: 在 DataSet 中连接测点、PI 控制器和流量或 KLa，填写量程与噪声，并在 Project 中试调。
 ---
 
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment'
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import controllerDemo from '@site/static/img/tutorials/dataset/controller-zh.gif'
+
 # 编辑控制器
+
+<PreviewFragment />
 
 控制器通过调节一个输入量，让一个工艺指标维持在设定值附近。例如，希望 Tank5 的溶解氧保持在 2 g O₂/m³，便可让传感器读取 Tank5 的溶解氧，读数偏低时由 PI 控制器提高曝气强度。在 DataSet 中定义在哪里测、测什么、按什么参数控制、调节哪个输入。要看到工艺怎样响应，再到包含生化模型和运行条件的 Project 中试调。
 
@@ -16,6 +22,8 @@ description: 在 DataSet 中连接测点、PI 控制器和流量或 KLa，填写
 4. 按下面三个页签填写，点**应用**，再在 DataSet 页面点**解析（Parse）**校验并保存。新控制器的 PI 参数还没填全时，可以**保存为待整定草稿**。补齐并应用后，它才会在模拟中参与反馈控制。
 
 每个操纵量只能由一个控制器调节。例如 `Q_a` 是一个可独立调节的 Flow，`Q_0+Q_r` 是两股流量的和。若要调节其中的回流，应连接到 `Q_r`。流程图的**工具 → 信号**可以显示或隐藏绿色控制线。
+
+<img className={styles.demo} src={controllerDemo} width={1488} height={930} loading="lazy" alt="新增 PI_1，以 T1 的 O2 为测量值，设定值填 2 mg/L，选择 Qair 作为操纵量并应用" />
 
 ## 传感器 {#sensor}
 
@@ -35,7 +43,7 @@ description: 在 DataSet 中连接测点、PI 控制器和流量或 KLa，填写
 | BSM Class C0 / C1 | 八级滞后，20 分钟跟上 90% | C0 连续更新。C1 每 5 分钟更新一次，期间保持上次读数。 |
 | BSM Class D | 每 30 分钟采样，再延迟一个采样周期 | 每 30 分钟更新一次。第 0 分钟的样本在第 30 分钟送给 PI。 |
 
-例如 Class A 探头最初读 2 g O₂/m³，实际溶解氧突然升到 4 并保持，关闭噪声时，1 分钟后约读 3.8。在这一分钟**以内**读数也在变化。在**固定参数**可查看实际生效的响应时间、采样方式和初值。已有基准案例还可能保存理想传感器的响应与初态。[传感器计算原理与算例](./Edit.mdx#sensor)
+例如 Class A 探头最初读 2 g O₂/m³，实际溶解氧突然升到 4 并保持，关闭噪声时，1 分钟后约读 3.8。在这一分钟**以内**读数也在变化。在**固定参数**可查看实际生效的响应时间、采样方式和初值。已有基准案例还可能保存理想传感器的响应与初态。[传感器计算原理与算例](./Edit/Detail/Sensor.mdx)
 
 ## PI 控制器 {#pi}
 
@@ -71,3 +79,72 @@ BSM1 表 15 列出 28 项可操纵量，包括三股全厂流量、五个池的 
 - **估算全部 PI 参数**对三项都重新估算。SIMPO 先固定输入，让工艺达到稳定工况，再对操纵量施加阶跃、拟合测得的响应。比例增益和积分时间使用 Skogestad 的 SIMC 方法估算，跟踪时间由 SIMPO 单独推算。候选参数还要回到原来的动态输入上验证。若阶跃响应太弱，可能得不到候选值。[SIMC 公式、来源与试调案例](../../CaseStudy/BSM1/Setup.mdx#controller-trial)
 
 图中的**已保存 PI**与**试调**分别使用保存的整定参数和本次填写或估算的参数，两者使用相同的当前设定值和项目输入。全新控制器的基线将操纵量保持在起始运行值。看上图可比较工艺指标与设定值，看下图可检查操纵量的实际变化。**工艺值的平均绝对偏差**按时间平均工艺值偏离设定值的大小，**操纵量累计变化量**累计实际输出每次变化的绝对量，**触限时间占比**给出指令限幅或实际输出处于上下限的时间比例。要保留候选参数，依次点**采用估算值、应用**，再保存 Project。
+
+## 接线、工作表与试调参考 {#controller-workbook}
+
+XLSX 的 `Controller` 工作表有 13 列。一行将一个测量指标、一个连续 PI 控制器与一个独立 Flow 相连。DataSet JSON 同样用 `Controller` 保存这些行，用 `ControllerConfig` 保存 PI 初始状态、传感器噪声通道等内部配置。Project 中的 DataSet 也使用这两个字段。
+
+在「列表 → 控制器」点击加号，可直接在表格和流程图中新建控制器草稿。点击名称打开详情。可以用右侧搜索框或列筛选查找控制器，勾选多行后点击工具栏的垃圾桶可批量删除。
+
+按住 Shift，从 Tank 或 Inflow 图形内部想要的位置拖到控制器输入端，即可从该点起线。已有绿线可以直接拖动测量起点，不用按 Shift。分层沉淀池按所选层确定测点。水流线和绿色信号线共用连线工具：悬浮在线上，拖动线段手柄可平移，双击线段可新增折点；拖动折点可移动，双击折点可删除。绿线的删除按钮断开该端的控制绑定，流程管道不受影响。保存 DataSet 后会保留布局。
+
+| 字段 | 含义与填写规则 |
+|---|---|
+| `Name` | 可修改的唯一名称。重命名时 Dash 保留控制器的内部 ID。 |
+| `SensorPreset` | 下表列出的六种 BSM 预设之一；不开放 Custom 或 Ideal Sensor。 |
+| `SensorLocation` | 测量模拟浓度的位置，填写唯一的 Tank 或 Inflow 名称。 |
+| `SensorTarget` | `Target.Symbol` 中的水质浓度指标，由配套 Solution 的 Target 转换关系计算。 |
+| `SensorUpperLimit` | 传感器量程上限，须为大于 `SensorLowerLimit` 的有限数，单位与被测 Target 一致。 |
+| `ControllerSetpoint` | 固定设定值，须在 `SensorLowerLimit` 到 `SensorUpperLimit` 之间（含两端），单位与测量值相同。 |
+| `ControllerGain` | 有符号的比例增益，单位为操纵量单位/测量单位；误差采用设定值减测量值。 |
+| `ControllerIntegralTime` | 正数，PI 积分时间，单位固定为 day。 |
+| `ControllerTrackingTime` | 正数，抗积分饱和跟踪时间，单位固定为 day；不是微分时间。 |
+| `ControlHandle` | 被调节的独立命名 Flow，可为水 Q、空气 Q 或 KLa，不限于 BSM 的 28 个操作项。 |
+| `HandleLowerLimit` | 操纵量的非负静态下限，单位与对应 Flow 一致。 |
+| `HandleUpperLimit` | 操纵量的静态上限，不小于下限；Q 使用流量单位，KLa 使用 `/d`。 |
+| `SensorLowerLimit` | 量程下限，为有限数，单位与被测 Target 相同。该列位于表尾，留空或旧表缺少该列时按 0 处理。 |
+
+例如 `SensorLocation=Tank5`、`SensorTarget=S_O2`、`ControllerSetpoint=2`、`ControlHandle=KLa_5`，表示根据测得的 DO 调节氧传递。配套 BSM1 闭环模板已填好两个默认回路的 PI 参数。更换位置、指标或操纵对象后，可能需要重新整定；不能因为都是 Q，就认为同一套增益适用于所有回路。
+
+每个 Flow 只能由一个控制器调节。例如可以直接连接排泥支路 `Qw`。标有 `Qin+Qr` 的连接表示计算所得的流量，需要选中希望调节的独立 Flow 所在的支路。当一台泵只对应一个操纵量时，也可以直接连接这台泵。Tank 与 Inflow 的名称须能唯一定位测量点。在「操纵量」页签选择可用的独立 Flow 即可更换控制器输出。更换后若单位发生变化，应核对操纵量范围与 PI 整定参数。
+
+`Controller` 工作表只保留表头时表示开环。旧版 12 列 `Controller` 或 `ControlLoop` 工作表，以及使用 `ControlLoop`、`ControlLoopConfig` 字段的旧 JSON 均可读取。再次保存合并表格式的数据集时使用 `Controller`、`ControllerConfig`。更早的四表格式也有名为 `Controller` 的工作表，SIMPO 按其中的 `Type`、`IntegralTime` 等模块字段识别旧格式，并读取配套 Sensor 和 Actuator。每个工作簿使用一种控制格式。
+
+## 在 Project 中试调 PI {#在-project-中试调-pi}
+
+积分时间和跟踪时间按天输入。编辑器同时显示等效的分钟数或小时数。例如 BSM1 溶解氧控制器使用 0.002 d（2.88 分钟）和 0.001 d（1.44 分钟）。增益旁会显示操纵量单位与测量单位的比值。控制器名称下方的说明给出测量值偏离设定值一个单位时比例项对控制指令的贡献。
+
+在可编辑的 Project 中打开控制器，选择试调时长并点击「试调」。本地开发时，后端直接运行 SimpoClient 源码。使用正式版时，请允许浏览器打开本机安装的 SimpoClient。若错过提示，可在等待期间点击「打开 SimpoClient」。已安装的客户端需要支持控制器试调，并与 Dash 连接同一后端。
+
+试调面板会提示正在准备计算文件。求解开始后，面板显示当前阶段，进度条按本次计划运行的模拟次数和已完成的求解步数更新。有结果可查看时，进度达到 100%。
+
+试调使用弹窗里的控制器和最近保存的 BioModel、DataSet 与 Solution。若同时修改了池容、进水或初态，请先保存这些工艺改动。基线和闭环验证均采用动态前向欧拉法，并使用项目选定的动态输入插值方式。
+
+「估算全部 PI 参数」会重新估算增益、积分时间和跟踪时间。「试调」保留已填的 PI 参数，只估算空白项。PI 参数齐全时，直接比较已保存的 PI 与正在编辑的参数。新建控制器以开环工作点为参照。
+
+估算时，SimpoClient 将外部输入固定在模拟起点的值，将选定手柄固定在工作点，并暂停传感器噪声。连续两个模拟日满足稳定判据后，从同一状态做两次试验，一次保持手柄不变，另一次小幅改变手柄。SIMC 根据两条测量曲线之差估算比例增益和积分时间，SIMPO 单独估算跟踪时间。预热最多 60 个模拟日，与试调观察窗独立。如果工况未稳定或阶跃响应太弱，面板会给出原因。得到候选值后，再恢复项目原始初态、动态输入和噪声进行闭环验证。
+
+同时查看目标值与设定值的偏差以及执行器输出的变化幅度。点击「采用估算值」将候选值填回编辑器，应用控制器并保存 Project 后生效。点击「保存为待整定草稿」会保存图上的连接和已经填写的字段，补齐 PI 参数并应用后才参与模拟。
+
+[BSM1 控制器试调案例](../../CaseStudy/BSM1/Setup.mdx#controller-trial)给出了操作示例和 SIMC 整定法的原始文献。
+
+## 预设与内部配置 {#预设与内部配置}
+
+| `SensorPreset` | 响应过程 | 测量输出 |
+|---|---|---|
+| `BSM_Class_A` | 二阶，T90 = 1 min | 连续 |
+| `BSM_Class_B0` | 八阶，T90 = 10 min | 连续 |
+| `BSM_Class_B1` | 八阶，T90 = 10 min | 每 5 min 采样并保持 |
+| `BSM_Class_C0` | 八阶，T90 = 20 min | 连续 |
+| `BSM_Class_C1` | 八阶，T90 = 20 min | 每 5 min 采样并保持 |
+| `BSM_Class_D` | 无连续滞后环节 | 每 30 min 采样，延迟一个采样周期后保持 |
+
+预设决定探头响应和测量采样方式。每个探头的噪声来源在 Controller 弹窗中选择，随工作簿内部配置一起保存。
+
+没有已保存内部配置的新回路采用明确的 SIMPO 默认策略：连续 PI、启用抗积分饱和，Bias 与 PI 初态为 0，Sensor 初态为 0，Actuator 为理想响应且输入倍率为 1。这是带版本的初始化规则，不是由 BSM 类别或 Flow 类型推断出来的设备特性。迁移已有 BSM1 案例时优先保留原配置：Q_a 执行器仍为一阶 Lag，KLa_5 仍为四分钟响应的二阶 Lag，原 Bias、PI 状态与执行器初值均保留。
+
+XLSX 将内部配置保存在文档属性 `SimpoControllerConfig` 中，旧属性 `SimpoControlLoopConfig` 仍可读取。API 在 DataSet detail 的 `ControllerConfig` 中保存同一份配置。编辑和传递已保存工作簿时应保留这些信息。只复制可见列重新建表会创建新回路，不能带走原动态和初始状态。重命名时保留控制器 ID 和接线。更换已保存参考回路的测点或操纵量时，请在控制器弹窗核对替换后的初始设置。
+
+选择 BSM 预定义噪声时，内置 `builtin:BSM` 提供覆盖 0–14 天的 25 个独立通道。已有 BSM1 回路保留原通道。更长的模拟可以关闭噪声、选择固定种子的随机噪声，或使用覆盖全程的预定义序列。
+
+本次不启用 `FlowSplit`。该表有数据时会拒绝运行；`Controller` 本身不负责求解或校验各分流支路的流量守恒。

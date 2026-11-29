@@ -1,0 +1,23 @@
+---
+title: 参数
+---
+
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import parametersDemo from '@site/static/img/tutorials/biomodel/edit/parameters-zh.gif'
+
+<span id="2-parameters" className={styles.sectionAnchor} />
+<span id="Parameters" />
+
+在矩阵工具栏点击**参数 / Parameters**，用 **＋** 新增参数。先填写符号、单位和默认值，再按需要填写上下界、名称和描述。可勾选行进行复制或删除，或开启排序后拖动行柄。
+
+| 字段 | 填写方法 |
+| --- | --- |
+| 符号 / Symbol | 以英文字母开头，可使用字母、数字和下划线，不能连续使用下划线。符号必须唯一，避开 `T` 等系统保留字。 |
+| 单位 / Unit | 必填。带时间倒数的速率常数应写明时间基准，例如默认值填 `6`、单位填 `/d`，等效于 `0.25` 和 `/h`。按分钟写 `/minute` 或 `/m`，按秒写 `/s`。半饱和常数、产率等按自身的物理单位填写，例如 `mgCOD/L` 或 `gCOD/gCOD`。 |
+| 默认值 / DefaultValue | 必填。新建 Project 时，此值用于初始化 Solution 的变量值。计算使用该 Project 当前的变量值。 |
+| 下限 / LowerBound、上限 / UpperBound | 可留空。两端都填时，下限必须小于上限，默认值应在所填边界内。 |
+| 名称 / Name、描述 / Description | 可留空，适合记录参数含义或来源。 |
+
+新建项目时，已填写的边界会沿用。两端都留空时，默认值 `10` 对应范围 `[1, 11]`，`-10` 对应 `[-11, -1]`，`0` 对应 `[0, 1]`。正值的下、上限分别取默认值的 0.1 倍和 1.1 倍，负值的倍数顺序相反。
+
+<img className={styles.demo} src={parametersDemo} width={1488} height={930} loading="lazy" alt="在参数表将 mu_H 的默认值从 6 改为 4，确认单位为 /d" />

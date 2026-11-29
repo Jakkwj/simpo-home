@@ -1,0 +1,38 @@
+---
+title: Sensitivity
+---
+
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment'
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import demo from '@site/static/img/tutorials/project/sensitivity-en.gif'
+
+<PreviewFragment />
+
+Sensitivity asks which variables affect a prediction near the current operating point. SIMPO runs a baseline and then perturbs one evaluated variable at a time (OAT). For a positive kinetic parameter and a positive target concentration, a positive sensitivity means increasing the parameter raised the prediction at that time. A negative sensitivity means it lowered it.
+
+## Choose the variables and baseline {#setup}
+
+In **Detail → Solution**, check **Value** and enable **Evaluation** for the [variables to test](../Edit/Detail/Variables.mdx#evaluation). For example, choose two kinetic parameters and follow the ammonium target in the outlet. Click **Parse**. At 1% intensity, a baseline of 5.5 is tested at 5.555 while the other independent variables keep their baseline values. For an evaluated value of zero, the OAT calculation uses a small positive reference of `1e-6` for the relative step.
+
+## Set the perturbation and run {#run}
+
+1. Open **Calculation → Console → Sensitivity**. Under **General**, use the same execution mode and input settings as the baseline you want to investigate.
+2. In **Task Settings**, choose the engine. The first letter describes how to express the change in the prediction and the second describes the change in the variable.
+
+   | Engine | Response divided by change in variable |
+   | --- | --- |
+   | `OAT_AA` | Absolute response per unit change in the variable. |
+   | `OAT_RA` | Relative response per unit change in the variable. |
+   | `OAT_AR` | Absolute response per fractional change in the variable. Useful for comparing the effects of the same percentage change on one target. |
+   | `OAT_RR` | Relative response per fractional change in the variable. Useful when comparing targets on different scales. |
+
+3. Set **OAT Intensity (%)**. Start with 1% and record it with the engine. In the relative-output engines (RA and RR), SIMPO divides the change by the perturbed prediction. Values close to zero can produce a large relative response. At exactly zero, the engine uses the absolute change in the output. To compare the response patterns of two or more variables, enable **Plot Correlation**.
+4. Click **Start**. After the result is saved, open **Calculation → Sensitivity**. The example shows `OAT_RR`, a 1% perturbation and the correlation option.
+
+<img className={styles.demo} src={demo} width={1488} height={930} loading="lazy" alt="Choose the OAT_RR sensitivity engine, inspect the 1% intensity and enable Plot Correlation" />
+
+## Read the ranking and response {#results}
+
+- **Rank** identifies the strongest responses over the run. The weighted ranking summarizes the configured targets. Open the variable ranking table in a draft to see their order.
+- **OAT** shows when a response changes sign or reaches its largest magnitude. Select the tank, target and variable of interest. Two parameters can rank similarly and still affect different parts of the time series.
+- **Correlation**, when enabled and available, compares the sensitivity patterns of variables. Values close to +1 or −1 indicate similar or opposing patterns under the selected conditions. If two candidate parameters produce nearly the same response for the available measurements, consider testing them separately in [Estimation](./Estimation.mdx).

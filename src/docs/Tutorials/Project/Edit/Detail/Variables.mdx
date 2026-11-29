@@ -1,0 +1,34 @@
+---
+title: Solution variables
+---
+
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import variablesDemo from '@site/static/img/tutorials/project/variables-en.gif'
+
+In **Detail → Solution**, use the tabs above the table to choose a variable type. The tabs appear for types present in the project.
+
+| Tab | What the rows represent |
+| --- | --- |
+| **Parameter** | Kinetic or stoichiometric parameters from the BioModel. A value here applies to this project. |
+| **Component** | Initial concentrations of model components in a tank. Use the tank dropdown to narrow the list. |
+| **Inflow** | Baseline component concentrations of an inlet. Select the inlet to find its components. |
+| **Volume** | Tank volumes. Check the displayed volume unit before editing. |
+| **Flow** | Flow variables from the DataSet. The unit depends on the signal, including KLa where applicable. |
+
+## Change a baseline value {#value}
+
+Select a type, find the row by name, and click its **Value** cell. Enter the new value and confirm the cell edit. Click **Parse** to validate and save the project. For example, in **Component** choose a tank and look up `S_O2` to change its starting concentration in that tank. Check the **Unit** beside the row. A measured time series and a starting concentration serve different purposes.
+
+For a measured flow or a directly mapped inlet concentration, changing the baseline shifts the entire series. For example, if a flow starts at 1000 m³/d in the DataSet and you enter 1200 m³/d here, SIMPO adds 200 m³/d to each input value. Negative results are clipped to zero. See the [steady-state input example](../../Calculation/SteadyState.mdx#example-from-shift-to-steady-state-result).
+
+The table also supports column filters and text search. If a variable is missing, clear the column conditions and check the type and tank or inlet filters. To change water temperature `T`, edit the linked [DataSet environment](../../../DataSet/Edit/Detail/Environment.mdx). Coefficients that use `T`, such as `theta_H`, remain ordinary BioModel parameters. See [water temperature in a rate](../../../BioModel/Edit/Detail/Processes.mdx#rate-temperature).
+
+## Select variables for analysis {#evaluation}
+
+- Enable **Evaluation** for the rows to include in sensitivity, uncertainty or estimation. To change several rows together, click **Select**, check the rows, then use the evaluation toggle in the toolbar.
+- Set **LowerBound** and **UpperBound** for sampled or estimated variables. Use the units shown and check that the proposed values are meaningful for that variable.
+- **InitialValue** supplies a candidate when the relevant estimation initialization option is enabled. **DecimalPoint** sets the precision used for chromosome encoding. **Value** is the project's baseline for a simulation.
+
+<img className={styles.demo} src={variablesDemo} width={1488} height={930} loading="lazy" alt="Change the baseline value of mu_H to 5.5, enable Evaluation and inspect its bounds" />
+
+After saving, open the [calculation console](../../Calculation.mdx) and choose the task that uses those settings.

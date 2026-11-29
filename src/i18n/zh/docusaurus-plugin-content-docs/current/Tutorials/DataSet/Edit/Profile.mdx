@@ -1,0 +1,24 @@
+---
+title: 资料
+---
+
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import profileDemo from '@site/static/img/tutorials/dataset/profile-zh.gif'
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment'
+
+<PreviewFragment />
+
+进入**资料 / Profile**可以核对当前数据集的来源、规模和引用项目。每张卡片都可通过全屏按钮展开。
+
+| 卡片 | 查看内容 |
+| --- | --- |
+| **描述 / Description** | 显示当前草稿或发布版本的描述。要更新草稿说明，使用[详情 → 编辑](./Detail/Actions.mdx)。 |
+| **论文 / Paper** | 点击论文标题打开 DOI。如果旁边有**资源**入口，可进入 SIMPO 资料库中的论文条目。 |
+| **数量 / Amount** | 显示指标、池体、入流和命名流量的数量。一个命名流量代表一条序列，即使多条连接使用同一个信号也只计一次。 |
+| **被引用 / Quoted By** | 列出引用该数据集的项目及其使用的数据集版本。 |
+
+## 查找引用某个版本的项目 {#quoted-projects}
+
+在草稿的**被引用**卡片中搜索项目；表格较宽时可先展开卡片。**名称**列显示项目自己的草稿或发布状态，**数据集版本**列显示该项目使用的数据集。例如，项目仍是草稿，同时可以固定使用数据集 `v1`。点击项目名称可打开有权查看的项目。在数据集草稿的引用表里，点击数据集版本徽标可打开对应版本。发布版本自己的资料页列出引用该版本的项目。
+
+<img className={styles.demo} src={profileDemo} width={1488} height={930} loading="lazy" alt="展开放大被引用卡片，按项目名搜索并查看所用的数据集版本" />

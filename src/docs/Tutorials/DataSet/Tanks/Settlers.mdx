@@ -1,0 +1,64 @@
+---
+title: Settlers
+---
+
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import settlerDemo from '@site/static/img/tutorials/dataset/settler-en.gif'
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment'
+
+<PreviewFragment />
+
+Choose **Point Settling** to represent separation into clarified water and sludge using a specified settling factor. Choose **Takacs Settling** to resolve solids concentrations at different depths, feed location and solids flux between layers. Both types are available under **New Tank** on the flowchart and **List → Tanks → +**.
+
+## Point Settling {#point-settling}
+
+1. Choose **Point Settling** and open the tank. Enter a **Settling Factor** from 0 to 1 for the separation you want to model. At 0, no particulate matter settles into the blanket. At 1, all particulate matter settles into it. Turn off **BioCalculated** when only flow and solids separation are needed.
+2. Connect the upstream flow to the tank inlet. Take clarified effluent from the **Outlet** and return or waste sludge from the **Blanket**.
+3. In **Measured**, select the zone where the sample was taken. Enter the sampling time and measured targets. Close the dialog and click **Parse** to save.
+
+## Takacs Settling fields {#takacs}
+
+1. In [List → Targets](../Edit/Detail/Flowchart.mdx#targets), find the TSS row and set its **StandardTarget** to **Total Suspended Solids**. The calculation requires one such target. Use the Project’s [Conversions](../../Project/Edit/Detail/Conversions.mdx#conversions) to express TSS in terms of BioModel components.
+2. Choose **New Tank → Takacs Settling → 10 layers** to reproduce BSM1. Other layouts can use **3–10** equal-depth layers. Choose the count when creating the tank. Reopening the tank lets you edit its dimensions and feed layer while keeping the count fixed.
+3. Enter the geometry and settling parameters below. The example values are those of the ten-layer BSM1 configuration. For another clarifier, use its working dimensions and settling parameters based on tests of its sludge.
+
+In the example, use **+** in the tank list to add a ten-layer Takacs settler. Reopen it and check the fixed layer count and the feed at layer 6 from the bottom. With a working depth of 4 m, each layer is 0.4 m thick.
+
+<img className={styles.demo} src={settlerDemo} width={1488} height={930} loading="lazy" alt="Add a ten-layer Takacs settler and check that the feed is in layer 6 and each layer is 0.4 m thick" />
+
+| Field | Example | Meaning and entry |
+| --- | ---: | --- |
+| Name | `Tank6` | Use the same naming rules as for a CSTR. Each numbered layer has its own location within this tank. |
+| BioCalculated | Off | BSM1 models hydraulic transport and settling here. Enable reactions only when the intended clarifier model includes BioModel reactions. |
+| Constant Volume | `True` | Read-only. Water depth stays fixed during the simulation. The `ConstantVolume` column in the `TakacsSettlerTank` worksheet exports as `TRUE`. Importing `FALSE` gives an error. |
+| Area (m²) | 1500 | Horizontal surface area of the water. Enter a finite positive value. All layers have this same area. |
+| Total height (m) | 4 | Working water depth. Enter a finite positive value. Layer thickness equals height divided by layer count. |
+| Volume (m³) | 6000 | Read-only, calculated as area × height. To change the volume, edit the area or depth. Each of these ten layers holds 600 m³ and is 0.4 m thick. |
+| Layer count | 10 | Fixed at creation. Layer 1 is the bottom and layer 10 is the top in this example. |
+| Feed layer (from bottom) | 6 | Choose an integer from **2** to **layer count − 1** so there is at least one layer above and below the feed. A three-layer tank feeds layer 2. |
+| V0Max (m/d) | 250 | Upper limit on calculated solids settling velocity. |
+| V0 (m/d) | 474 | Velocity scale in the double-exponential settling equation. V0Max caps the result of the equation, so V0 can exceed V0Max. |
+| Rh (m³/g SS) | 0.000576 | Hindered-settling coefficient. It governs how settling slows in concentrated sludge. |
+| Rp (m³/g SS) | 0.00286 | Flocculent-settling coefficient. It shapes the settling-velocity curve at low solids concentrations. |
+| Fns | 0.00228 | Non-settleable fraction of the incoming TSS. Enter a fraction from 0 to 1. For feed at 3,000 g SS/m³, the example gives 6.84 g SS/m³ of non-settleable solids. |
+| Xt (g SS/m³) | 3000 | Threshold for settling flux in the clarification zone. If the layer receiving settling solids exceeds Xt, transfer is limited by the smaller flux of the two adjacent layers. |
+
+All six settling parameters must be finite and nonnegative. SIMPO checks that the derived layer thickness and volume are finite and positive. Faster flow and thinner layers can require shorter internal integration steps. The Forward Euler solver applies that limit automatically. [Layer thickness, flow and time step](#takacs-step)
+
+**Connect and check the layers.** Connect the upstream reactor to the settler’s inlet. SIMPO directs this flow to the chosen feed layer. In BSM1, connect the **top** (`Tank6_10`) to Outflow and the **bottom** (`Tank6_1`) to the return-sludge and waste-sludge branches. In the tank dialog, choose **Measured**, then the adjacent **layer** selector. Select **Layer 10** to enter or inspect effluent observations and **Layer 1** for bottom sludge. Enter observations in the layer where each sample was taken. Check the model’s initial component values for each layer in **Project → Solution → Variable**. The inverted shape on the flowchart shows the layer order. The calculation uses the same horizontal area for every layer. [Check the BSM1 layout and results](../../../CaseStudy/BSM1/Setup.mdx)
+
+## Choosing Takacs settling layers {#choosing-takacs-settling-layers}
+
+In the flowchart, select **New Tank → Takacs Settling** and choose 3–10 layers. The **Tanks** list offers the same choices under **+**. The layer count stays fixed when you reopen the tank. BSM1 uses ten layers with the feed at layer 6. Other counts start with the feed nearest 60% of the layer count, counting from the bottom. You can change the feed to any interior layer. A three-layer tank feeds layer 2.
+
+In the tank dialog, use the layer selector immediately after **Measured** to view or edit that layer’s initial values and measurements. Layer 1 is at the bottom. For an eight-layer tank named `Tank6`, the top layer corresponds to `Tank6_8` in the workbook and outlet connections. Imported whole-tank observations appear as a separate option.
+
+## How flow and layer thickness limit the time step {#takacs-step}
+
+Surface area and total depth must be finite and positive. Dividing total depth by the number of layers gives the thickness of each layer. Multiplying that thickness by the area gives the layer volume. Both derived values must also be finite and positive. The model imposes no separate minimum or maximum thickness in metres. For a given total depth, increasing the layer count makes each layer thinner.
+
+The Forward Euler solver applies a **CFL stability limit** at each step. In each layer, it adds the hydraulic speed and the characteristic speed of the settling flux. If the largest of these sums is $u$ (m/d) and the layer thickness is $h$ (m), the settler limits the time step to $0.8h/u$ days. SIMPO uses a built-in safety factor of 0.8. Hydraulic speed is the total settler feed divided by area at the feed layer. The layers above use the effluent flow and those below use the underflow, each divided by area. The settling contribution depends on the solids concentration and the slope of the settling curve.
+
+For example, with 0.4 m layers and an illustrative $u=300$ m/d, the maximum step allowed by the settler is $0.8\times 0.4/300\times 86{,}400=92.16$ seconds. If $u$ doubles to 600 m/d, that upper limit falls to 46.08 seconds. Reaction rates, inlet lag and upcoming sample times can shorten the actual step further. The storm cases still save results every 15 minutes. [BSM1 storm and layer comparison](../../../CaseStudy/BSM1/Results.mdx)
+
+The model also applies a minimum when calculating the **settling flux between layers**. At each internal interface below the feed, downward settling is limited by the smaller of the fluxes the two layers can carry. At an interface above the feed, the receiving layer’s TSS determines which rule applies. At or below the concentration threshold `Xt`, the upper layer supplies the flux. Above the threshold, the smaller of the two layer fluxes applies.

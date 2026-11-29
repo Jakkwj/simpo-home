@@ -1,0 +1,34 @@
+---
+title: 求解变量
+---
+
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import variablesDemo from '@site/static/img/tutorials/project/variables-zh.gif'
+
+在**详情 → 求解配置 / Solution** 中，用表格上方的标签切换变量类型。只有项目实际包含的类型会显示。
+
+| 类型 | 各行表示什么 |
+| --- | --- |
+| **参数 / Parameter** | 生化模型中的动力学或计量参数。在此填写的是本项目使用的值。 |
+| **组分 / Component** | 某个池中组分的初始浓度。可以按池筛选。 |
+| **进水 / Inflow** | 某股进水的组分基准浓度。选择进水名称后再查找组分。 |
+| **体积 / Volume** | 各池体积。修改前核对显示的体积单位。 |
+| **流量 / Flow** | 数据集中的流量变量。单位随信号而定，使用 KLa 的信号会显示相应单位。 |
+
+## 修改基准值 {#value}
+
+选择类型，找到相应行，点击**值 / Value** 单元格，输入新值并确认，再点击**解析保存 / Parse**。例如，在「组分」中选中某个池，查找 `S_O2`，即可设置该池溶解氧的初始浓度。先核对行内的**单位 / Unit**，并区分模拟起点的浓度与各时刻的实测序列。
+
+对于实测流量或直接映射的进水浓度，修改基准值会平移整条序列。例如，数据集中的某条流量序列从 1000 m³/d 开始，这里填入 1200 m³/d，系统就会把每个时刻的流量加上 200 m³/d。平移后低于零的值按零处理。[稳态输入的计算示例](../../Calculation/SteadyState.mdx#从偏移到稳态结果的例子)
+
+表格支持按列筛选和文本搜索。找不到某项时，清除列筛选，并检查当前类型、池或进水的筛选条件。水温 `T` 在关联[数据集的环境表](../../../DataSet/Edit/Detail/Environment.mdx)中设置，`theta_H` 等用于温度修正的系数仍作为普通参数填写。[在速率表达式中使用水温](../../../BioModel/Edit/Detail/Processes.mdx#rate-temperature)
+
+## 选择参与分析的变量 {#evaluation}
+
+- 打开**评价 / Evaluation**，让对应变量参与灵敏度分析、不确定性分析或参数估计。需要批量设置时，点击**选择**，勾选目标行，再使用工具栏的评价开关。
+- 对需要采样或估计的变量，设置**下界 / LowerBound** 和**上界 / UpperBound**。上下界使用行内显示的单位，范围应符合该变量的物理意义。
+- **初始值 / InitialValue** 在启用相应的参数估计初始化选项时作为候选初值；**小数位数 / DecimalPoint** 用于染色体编码精度。**值 / Value** 是项目模拟使用的基准值。
+
+<img className={styles.demo} src={variablesDemo} width={1488} height={930} loading="lazy" alt="将 mu_H 的基准值改为 5.5，打开评价并核对变量上下界" />
+
+保存后打开[计算控制台](../../Calculation.mdx)，选择要使用这些设置的任务。

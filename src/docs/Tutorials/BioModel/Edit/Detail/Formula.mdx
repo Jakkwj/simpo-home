@@ -1,0 +1,25 @@
+---
+title: Formula
+---
+
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import formulaDemo from '@site/static/img/tutorials/biomodel/edit/formula-en.gif'
+
+<span id="Formula" className={styles.sectionAnchor} />
+
+Use the optional Formula table when a Component's concentration is determined by other Components and Parameters. During simulation, SIMPO evaluates the expression using the concentrations in the influent and in each Tank. The Component needs no separate integration step.
+
+For example, suppose `X_H` and `X_I` are the only particulate Components that contribute to total suspended solids (TSS) in your model, and both are measured in gCOD/m³. Register them and `X_TSS` (gTSS/m³) in Components, then define their conversion factors `i_TSS_H` and `i_TSS_I` (gTSS/gCOD) in Parameters. Enter one row to calculate the total.
+
+| Component | Formula |
+| --- | --- |
+| `X_TSS` | `i_TSS_H*X_H+i_TSS_I*X_I` |
+
+1. Open the BioModel Draft's **Detail** page. In the Matrix toolbar, click **Σ (Formula)** to the right of Ionization.
+2. Click **+** to add a row. In the **Component** column, select the component to calculate (here, `X_TSS`), then click **SET**. Each component can have one definition.
+3. Click the **Formula** cell and enter only the right-hand side of the equation. Type a letter or an underscore to open the symbol list. Click a suggestion or use the arrow keys and Enter to insert it. You can also paste a complete expression. Click **SET** to confirm the cell edit.
+4. To delete formulas, select their rows and click the trash icon. Close the dialog and click **Parse** on the Detail page to validate and save the BioModel Draft.
+
+Each row requires an expression. It can use registered ordinary Components, Parameters, numbers, parentheses, and the arithmetic operators `+`, `-`, `*`, and `/`. An expression cannot reference its own Component or any other Component defined in Formula. Exponentiation (`**`), Rate functions such as `If`, and the built-in symbols `T` and `pH` are unavailable in Formula.
+
+<img className={styles.demo} src={formulaDemo} width={1488} height={930} loading="lazy" alt="Select X_TSS, enter its conversion formula, parse the draft, and reopen the formula table to check it" />

@@ -1,0 +1,51 @@
+---
+title: 电离
+---
+
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import ionizationDemo from '@site/static/img/tutorials/biomodel/edit/ionization-zh.gif'
+
+<span id="4-ionization" className={styles.sectionAnchor} />
+<span id="Ionization" />
+
+需要根据组分计算 pH 时，在矩阵工具栏点击**电离 / Ionization**。按 **＋** 新增一行，点击**符号 / Symbol**，从已定义、尚未配置电离的 `S_` 溶解态组分中选择。可勾选行删除，或开启排序后拖动行柄。
+
+1. 在**化合物 / Compound** 选择弱酸、弱碱、强酸或强碱，在**步长 / Step** 选择一元、二元或三元（Mono、Di、Tri）。
+2. 在**电离 / Ionization** 确认电离方式。一元弱酸或弱碱使用 **One Step** 并填写 `pK1`。多元弱酸或弱碱可选择 **One Step**，或选择 **Stepwise** 并按步数填写相应的 pK。强酸或强碱使用 **Complete**，pK 留空。
+3. **换算系数 / Factor** 的单位是 mol/mg，按组分的质量基准填写。输入框接受整数、小数或简单分数。下表中按氮质量折算的 `1/(14*1000)`，在界面填 `1/14000`。**pKw** 是水的离子积的负对数，25 ℃ 时通常取 {/* SIMPO_PKW */}14{/* /SIMPO_PKW */}，只在第一行编辑。
+4. 关闭弹窗并点击**解析保存 / Parse**。`pH` 可直接用于矩阵的 Rate 表达式，无需在组分表中新增。要在项目结果中查看 pH，请在 DataSet 定义 `pH` 为 Target，再在 Project 的 Conversion 中将 pH 映射到该 Target，通常系数为 `1`。
+
+<img className={styles.demo} src={ionizationDemo} width={1488} height={930} loading="lazy" alt="为 S_NO3 设置一元强酸，填写换算系数 1/14000，解析保存后重新查看" />
+
+下表按离子给出填写示例。
+
+{/* BEGIN GENERATED IONIZATION */}
+{/* Generated from SimpoHome/data/ionization/ionization.json; version 1; sha256 b95db023316a3dfb1afdc52204bc2a2a0fab1834e4f8c9e6042edc00091a2478. Do not edit this block. */}
+
+| Symbol | Compound | Step | Ionization | Factor（mol/mg） | pK1 | pK2 | pK3 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 硼酸盐（Borate） | Weak Acid | Mono | One Step | 1/(10.8*1000) | 9.24 |  |  |
+| 亚硝酸盐（Nitrite） | Weak Acid | Mono | One Step | 1/(14*1000) | 3.15 |  |  |
+| 亚砷酸盐（Arsenite） | Weak Acid | Mono | One Step | 1/(75*1000) | 9.29 |  |  |
+| 甲酸盐（Formate） | Weak Acid | Mono | One Step | 1/(16*1000) | 3.74 |  |  |
+| 乙酸盐（Acetate） | Weak Acid | Mono | One Step | 1/(64*1000) | 4.76 |  |  |
+| 丙酸盐（Propionate） | Weak Acid | Mono | One Step | 1/(112*1000) | 4.87 |  |  |
+| 丁酸盐（Butyrate） | Weak Acid | Mono | One Step | 1/(160*1000) | 4.82 |  |  |
+| 戊酸盐（Valerate） | Weak Acid | Mono | One Step | 1/(208*1000) | 4.84 |  |  |
+| 己酸盐（Hexanoate） | Weak Acid | Mono | One Step | 1/(256*1000) | 4.86 |  |  |
+| 乳酸盐（Lactate） | Weak Acid | Mono | One Step | 1/(96*1000) | 3.86 |  |  |
+| 碳酸盐（Carbonate） | Weak Acid | Di | Stepwise | 1/(12*1000) | 6.35 | 10.33 |  |
+| 硫化物（Sulfide） | Weak Acid | Di | Stepwise | 1/(32*1000) | 7.02 | 13.9 |  |
+| 硅酸盐（Silicate） | Weak Acid | Di | Stepwise | 1/(28*1000) | 9.84 | 13.2 |  |
+| 亚硫酸盐（Sulfite） | Weak Acid | Di | Stepwise | 1/(32*1000) | 1.86 | 7.19 |  |
+| 硫代硫酸盐（Thiosulfate） | Weak Acid | Di | Stepwise | 1/(64*1000) | 0.6 | 1.6 |  |
+| 草酸盐（Oxalate） | Weak Acid | Di | Stepwise | 1/(16*1000) | 1.25 | 4.72 |  |
+| 磷酸盐（Phosphate） | Weak Acid | Tri | Stepwise | 1/(31*1000) | 2.15 | 7.2 | 12.38 |
+| 砷酸盐（Arsenate） | Weak Acid | Tri | Stepwise | 1/(75*1000) | 2.24 | 6.96 | 11.5 |
+| 铵盐（Ammonium） | Weak Base | Mono | One Step | 1/(14*1000) | 4.76 |  |  |
+| 硝酸盐（Nitrate） | Strong Acid | Mono | Complete | 1/(14*1000) |  |  |  |
+| 氯化物（Chloride） | Strong Acid | Mono | Complete | 1/(35.5*1000) |  |  |  |
+| 硫酸盐（Sulfate） | Strong Acid | Di | Complete | 1/(32*1000) |  |  |  |
+| 镁盐（Magnesium） | Strong Base | Di | Complete | 1/(24*1000) |  |  |  |
+| 钙盐（Calcium） | Strong Base | Di | Complete | 1/(40*1000) |  |  |  |
+{/* END GENERATED IONIZATION */}

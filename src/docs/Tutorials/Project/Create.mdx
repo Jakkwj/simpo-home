@@ -1,68 +1,36 @@
 ---
-title: Create
+title: Create a Project
+sidebar_label: Create
 ---
 
 import config from '@generated/docusaurus.config'
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import createDemo from '@site/static/img/tutorials/project/create-en.gif'
+import importWorkbookDemo from '@site/static/img/tutorials/project/import-en.gif'
+import clonePublicDemo from '@site/static/img/tutorials/project/clone-public-en.gif'
 
-# Create a Project
+A Project links one BioModel with one DataSet. Its **Solution** defines how to use those inputs for this project, including the starting values and how to compare predicted components with measured targets. A new project is a private draft (version 0).
 
-A Project connects a BioModel to a DataSet. It stores the conversion between
-BioModel Components and DataSet Targets, solver settings, and calculation
-results. New Projects are created as private version `0` Drafts.
+## Create from the Project list {#create-from-the-project-list}
 
-## Create from the Project list
+1. Open **Projects → Personal** and click **+ New**. Enter a project name that is available in your Personal list (up to 50 characters).
+2. Select the BioModel and DataSet you want to use. Check the version of each selection. To start a new input, leave its field empty. For a project named `Pilot`, SIMPO creates `Pilot@BioModel` or `Pilot@DataSet` for each empty field. A numeric suffix resolves a name that is already in use.
+3. Add a description or source paper if needed and click **Submit**. Open the new project from the Personal list. **Profile** identifies the two linked inputs and their versions.
 
-Open `/dashboard/projects`, select `Personal Projects`, and choose the new
-Project action. Enter a unique Project name and select the BioModel and DataSet
-to combine. The selected versions are recorded in the Project and can be
-reviewed later from `Profile`.
+<img className={styles.demo} src={createDemo} width={1488} height={930} loading="lazy" alt="Create a private Pilot project, leave both input selectors empty and find the new project draft in the Personal list" />
 
-Both selections are optional:
+## Import from an XLSX template {#import-from-an-xlsx-template}
 
-- If no BioModel is selected, SIMPO creates an empty BioModel.
-- If no DataSet is selected, SIMPO creates an empty DataSet.
-- If the BioModel Components and DataSet Targets have the same symbols, SIMPO
-  can create the initial Solution automatically.
-- Otherwise, open `Detail > Solution` and edit the conversion between
-  Components and Targets before parsing and saving.
+Download the <a href={config.customFields.urlDownloadUrlplateProject} download>Project Solution template</a> or use the download button beside the template field. Prepare the workbook for the BioModel and DataSet selected in the form. For example, use component symbols from that model in **Conversion**, and tank names from that data set in **Variable**. In **+ New**, choose the inputs, attach the completed `.xlsx` workbook and click **Submit**.
 
-<div align="center" style={{marginTop: "0vh"}}>
-  <img src={config.customFields.imgUrlProject_1} width="80%"/>
-</div>
+<img className={styles.demo} src={importWorkbookDemo} width={1488} height={930} loading="lazy" alt="Select the matching BSM1 BioModel and open-loop DataSet, attach the Solution workbook and create the project draft" />
 
-The name is required and can contain up to 50 characters in the dashboard
-dialog. A description and related paper can be added during creation or later
-from `Profile`/`Edit`.
+## Clone a public Project {#clone-a-public-project}
 
-## Import from an XLSX template
+Open **Projects → Public** and click **Clone to Personals** on the required row. Choose a name available in all three Personal lists and click **Submit**. SIMPO creates a Project, BioModel and DataSet under that name and connects the project to the two new drafts. The copy includes the source Solution and its available saved results. Check the new links under **Profile** before editing your copy.
 
-Choose the Project template option in the new Project dialog, download the
-<a href={config.customFields.urlDownloadUrlplateProject} target="_self" download>Project template XLSX file</a>,
-fill in the Solution sheets, and upload it. The template is useful when the
-conversion, variable values, or target weights are already prepared. Validate
-the imported detail in `Detail` before starting a calculation.
+<img className={styles.demo} src={clonePublicDemo} width={1488} height={930} loading="lazy" alt="Clone the public BSM1 project to Personal Projects under the name BSM1_clone" />
 
-<div align="center" style={{marginTop: "0vh"}}>
-  <img src={config.customFields.imgUrlProject_2} width="80%"/>
-</div>
+## Before the first calculation {#before-the-first-calculation}
 
-## Clone a public Project
-
-Open a Project in the public repository and choose `Clone`, or use `Clone` from
-a released version. The clone is copied to Personal Projects as a new Draft;
-its referenced BioModel, DataSet, Solution, and available results are copied
-according to their permissions. Review the linked versions and recalculate
-after changing either the BioModel or DataSet.
-
-<div align="center" style={{marginTop: "0vh"}}>
-  <img src={config.customFields.imgUrlProject_3} width="80%"/>
-</div>
-
-## Before the first calculation
-
-1. Confirm that the BioModel Components and DataSet Targets represent the same
-   quantities, units, and tanks.
-2. In `Detail > Solution`, check `Conversion`, `Value`, and bounds.
-3. Add or verify measured data and flow connections in the DataSet.
-4. Use `Detail`'s `Parse` action to validate and save the Draft.
-5. Open `Calculation > Console`, choose a task and engine, then start the run.
+Open [Detail → Solution](./Edit/Detail/Variables.mdx) and check the starting values. In [Conversions](./Edit/Detail/Conversions.mdx), review how each measured target is calculated from model components. Identical symbols can use the initial identity mapping. Check units and coefficients where the names or measured quantities differ. Check the DataSet's flows, tank connections and measured series, then click **Parse** and open the [calculation console](./Calculation.mdx).

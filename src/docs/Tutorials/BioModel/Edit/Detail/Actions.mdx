@@ -1,0 +1,43 @@
+---
+title: Save, edit, and export
+---
+
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import saveDemo from '@site/static/img/tutorials/biomodel/edit/save-en.gif'
+import exportDemo from '@site/static/img/tutorials/biomodel/edit/metadata-export-en.gif'
+import filterDemo from '@site/static/img/tutorials/biomodel/edit/column-filter-en.gif'
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment'
+
+<PreviewFragment />
+
+<span id="OtherActions" className={styles.sectionAnchor} />
+<span id="7-other-actions" />
+
+| Detail button | When to use it |
+| --- | --- |
+| **Temp** | Save work in progress without running the full model parser. You can reopen the draft and continue editing later. |
+| **Parse** | Validate and save the model. If parsing fails, use the message to find the table or expression to correct, then click **Parse** again. |
+| **Edit** | Change the model name, source paper, or description. Upload an XLSX template here to replace the model contents. |
+| **Export** | Download the model as an XLSX workbook. Save your draft first to include your latest edits. |
+
+## Save a draft {#save-draft}
+
+The example changes a process name, saves with **Temp**, and reopens the draft to check the change before clicking **Parse**. Saving changes to the draft also updates projects that reference it.
+
+<img className={styles.demo} src={saveDemo} width={1488} height={930} loading="lazy" alt="Rename a process, save with Temp, reopen the draft to check the name, and save with Parse" />
+
+## Edit the description and export {#edit-and-export}
+
+Click the pencil, enter the new text in **Description**, and click **Submit**. Back on the Detail page, click **Export** to download the workbook.
+
+<img className={styles.demo} src={exportDemo} width={1488} height={930} loading="lazy" alt="Edit and submit the draft description, then download the BioModel as an Excel workbook" />
+
+A released version's model tables are read-only. If its Detail page offers **Clone**, you can use it to create your own draft. To delete a whole model, use the [row menu in your Personal BioModels list](../../Manage.mdx#row-menu).
+
+## Filter a table by column {#column-filters}
+
+Click **Show column filters**, then open the dropdown beside a column heading. To find a single process in an unfiltered **Name** column, click **Select all** once to clear the checks, select the process name, and click **Apply**. You can search the values in a column and apply conditions to more than one column.
+
+Click the funnel again to hide the column controls. The active conditions still apply. Use **Reset** in a column's menu to clear that column, or **Clear all filters** in the toolbar to clear the column conditions for the whole table. The matrix and each detail table have their own filters. Clear the filters in a table before dragging its rows to reorder them.
+
+<img className={styles.demo} src={filterDemo} width={1488} height={930} loading="lazy" alt="Filter the matrix by process name, hide the filter controls, then clear the filter to restore every process" />

@@ -1,0 +1,60 @@
+---
+title: Flowchart, units, and targets
+---
+
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import flowchartDemo from '@site/static/img/tutorials/dataset/flowchart-en.gif'
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment'
+import targetsDemo from '@site/static/img/tutorials/dataset/targets-en.gif'
+
+<PreviewFragment />
+
+Use **Add** to place a tank, pump, inflow, outflow, waste outlet or controller. Use **List** to open the underlying tables. Click a piece of equipment on the diagram to see its settings or time series.
+
+Under **Tools**, use **Fit** to show the whole diagram, **Grid** to toggle the background, and **Signals** to show or hide controller connections. **Layout** arranges the diagram and **Export** saves it as a PNG. Use Ctrl with the mouse wheel to zoom, Shift with the wheel to pan horizontally, or the wheel alone to pan vertically. Press Esc to leave fullscreen.
+
+Use **Undo** or **Redo** on the draft toolbar to reverse or reapply an edit. If you move the wrong item or connection, press Ctrl+Z (⌘Z on macOS) before continuing. When you finish, click **Parse** at the top of Detail.
+
+<img className={styles.demo} src={flowchartDemo} width={1488} height={930} loading="lazy" alt="Inspect the flowchart, open List → Connections and trace each From, Flow and Into entry" />
+
+## Units {#unit}
+
+In the web editor, open `Unit` from the Flowchart `List` menu:
+
+- `Time`: `day`, `hour`, `minute`, or `second`; this is the only editable unit.
+- Volumetric flow uses **m³/d** for water and for air supplied to an AirPump.
+- `KLa` uses **d⁻¹** (`/d`). This is a read-only entry in the Unit dialog. The solver identifies a named KLa signal from its KLaPump connection. The workbook needs no extra column in the `Unit` sheet.
+- `Volume`: fixed to `m3`.
+- `Area`: fixed to `m2`.
+- `Height`: fixed to `m`.
+- `T`: fixed to `℃`.
+
+Changing the Time unit updates time-index labels in tank measurements, Environment,
+inflows, and flows.
+
+The `Unit` sheet in a local XLSX file also supports a `T` column after
+`Height`, as the sixth column. Enter `T` in the first row and `℃` in
+the second row; `°C` and `degC` are also accepted. Celsius is assumed if this
+column is absent. This unit applies to the [Environment](./Environment.mdx) temperature inputs.
+
+## Targets {#targets}
+
+Targets connect measured variables to BioModel Components. The table contains
+`Symbol`, `Unit`, `StandardTarget`, `Name`, and `Description`.
+
+- `Symbol` and `Unit` are required.
+- A Symbol starts with a letter and uses only letters, numbers, and underscores;
+  consecutive underscores are not allowed.
+- Choose a symbol distinct from other DataSet names and reserved words.
+  `Volume` and `KLa` are reserved in all letter cases. `KLa_34` is a valid signal name.
+
+**StandardTarget** has two choices. Leave this cell empty for ordinary measurements such as `COD` and `NH4`. Use **Description** to record details such as “ammonium as nitrogen.”
+
+| StandardTarget | When to select it |
+| --- | --- |
+| Dissolved Oxygen | Select it on the row that measures dissolved oxygen (for example, `O2`) so SIMPO can identify the aeration target. |
+| Total Suspended Solids | Select it on the row that measures TSS (for example, `TSS`) for Takacs settling and steady-state sludge retention time (SRT) calculations. |
+
+In the draft, click the **StandardTarget** cell on the `O2` row, select **Dissolved Oxygen** and click **Set**. Each choice can be assigned to one row per DataSet. When you open the selector on the `TSS` row, only **Total Suspended Solids** remains available.
+
+<img className={styles.demo} src={targetsDemo} width={1488} height={930} loading="lazy" alt="Assign Dissolved Oxygen to O2 and Total Suspended Solids to TSS, leaving StandardTarget blank for COD and NH4" />

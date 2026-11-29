@@ -57,8 +57,8 @@ npm run references:test
 
 | 使用方 | 生成目标 | 如何使用 |
 | --- | --- | --- |
-| 英文网页 | `SimpoHome/src/docs/Tutorials/BioModel/Edit.mdx` | 构建网站时渲染英文表格 |
-| 中文网页 | `SimpoHome/src/i18n/zh/docusaurus-plugin-content-docs/current/Tutorials/BioModel/Edit.mdx` | 构建网站时渲染中文表格 |
+| 英文网页 | `SimpoHome/src/docs/Tutorials/BioModel/Edit/Detail/Ionization.mdx` | 构建网站时渲染英文表格 |
+| 中文网页 | `SimpoHome/src/i18n/zh/docusaurus-plugin-content-docs/current/Tutorials/BioModel/Edit/Detail/Ionization.mdx` | 构建网站时渲染中文表格 |
 | Skill 共用源 | `SimpoSkills/skills/simpo-create-biomodel/references/ionization-derivation.md` | 两端构建时复用，导出后运行时读取本地副本 |
 
 网页使用各自语言的名称，Skill 参考表包含中英文名称。网页保留 `1/(14*1000)` 形式的

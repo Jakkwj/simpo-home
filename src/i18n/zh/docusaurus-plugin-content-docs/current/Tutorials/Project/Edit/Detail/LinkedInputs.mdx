@@ -1,0 +1,20 @@
+---
+title: 关联模型与数据集
+---
+
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import linkedInputsDemo from '@site/static/img/tutorials/project/linked-inputs-zh.gif'
+
+先到**资料**确认本项目实际引用的版本，再到**详情**点击**生化模型**或**数据集**打开相应编辑器。
+
+| 视图 | 可以进行的操作 |
+| --- | --- |
+| **生化模型 / BioModel** | 编辑所关联草稿中的组分、参数、组成系数、计量矩阵与反应速率。见[模型详情](../../../BioModel/Edit/Detail.mdx)。 |
+| **数据集 / DataSet** | 编辑所关联草稿中的流程图、指标、池、设备、连接、边界序列与测量数据。见[数据集详情](../../../DataSet/Edit/Detail.mdx)。 |
+| **求解配置 / Solution** | 修改任一输入后回到此处，核对初始值与转换关系。特别检查新增行，以及用到已改名组分、指标或池的映射。 |
+
+页眉的**编辑**和**导出**针对当前选中的视图。在「求解配置」导出的是项目 Solution 工作簿，在「生化模型」导出模型工作簿，在「数据集」导出数据集工作簿。已发布的关联输入为只读。需要换用其他版本时，编辑项目并核对输入版本。
+
+<img className={styles.demo} src={linkedInputsDemo} width={1488} height={930} loading="lazy" alt="在项目详情中切换查看关联的 ASM1 v1 反应矩阵与数据集草稿流程图" />
+
+一个输入草稿可能同时被多个个人项目草稿引用。通过项目修改它之前，可以先了解[关联输入的联合保存](./Actions.mdx#joint-save)。

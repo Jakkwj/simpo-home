@@ -1,0 +1,26 @@
+---
+title: 详情
+---
+
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import LegacyGuideFragment from '@site/src/components/Tutorials/LegacyGuideFragment'
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment'
+
+<LegacyGuideFragment guide="Detail" />
+
+<PreviewFragment />
+
+<span id="detail" className={styles.sectionAnchor} />
+<span id="Detail" />
+
+详情页中央是过程矩阵。每行代表一个生化过程，每个组分占一列，最右侧是反应速率 / Rate。编辑草稿时，先用矩阵工具栏打开组分和参数表，登记表达式要用的符号。将鼠标停在图标上可以查看按钮名称。
+
+- [组分](./Detail/Components.mdx)　定义模型中的溶解态和颗粒态组分。
+- [参数](./Detail/Parameters.mdx)　设置参数的符号、单位、默认值和上下界。
+- [组成和平衡](./Detail/Compositions.mdx)　填写组成系数，按过程核对平衡残差。
+- [电离](./Detail/Ionization.mdx)　为参与 pH 计算的溶解态组分配置电离方式和常数。
+- [过程矩阵](./Detail/Processes.mdx)　填写各过程的化学计量系数和反应速率。
+- [组分公式](./Detail/Formula.mdx)　用已有组分和参数计算派生组分的浓度。
+- [保存、编辑与导出](./Detail/Actions.mdx)　保存草稿、更新模型资料或导出 Excel 工作簿。查找某个过程或组分时，可以[按列筛选](./Detail/Actions.mdx#column-filters)。
+
+只有草稿可以修改。编辑单元格后点击**设置 / Set**，关闭弹窗，再点击页面顶部的**解析保存 / Parse**，即可校验并保存整个模型。

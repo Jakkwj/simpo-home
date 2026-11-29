@@ -1,0 +1,24 @@
+---
+title: Activator, constraints and retention
+---
+
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import processControlsDemo from '@site/static/img/tutorials/project/process-controls-en.gif'
+
+## Activate reactions by tank {#activator}
+
+In **Detail → Solution**, open **Activator**. Locate the process and tank and set whether that biochemical process can run in that tank. For example, when a model contains separate aerobic and anoxic processes, review their switches for each reaction zone. Close the table and save with **Parse**. Aeration equipment and its connections are configured in the DataSet.
+
+## Constrain a concentration to measured data {#constraint}
+
+1. Open **Constraint** and add a row. Select a **Tank**, the BioModel **Component** to constrain, and a DataSet **Target** measured in that tank. The component and the target must have the same unit. Each tank/component pair can appear once.
+2. Choose **Linear** to interpolate between readings or **Previous** to hold the last observed value until the next reading. For example, in a tank with measured DO, a constraint on `S_O2` imposes that measured concentration on the simulated state.
+3. Click **Parse**. A dynamic run applies the measured series. A steady-state run uses a fixed concentration averaged from those observations according to the steady input averaging method, without flow weighting. A combined run uses the appropriate treatment in each phase.
+
+An imposed concentration affects the [mass balance](../../BalanceAnalysis.mdx#mass-balance). A compensation inferred from the balance is reported separately from measured dosing or aeration.
+
+## Select the tanks for HRT and SRT {#retention}
+
+Open **Retention**. Each DataSet tank appears once. Check **HRT** to include its volume in the system hydraulic retention time numerator, and **SRT** to include its solids inventory in the solids retention time numerator. The two selections can differ. For SRT, also identify the total suspended solids target in the DataSet. Older projects receive default selections during parsing if the table is missing. Review them before using the results. See [HRT and SRT in the steady-state workbook](../../Calculation/SteadyState.mdx#hrt-and-srt).
+
+<img className={styles.demo} src={processControlsDemo} width={1488} height={930} loading="lazy" alt="Open Retention and remove tank T2 from the HRT selection" />

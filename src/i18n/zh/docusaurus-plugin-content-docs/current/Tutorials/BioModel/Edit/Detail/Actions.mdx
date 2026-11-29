@@ -1,0 +1,43 @@
+---
+title: 保存、编辑与导出
+---
+
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import saveDemo from '@site/static/img/tutorials/biomodel/edit/save-zh.gif'
+import exportDemo from '@site/static/img/tutorials/biomodel/edit/metadata-export-zh.gif'
+import filterDemo from '@site/static/img/tutorials/biomodel/edit/column-filter-zh.gif'
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment'
+
+<PreviewFragment />
+
+<span id="7-其它操作" className={styles.sectionAnchor} />
+<span id="OtherActions" />
+
+| 详情页按钮 | 何时使用 |
+| --- | --- |
+| **临时保存 / Temp** | 中途记录草稿进度，跳过完整模型解析。后续可重新打开草稿继续填写。 |
+| **解析保存 / Parse** | 完成修改后校验并保存。解析失败时，按提示修改相应的表格或表达式，再次点击解析保存。 |
+| **编辑 / Edit** | 修改模型名称、关联论文或描述。也可以上传 XLSX 模板，整体替换模型内容。 |
+| **导出 / Export** | 将模型导出为 XLSX 文件。需要带走刚刚编辑的内容时，先保存草稿再导出。 |
+
+## 保存草稿 {#save-draft}
+
+下图先修改过程名称并临时保存，重新打开核对后再解析保存。保存草稿变更时，系统也会同步保存引用该草稿的项目。
+
+<img className={styles.demo} src={saveDemo} width={1488} height={930} loading="lazy" alt="修改过程名称并临时保存，重新打开草稿核对后再解析保存" />
+
+## 编辑资料与导出 {#edit-and-export}
+
+若只需更新模型说明，点击铅笔，在**描述 / Description** 中填写内容并点击**提交 / Submit**。回到详情页，点击**导出 / Export** 下载模型工作簿。
+
+<img className={styles.demo} src={exportDemo} width={1488} height={930} loading="lazy" alt="编辑草稿描述并提交，再从详情页导出模型的 Excel 工作簿" />
+
+已发布版本的模型详情为只读。在提供**克隆 / Clone** 的版本详情页，可据此建立自己的草稿。要删除整个模型，请从[个人 BioModel 列表的行菜单](../../Manage.mdx#行右侧菜单)操作。
+
+## 按列筛选 {#column-filters}
+
+点击工具栏的**显示列筛选 / Show column filters**，再点击列名旁的下拉按钮。以查找一个过程为例，点一次**全选 / Select all**取消原有勾选，只勾选要找的名称，再点**确定 / Apply**。可在弹窗内搜索本列的值，也可同时筛选多列。
+
+再次点击漏斗会收起列头按钮，已选条件仍然生效。要恢复所有行，点击**清除全部筛选 / Clear all filters**。要清除单列条件，在该列菜单点击**重置 / Reset**。矩阵和各明细表分别筛选。需要拖动排序时，先清除所在表的列筛选。
+
+<img className={styles.demo} src={filterDemo} width={1488} height={930} loading="lazy" alt="按过程名称筛选矩阵，收起列头按钮，再清除条件恢复全部过程" />

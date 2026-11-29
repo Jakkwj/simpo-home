@@ -1,50 +1,36 @@
 ---
-title: 新建
+title: 新建项目
+sidebar_label: 新建
 ---
 
 import config from '@generated/docusaurus.config'
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import createDemo from '@site/static/img/tutorials/project/create-zh.gif'
+import importWorkbookDemo from '@site/static/img/tutorials/project/import-zh.gif'
+import clonePublicDemo from '@site/static/img/tutorials/project/clone-public-zh.gif'
 
-# 新建 Project
+一个项目关联一个生化模型和一个数据集。项目的**求解配置 / Solution** 保存本项目的变量初值，以及如何将模型组分换算为可与实测数据比较的指标。新建项目为个人私有草稿（版本 0）。
 
-Project 将一个 BioModel 与一个 DataSet 连接起来，并保存 Components 与 Targets 之间的转换关系、求解参数和计算结果。新建的 Project 默认是个人的 `Private`、版本 `0` Draft。
+## 从项目列表新建 {#从-project-列表新建}
 
-## 从 Project 列表新建
+1. 打开**项目 → 个人**，点击 **+ 新建**。填写个人项目列表中尚未使用的名称，最多 50 个字符。
+2. 在**生化模型**和**数据集**栏选择所需输入，并核对各自的版本。要新建其中一项，可以将对应字段留空。例如项目名为 `Pilot` 时，系统会为留空的字段创建 `Pilot@BioModel` 或 `Pilot@DataSet`。遇到重名时，系统在资源名称后追加数字后缀。
+3. 按需填写描述、关联论文，点击**提交**。在个人列表中打开新项目，到**资料**核对实际关联的模型、数据集和版本。
 
-打开 `/dashboard/projects`，进入 `Personal Projects`，点击新建 Project。输入唯一的 Project 名称，并选择要组合的 BioModel 和 DataSet。所选版本会记录在 Project 中，之后可以在 `Profile` 查看。
+<img className={styles.demo} src={createDemo} width={1488} height={930} loading="lazy" alt="在个人项目列表创建“试验项目”，将模型与数据集留空，提交后查找新草稿" />
 
-BioModel 和 DataSet 都可以暂不选择：
+## 从 XLSX 模板导入 {#从-xlsx-模板导入}
 
-- 未选择 BioModel 时，SIMPO 会自动创建空的 BioModel。
-- 未选择 DataSet 时，SIMPO 会自动创建空的 DataSet。
-- 如果 BioModel 的 Components 与 DataSet 的 Targets 符号完全相同，SIMPO 可以自动生成初始 Solution。
-- 如果两者不一致，请在 `Detail > Solution` 中编辑 Components 与 Targets 的转换关系，然后解析保存。
+下载<a href={config.customFields.urlDownloadUrlplateProject} download>项目求解配置模板</a>，也可以点击模板文件栏旁的下载按钮。按照所选模型和数据集填写工作簿，例如 **Conversion** 中使用模型的组分符号，**Variable** 中使用数据集的池名。在**新建**表单中选好两项输入，上传填好的 `.xlsx` 文件并点击**提交**。
 
-<div align="center" style={{marginTop: "0vh"}}>
-  <img src={config.customFields.imgUrlProject_1} width="80%"/>
-</div>
+<img className={styles.demo} src={importWorkbookDemo} width={1488} height={930} loading="lazy" alt="选择匹配的 BSM1 生化模型和开环数据集，上传求解配置工作簿并创建项目草稿" />
 
-新建对话框中的名称必填，长度最多为 50 个字符。描述和相关论文可以在新建时填写，也可以之后在 `Profile`/`Edit` 中补充。
+## 克隆公开项目 {#克隆公开-project}
 
-## 从 XLSX 模板导入
+打开**项目 → 公开**，点击目标行的**克隆到个人资源库**。选择一个在个人项目、生化模型、数据集三个列表里都尚未使用的名称，然后点击**提交**。系统会按该名称创建三个草稿，并将项目关联到新复制的模型和数据集。副本包含原求解配置和已有的计算结果。修改前可在**资料**中核对新项目的关联关系。
 
-在新建 Project 对话框中选择模板方式，下载<a href={config.customFields.urlDownloadUrlplateProject} target="_self" download>Project 模板 XLSX 文件</a>，填写 Solution 相关工作表后上传。已有的转换关系、变量值或 Target 权重较多时，使用模板更方便。导入后请在 `Detail` 中检查并解析保存，再开始计算。
+<img className={styles.demo} src={clonePublicDemo} width={1488} height={930} loading="lazy" alt="在公开项目列表将 BSM1 克隆为个人草稿 BSM1_clone" />
 
-<div align="center" style={{marginTop: "0vh"}}>
-  <img src={config.customFields.imgUrlProject_2} width="80%"/>
-</div>
+## 第一次计算前 {#第一次计算前}
 
-## 克隆公开 Project
-
-在公开 Project 库中打开 Project，或打开已发布版本后点击 `Clone`。Project 会以新的 Draft 复制到 `Personal Projects`；关联的 BioModel、DataSet、Solution 和已有结果会按照权限复制。修改 BioModel 或 DataSet 后，请检查关联版本并重新计算。
-
-<div align="center" style={{marginTop: "0vh"}}>
-  <img src={config.customFields.imgUrlProject_3} width="80%"/>
-</div>
-
-## 第一次计算前
-
-1. 确认 BioModel Components 与 DataSet Targets 表示相同的物质、单位和 Tank。
-2. 在 `Detail > Solution` 中检查 `Conversion`、`Value` 和边界值。
-3. 在 DataSet 中检查测量数据和流量连接。
-4. 使用 `Detail` 的 `Parse` 操作校验并保存 Draft。
-5. 打开 `Calculation > Console`，选择任务和引擎后开始计算。
+在[详情 → 求解配置](./Edit/Detail/Variables.mdx)中核对变量初值，再到[转换关系](./Edit/Detail/Conversions.mdx)检查实测指标如何由模型组分算出。相同符号可以使用初始的一一对应关系，名称或测量含义不同的指标需要核对单位和换算系数。检查数据集的流量、池间连接和实测序列，点击**解析保存**，然后打开[计算控制台](./Calculation.mdx)。

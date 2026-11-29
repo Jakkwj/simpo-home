@@ -4,7 +4,13 @@ sidebar_label: 评估（Assessment）
 description: 在 Dash 的 DataSet 编辑器中定义评估指标、选择信号和时段，并核对动态模拟的结果。
 ---
 
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment'
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import assessmentDemo from '@site/static/img/tutorials/dataset/assessment-zh.gif'
+
 # 编辑工艺评估指标
+
+<PreviewFragment />
 
 如果想知道“上周平均每天排出了多少千克 COD”，需要同时指定**出水流量、出水 COD 浓度和评价时段**。在 DataSet 的**流程图 → 列表 → 评估（Assessment）**中，每行定义一个这样的问题。关联该 DataSet 的 Project 运行动态模拟后，每项得到一个数值。
 
@@ -24,6 +30,10 @@ description: 在 Dash 的 DataSet 编辑器中定义评估指标、选择信号�
 
 点击**应用**，再用 **Parse（解析）** 校验并保存 DataSet。在 Project 内编辑时保存 Project。运行该项目的**计算 → 模拟**，从报告工具栏**平衡分析**右侧打开**评估**。点击指标名称可展开公式，逐项核对结果、单位和实际评价时段。修改公式后重新模拟，才能得到按新定义计算的结果。
 
+也可以从一个池内均值开始。下图新增 `Mean_DO`，填写单位 `mg/L` 和公式 `Mean(T1.O2)`，再点**应用**写入数据集。
+
+<img className={styles.demo} src={assessmentDemo} width={1488} height={930} loading="lazy" alt="新增 Mean_DO 评估指标，填写单位 mg/L 和公式 Mean(T1.O2) 并应用" />
+
 ![评估报告界面示例。晴天闭环 BSM1 案例在第 7–14 天计算了七项指标。](/img/bsm1/dry-closed-assessment-zh.png)
 
 截图是 **BSM1 案例 04** 的已保存报告。使用上面自定义示例的 Project，则会在相同几列中显示 **EffCODLoad** 以及它的结果、单位和评价时段。
@@ -37,7 +47,7 @@ description: 在 Dash 的 DataSet 编辑器中定义评估指标、选择信号�
 | 某个位置的水质 | `Eff.COD`、`Tank6_10.TSS` | 前半部分选实际位置，后半部分选 Target。计算沉淀池出水时，选与出水连接对应的区或层。 |
 | 独立的流量或 KLa 输入 | `Q_w`、`KLa_5` | 读取模拟中实际施加的命名信号。水流和空气流量用 m³/d，KLaPump 的输入用 d⁻¹。 |
 | 池或沉淀层的体积 | `Tank1.Volume`、`Tank6_1.Volume` | 单位 m³。例如 `Change(Tank1.Volume * Tank1.TSS / 1000)` 计算该池期末相比期初增减的污泥质量（kg，TSS 以 g/m³ 计）。 |
-| 池内实际氧传质系数 | `Tank5.KLa` | 合计该池所有曝气泵的贡献，计入配置的温度修正，单位 d⁻¹。想看泵的指令或输入时，选对应的命名信号。[两类曝气泵](./Pumps.mdx) |
+| 池内实际氧传质系数 | `Tank5.KLa` | 合计该池所有曝气泵的贡献，计入配置的温度修正，单位 d⁻¹。想看泵的指令或输入时，选对应的命名信号。[曝气泵设置](./Pumps.mdx) |
 | 两个端点之间的实际水流 | `Branch("Tank6_10", "Outflow")` | 第一个参数是起点，第二个是终点，同向平行连接会合计。工艺中至少一座 CSTR 启用混合进水滞后时，才记录并提供这些支路信号。 |
 | 已定义的评估结果 | `5 * SP + AE + PE + 3 * EC + ME` | 先填写各分项，再引用它们的指标名。各项须使用同一评价时段，且相互引用不能成环。选择与 Flow 不同的名称便于直接引用。 |
 
@@ -58,3 +68,5 @@ description: 在 Dash 的 DataSet 编辑器中定义评估指标、选择信号�
 当池体、流量、曝气泵、连接、Target 及单位与标准 BSM1 布局匹配时，界面还会显示**添加 BSM1 七项指标**。该按钮补齐缺项并带入默认 ASM1 系数及第 7–14 天窗口，保留已有的同名定义。此布局下单独添加 OCI 也会补齐它引用的成本分项。复现 500 天恒定进水案例时，将各项窗口统一改成 493–500 天。七项公式和已计算的结果可在案例中逐项核对。[BSM1 评估实例](../../CaseStudy/BSM1/Assessment.mdx#run)
 
 如果结果提示评价时段越界，请对照**动态结果**的起止时间。若某项提示找不到信号，核对连接的方向、层号和 Target。若单独输入 `Eff.COD`，得到的是一条时间序列，可按要回答的问题选 `Mean(Eff.COD)`、`Max(Eff.COD)` 或其他汇总函数。
+
+也可在 `Environment` 后的可选工作表 `Assessment` 中填写，列依次为 `Name`、`Unit`、`StartDay`、`EndDay`、`Formula`。结果工作簿的 `PerformanceMetrics` 表保存计算值。

@@ -1,87 +1,60 @@
 ---
-title: Create
+title: Create a DataSet
+sidebar_label: Create
 ---
 
 import config from '@generated/docusaurus.config'
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import createDemo from '@site/static/img/tutorials/dataset/create-en.gif'
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment'
+import importDemo from '@site/static/img/tutorials/dataset/import-en.gif'
+import publicCloneDemo from '@site/static/img/tutorials/dataset/clone-public-en.gif'
+import presetDemo from '@site/static/img/tutorials/dataset/create-preset-en.gif'
+import withProjectDemo from '@site/static/img/tutorials/dataset/with-project-en.gif'
+import publicProjectDemo from '@site/static/img/tutorials/dataset/clone-public-project-en.gif'
 
-# Create a DataSet
+<PreviewFragment />
 
-DataSet stores measured data and process layout used by a SIMPO Project. The
-Flowchart is generated from the tanks and connections in the DataSet.
+A DataSet supplies the plant layout, water-quality targets, flows and measurements for a Project. Choose **DataSets → Personal → + New** to build one yourself. A draft also appears in your Personal list when you create a Project without selecting a DataSet or clone a public Project.
 
-## Create from Blank
+## <a id="way_1"></a>Start without a workbook {#create-from-blank}
 
-Create an empty DataSet, edit its detail, and save it with `Parse` before using
-it in a calculation.
+1. Enter a new DataSet name. Leave the template file empty and keep the default **Batch** layout for a single completely mixed reactor.
+2. If you already have a BioModel, select it in **Targets** to copy its components into the starting target list. Otherwise SIMPO supplies a starter target.
+3. Click **Submit**, open the new draft by name, and use **Detail → List → Targets** to check the symbols and units. Open the reactor to enter its volume and measurements. Click **Parse** to validate and save. [Edit a DataSet](./Edit/Detail.mdx)
 
-- Add the required targets and tanks.
-- Add measured data for tanks and inflows when available.
-- Add flows and connections for inflows, recirculation, pumps, outflows, or
-  wasted sludge.
+<img className={styles.demo} src={createDemo} width={1488} height={930} loading="lazy" alt="Start a new Personal DataSet without a workbook and find the resulting draft in the list" />
 
-<div align="center" style={{marginTop: "0vh"}}>
-  <img src={config.customFields.imgUrlDataSet_1} width="80%"/>
-</div>
+## <a id="way_3"></a>Start from a process layout {#create-from-a-preset-layout}
 
-## Create Along with a New Project
+In **+ New**, leave the workbook field empty and choose **Layout**. **Batch** provides a single reactor. **Chemostat** adds continuous flow. The remaining choices are **CAS**, **AO**, **AAO**, and **UCT (AAAO)**, each with a **-Pump** variant that includes aeration equipment. You can use **Targets** to choose a BioModel with this layout too.
 
-If no DataSet is selected while creating a Project, SIMPO creates an empty
-DataSet automatically.
+Click **Submit**. In the draft, trace the influent through the tanks to the effluent and check any return or waste branches. Open **List → Flows** to replace the preset values with those for your plant. For a pump layout, also check the pump and receiving reactor settings.
 
-## Create from a Preset Layout
+<img className={styles.demo} src={presetDemo} width={1488} height={930} loading="lazy" alt="Choose the CAS-Pump preset and submit it as a new Personal DataSet" />
 
-Preset layouts create a starting process structure. When the template file is
-empty, a BioModel can also be selected so its Components become DataSet
-Targets.
+## <a id="way_4"></a>Import an Excel workbook {#import-from-an-xlsx-template}
 
-Available layouts:
+Download the <a href={config.customFields.urlDownloadUrlplateDataSet} download>DataSet Excel template</a> or export an existing DataSet. In **+ New**, enter a name, select the completed `.xlsx` file and click **Submit**. SIMPO takes the layout and targets from the workbook. Open **Detail** to check the imported connections, time units and observations.
 
-- `Batch`
-- `Chemostat`
-- `CAS`
-- `CAS-Pump`
-- `AO`
-- `AO-Pump`
-- `AAO`
-- `AAO-Pump`
-- `UCT (AAAO)`
-- `UCT (AAAO)-Pump`
+<img className={styles.demo} src={importDemo} width={1488} height={930} loading="lazy" alt="Choose DataSet.xlsx, submit the completed workbook, and find the imported draft in Personal DataSets" />
 
-Layouts ending in `-Pump` include a pump for aeration calculations. Review the
-generated Targets, Tanks, and Connections before saving.
+If the source is a design brief, paper or spreadsheet that still needs to be mapped into SIMPO, follow the [DataSet creation skill for SimpoCLI](../SimpoCLI/dataset-skill.mdx) to prepare and review a draft.
 
-<div align="center" style={{marginTop: "0vh"}}>
-  <img src={config.customFields.imgUrlDataSet_2} width="80%"/>
-</div>
+## <a id="way_2"></a>Create a DataSet with a new Project {#create-along-with-a-new-project}
 
-## Import from an XLSX Template
+Open **Projects → Personal → + New** and leave the **DataSet** field empty. A project named `Pilot` gets a linked draft named `Pilot@DataSet`. If that name is already taken, SIMPO appends `_1`, `_2`, and so on. The draft starts with a Batch layout and uses the selected BioModel's components as targets when a model was supplied. Choosing an existing DataSet links the Project to that selection instead. [Create a Project](../Project/Create.mdx)
 
-Download the <a href={config.customFields.urlDownloadUrlplateDataSet} target="_self" download>DataSet template XLSX file</a>, fill in its sheets, and upload it while creating the DataSet. An existing DataSet can also be exported, edited locally, and imported again.
+<img className={styles.demo} src={withProjectDemo} width={1488} height={930} loading="lazy" alt="Leave DataSet empty in Project Pilot and open Personal DataSets to find the automatically created Pilot@DataSet draft" />
 
-<div align="center" style={{marginTop: "0vh"}}>
-  <img src={config.customFields.imgUrlDataSet_3} width="80%"/>
-</div>
+## <a id="way_5"></a>Clone a public DataSet {#clone-from-the-public-dataset-repository}
 
-## Clone from the Public DataSet Repository
+Open **DataSets → Public**, find the version you want, and click **Clone to Personals** at the right of its row. Accept the proposed name or enter an unused name, then click **Submit**. Open the copy under **DataSets → Personal** to edit it.
 
-Clone a public DataSet to Personal DataSets. The clone starts as an editable
-Draft.
+<img className={styles.demo} src={publicCloneDemo} width={1488} height={930} loading="lazy" alt="Clone CAS-Pump from the public DataSets list and find CAS-Pump_clone in the Personal list" />
 
-<div align="center" style={{marginTop: "0vh"}}>
-  <img src={config.customFields.imgUrlDataSet_4} width="80%"/>
-</div>
+## <a id="way_6"></a>Clone a public Project with its DataSet {#clone-from-the-public-project-repository}
 
-## Clone from the Public Project Repository
+In **Projects → Public**, choose **Clone to Personals** on the project row. Choose a name available in your Project, BioModel and DataSet lists and click **Submit**. All three copies share that name, and the new Project uses the copied DataSet. Use this route when you want the model, operating solution and plant layout together. [Project creation and cloning](../Project/Create.mdx)
 
-Cloning a public Project also clones its corresponding BioModel and DataSet.
-
-<div align="center" style={{marginTop: "0vh"}}>
-  <img src={config.customFields.imgUrlDataSet_5} width="80%"/>
-</div>
-
-## Create with AI
-
-In the New DataSet dialog, select the AI button next to the name field, choose
-an available model, and enter the design conditions in detail. Check the
-generated DataSet manually before using it. AI creation can take up to ten
-minutes.
+<img className={styles.demo} src={publicProjectDemo} width={1488} height={930} loading="lazy" alt="Clone public Project BSM1 and open Personal DataSets to verify its paired BSM1_clone draft" />

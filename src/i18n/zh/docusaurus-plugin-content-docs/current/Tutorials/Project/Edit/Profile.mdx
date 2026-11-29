@@ -1,0 +1,19 @@
+---
+title: 资料
+---
+
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import profileDemo from '@site/static/img/tutorials/project/profile-zh.gif'
+
+在草稿或有权访问的已发布项目中打开**资料 / Profile**。这里可以核对项目来源，并确认这次结果使用的输入版本。
+
+| 卡片 | 核对内容 |
+| --- | --- |
+| **描述 / Description** | 查看支持 Markdown 的项目说明。要修改草稿说明，打开**详情 → 求解配置 → 编辑**。 |
+| **论文 / Paper** | 点击论文标题打开 DOI；有「资源 / Resource」标记时，也可进入 SIMPO 资料库中的对应条目。 |
+| **生化模型 / BioModel** 和**数据集 / DataSet** | 查看被引用资源的名称、版本、创建者和描述。草稿显示为「草稿 / Draft」。点击资源名称可打开有权访问的对应版本。 |
+| **引用 / Quoted** | 找到目标项目版本所在行，横向核对其隐私状态、引用的生化模型、引用的数据集和创建时间。可使用搜索框筛选。 |
+
+例如，两个项目版本使用同名模型但结果不同，可分别打开它们的「资料」，核对**模型版本**和**数据集版本**，再比较[计算报告](../Calculation/Results.mdx)中的设置。描述或引用表较长时，可使用卡片的全屏按钮展开查看。
+
+<img className={styles.demo} src={profileDemo} width={1488} height={930} loading="lazy" alt="查看项目关联的生化模型版本，放大数据集卡片核对项目信息" />

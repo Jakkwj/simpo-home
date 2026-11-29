@@ -24,7 +24,7 @@ You can now enter a temperature time series for each tank through `DataSet.Envir
 
 For example, when analysing operating records from a period of gradually declining water temperature, you can use the corresponding temperature data alongside influent, flow, and other inputs, then examine how the model responds to those operating conditions.
 
-**If no temperature is provided, calculations default to 20 °C.** For constant-temperature scenarios, you can also enter a fixed temperature. For instructions, see the [Environment temperature input tutorial](/docs/Tutorials/DataSet/Edit#environment).
+**If no temperature is provided, calculations default to 20 °C.** For constant-temperature scenarios, you can also enter a fixed temperature. For instructions, see the [Environment temperature input tutorial](/docs/Tutorials/DataSet/Edit/Detail/Environment).
 
 ---
 
@@ -34,7 +34,7 @@ When using **Pump** for aeration calculations, the system automatically calculat
 
 The dissolved oxygen saturation concentration also replaces the previous fixed value of **9.02 mg/L**. If temperature is left blank and defaults to **20 °C**, the corresponding saturation concentration is **9.092426042885567 mg/L**, or approximately **9.09 mg/L**.
 
-This means that the saturation concentration at the default temperature has changed even if you do not add temperature data. When comparing aeration simulation results before and after the upgrade, account for this change when checking dissolved oxygen results. For the calculation method, see [Temperature Correction for Dissolved Oxygen Saturation](/docs/Tutorials/DataSet/Edit#do-temperature).
+This means that the saturation concentration at the default temperature has changed even if you do not add temperature data. When comparing aeration simulation results before and after the upgrade, account for this change when checking dissolved oxygen results. For the calculation method, see [Temperature Correction for Dissolved Oxygen Saturation](/docs/Tutorials/DataSet/Edit/Detail/Environment#do-temperature).
 
 ---
 
@@ -44,7 +44,7 @@ In addition to aeration calculations, biochemical reaction rates can now referen
 
 For example, for a kinetic parameter with a reference temperature of 20 °C, you can include a temperature correction factor such as `theta_H**(T-20)` in the rate expression, where `theta_H` is a temperature coefficient defined in the model. Choose the expression and coefficient values according to the model you use.
 
-**Kinetic temperature corrections must be written explicitly in Rate.** The system evaluates expressions containing `T`; it does not automatically add temperature corrections to other parameters. For syntax and examples, see [Water Temperature T in Rate](/docs/Tutorials/BioModel/Edit#rate-temperature).
+**Kinetic temperature corrections must be written explicitly in Rate.** The system evaluates expressions containing `T`; it does not automatically add temperature corrections to other parameters. For syntax and examples, see [Water Temperature T in Rate](/docs/Tutorials/BioModel/Edit/Detail/Processes#rate-temperature).
 
 ---
 

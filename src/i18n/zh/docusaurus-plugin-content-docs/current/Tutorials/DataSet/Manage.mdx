@@ -1,0 +1,38 @@
+---
+title: 管理个人数据集
+sidebar_label: 管理
+---
+
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import manageDemo from '@site/static/img/tutorials/dataset/manage-zh.gif'
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment'
+import listToolbarDemo from '@site/static/img/tutorials/dataset/list-toolbar-zh.gif'
+
+<PreviewFragment />
+
+打开**数据集 → 个人**，点击名称即可进入草稿。要同时查找、分组或删除多个数据集，使用表头工具栏。单个数据集的操作在该行最右侧的箭头菜单里。
+
+## 筛选与勾选 {#toolbar}
+
+| 按钮 | 操作 |
+| --- | --- |
+| **显示列筛选 / Show column filters** | 打开「名称」等列旁的下拉菜单，选择要显示的值并点**确定**。收起筛选按钮后条件仍然有效，点**清除全部筛选**恢复列表。 |
+| **选择 / Select** | 显示复选框。按住 Ctrl 可加选行，按住 Shift 点击末行可选中连续多行。表头复选框勾选当前页，再点「选择」会退出勾选模式并清空勾选。 |
+| **删除 / Delete** | 勾选行后点击表头垃圾桶，核对选择，在确认框点**是**。 |
+| **筛选分组 / Filter groups** | 选择分组只看组内数据集，选**全部**恢复个人列表。点**创建分组**可新建组。 |
+
+要把不同工况的数据集归到同一组，在**全部**视图勾选它们，点**将选中资源加入分组**并选择目标分组。在组内勾选后选择移出分组，数据集仍保留在个人列表。
+
+<img className={styles.demo} src={listToolbarDemo} width={1488} height={930} loading="lazy" alt="按名称筛选数据集，勾选匹配的行并打开分组菜单" />
+
+## 编辑、克隆或删除单个数据集 {#row-menu}
+
+- **编辑 / Edit**：修改名称、关联论文或描述。在模板文件栏上传修改过的工作簿会替换草稿内容。
+- **克隆 / Clone**：为副本填写一个未占用的名称，例如 `Pilot_winter`，点击**提交**。打开新草稿即可单独调整水温或负荷。
+- **删除 / Delete**：核对确认框中的数据集名称，点**是**执行删除。
+
+<img className={styles.demo} src={manageDemo} width={1488} height={930} loading="lazy" alt="从行菜单克隆数据集，填写副本名称并在个人列表中查看" />
+
+## 删除时如何处理被引用的版本？ {#version-protection}
+
+从列表删除数据集时，系统会分别检查草稿和各个发布版本。例如，只有 `v1` 被项目引用时，系统保留 `v1`，删除未引用的草稿和其他未引用版本。若所有版本均被引用，则全部保留。在[资料 → 被引用](./Edit/Profile.mdx#quoted-projects)中可以查到引用项目及使用的版本。要单独删除某个未引用版本，到[版本](./Edit/Version.mdx)使用该版本自己的菜单。

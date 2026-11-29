@@ -1,23 +1,16 @@
 ---
-title: Project
+title: 项目（Project）
 ---
 
-# Project
+项目将一个生化模型与一个数据集关联起来。你可以在项目中指定组分与测量指标的对应关系，设置运行条件，再执行计算。
 
-Project 用于将一个 BioModel 与一个 DataSet 连接起来，并配置模拟、敏感性分析、不确定性分析和参数估计所需的求解与计算设置。
+[新建项目](./Project/Create.mdx)时选择关联的输入。在[个人项目列表](./Project/Manage.mdx)中可以为项目分组、修改说明或建立副本。
 
-## Project 页面结构
+## 项目页面结构 {#project-页面结构}
 
-打开 Project 后，顶部菜单包括：
-
-- `Detail`：编辑 Project 的 `Solution`，并打开关联的 BioModel 和 DataSet。
-- `Calculation`：配置并启动计算，查看计算结果。
-- `Version`：将 Draft 发布为按数字递增的版本。
-- `Profile`：查看描述、论文、关联的 BioModel 和 DataSet，以及被引用的对象。
-
-`Detail` 左侧菜单包含 `Solution`、`BioModel` 和 `DataSet`；`Calculation` 左侧菜单包含 `Console`、`Simulation`、`Sensitivity`、`Uncertainty` 和 `Estimation`，其中后四项在对应结果生成后显示。
-
-请先阅读[新建](./Project/Create)，再阅读[编辑](./Project/Edit)了解各字段和计算流程。
-
-模拟完成后，阅读[平衡分析](./Project/BalanceAnalysis)，了解在哪里打开收支图、
-如何理解反应贡献，以及怎样排查异常。
+| 标签 | 用途 |
+| --- | --- |
+| [详情](./Project/Edit/Detail.mdx) | 配置变量、指标转换及过程控制，查看关联的生化模型和数据集，保存草稿。 |
+| [计算](./Project/Calculation.mdx) | 设置并启动任务，[查看已有结果](./Project/Calculation/Results.mdx)，并进行[平衡分析](./Project/BalanceAnalysis.mdx)。 |
+| [版本](./Project/Edit/Version.mdx) | 发布可复现的版本，管理分享权限。 |
+| [资料](./Project/Edit/Profile.mdx) | 核对项目说明、引用的生化模型及数据集版本。 |

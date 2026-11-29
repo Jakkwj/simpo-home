@@ -1,0 +1,24 @@
+---
+title: Profile
+---
+
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import profileDemo from '@site/static/img/tutorials/dataset/profile-en.gif'
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment'
+
+<PreviewFragment />
+
+Open **Profile** to check the source and size of the DataSet you are viewing. Each card can be expanded with its fullscreen button.
+
+| Card | How to read it |
+| --- | --- |
+| **Description** | Shows the description of the current draft or release. To change draft metadata, use [Detail → Edit](./Detail/Actions.mdx). |
+| **Paper** | Click a linked paper title to open its DOI. A **Resource** badge links to the SIMPO library entry when available. |
+| **Amount** | Counts the targets, tanks, inflows and named flows. A named Flow is one series, even when the same signal is used on multiple connections. |
+| **Quoted By** | Lists Projects using this DataSet and the DataSet version each one uses. |
+
+## Find the Project that uses a version {#quoted-projects}
+
+Open **Quoted By** on the draft, expand the card if needed, and search for the Project. Read the Project's own draft or release label in **Name**, then check **Dataset Version**. For example, a Project draft can reference DataSet `v1` while you already have a newer DataSet draft. Click the Project name to open it when you have access, or open the DataSet version badge from the draft to inspect that version. A release's own profile shows the Projects referencing that release.
+
+<img className={styles.demo} src={profileDemo} width={1488} height={930} loading="lazy" alt="Expand Quoted By, search for a Project and read the DataSet version it uses" />

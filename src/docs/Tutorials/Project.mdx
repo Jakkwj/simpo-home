@@ -2,28 +2,15 @@
 title: Project
 ---
 
-# Project
+A Project links a BioModel and a DataSet. Use it to specify how model components correspond to measurements, set operating conditions, and run calculations.
 
-Project combines one BioModel with one DataSet and provides the settings and
-calculation engines used for simulation, sensitivity analysis, uncertainty
-analysis, and parameter estimation.
+[Create a Project](./Project/Create.mdx) to select its inputs. In the [Personal list](./Project/Manage.mdx), you can group projects, edit their descriptions, and make copies.
 
-## Project page structure
+## Project page structure {#project-page-structure}
 
-After opening a Project, the top-level tabs are:
-
-- `Detail`: edit the Project `Solution` and open the linked BioModel and DataSet.
-- `Calculation`: configure and start a calculation, then inspect its results.
-- `Version`: release Draft content as numbered versions.
-- `Profile`: inspect the description, paper, linked BioModel and DataSet, and
-  quoted objects.
-
-The sidebar inside `Detail` contains `Solution`, `BioModel`, and `DataSet`.
-The sidebar inside `Calculation` contains `Console`, `Simulation`,
-`Sensitivity`, `Uncertainty`, and `Estimation` when the corresponding result is
-available.
-
-Use [Create](./Project/Create) to make a Project and [Edit](./Project/Edit) to
-learn the fields and calculation workflow. After a simulation, see
-[Balance Analysis](./Project/BalanceAnalysis) to open the accounting diagrams,
-interpret reaction contributions, and investigate diagnostics.
+| Tab | What you can do |
+| --- | --- |
+| [Detail](./Project/Edit/Detail.mdx) | Set up the Solution variables, target conversions, and process controls. Inspect the linked BioModel and DataSet and save the draft. |
+| [Calculation](./Project/Calculation.mdx) | Configure and start a task, [read saved results](./Project/Calculation/Results.mdx), and [check balances](./Project/BalanceAnalysis.mdx). |
+| [Version](./Project/Edit/Version.mdx) | Publish a reproducible release and manage its sharing settings. |
+| [Profile](./Project/Edit/Profile.mdx) | Check the project description and the linked BioModel and DataSet versions. |

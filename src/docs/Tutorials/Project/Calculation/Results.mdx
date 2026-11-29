@@ -1,0 +1,26 @@
+---
+title: Read calculation results
+sidebar_label: Results
+---
+
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import resultsDemo from '@site/static/img/tutorials/project/results-en.gif'
+
+When calculation completes, wait for the report and figures to finish loading. In **Calculation**, select the tab with the same name as the task. Open the report details first to identify the run mode, engine and settings. If a changed draft input has marked a result for recalculation, rerun that task before using the figures.
+
+| Result tab | What to inspect |
+| --- | --- |
+| [Simulation](./Simulation.mdx#results) | Compare predictions and observations for the same tank and target. Read the convergence status and HRT/SRT for a steady-state run. For a two-stage run, distinguish steady-state results from the subsequent dynamic trajectory. |
+| [Sensitivity](./Sensitivity.mdx#results) | Inspect the response to an individual variable and the variable ranking. A correlation figure needs the corresponding option enabled and at least two evaluated variables. |
+| [Uncertainty](./Uncertainty.mdx#results) | Review the prediction bands and available distributions, then inspect the best sampled solution. |
+| [Estimation](./Estimation.mdx#results) | Read the best variables, their objective and the optimum predictions. Record the seed, algorithm, evaluation budget and bounds before comparing two runs. |
+
+## Explore a Simulation {#simulation}
+
+1. Choose a tank or figure group, then the target. Check the axis units and which series have measurements. Use the legend to focus on the required series or expand the chart.
+2. When the DataSet defines assessment metrics or controllers, the available result controls expose the assessment values and controller performance or traces. Compare like quantities over the same run interval.
+3. In a draft, use **Steady State Result** to inspect the saved steady-state tables when available. Use **Balance Analysis** to trace the contribution of inflows, outflows, reactions and changes in storage. Uncertainty and estimation can also provide a balance for their best solution. See [Balance Analysis](../BalanceAnalysis.mdx).
+
+<img className={styles.demo} src={resultsDemo} width={1488} height={930} loading="lazy" alt="Select tank T2 and the NH4 target to view its Simulation curve" />
+
+To change a calculation setting, return to the [Console](../Calculation.mdx#console-settings).

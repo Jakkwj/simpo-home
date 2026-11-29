@@ -1,0 +1,40 @@
+---
+title: KLaPump（直接输入 KLa）
+sidebar_label: KLaPump
+description: 输入参考氧传质系数，按各接收 CSTR 的水温修正。
+---
+
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment'
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import klaPumpDemo from '@site/static/img/tutorials/dataset/kla-pump-zh.gif'
+
+<PreviewFragment />
+
+已知池内的**容积氧传质系数 KLa** 时，选择 KLaPump。输入参考 KLa（d⁻¹），SIMPO 会按泵的温度系数将它修正到接收 CSTR 的水温。
+
+在流程图中选择**添加 → 新建泵 → KLaPump**。在**连接**表中，**起点**选这台泵，**流量**选一个命名的 KLa 序列（例如 `KLa_5`），**终点**选接收 CSTR。液体流量和曝气风量另用各自的序列。填写泵参数后点击**应用**，再**解析保存**数据集。进入项目计算控制台时，选择**前向欧拉法**。[创建泵和连接的完整步骤](../Pumps.mdx#connect)
+
+## KLaPump 字段与多池共用 {#klapump}
+
+| 字段或位置 | 含义和填法 |
+| --- | --- |
+| 泵详情的 `θ` | 正数，无单位，新建默认 `1`。若输入序列已是希望直接施加的 KLa，保留 1。若序列按固定水温标定，填对应的温度因子。 |
+| 泵详情的 `TRef` | 输入 KLa 所对应的参考水温（°C），新建默认 `20`。若设备在 15 °C 标定，填 `15`。 |
+| 连接上的 Flow | 填有限、非负的参考 KLa（d⁻¹）。在每个接收池，SIMPO 用该池水温计算实际值 $KLa_{tank}=KLa_{ref}\,\theta^{T-T_{ref}}$。 |
+| 接收 CSTR 的饱和模型 | 决定传氧所趋近的溶解氧浓度。复现 BSM1 时选**恒定**，填 **8 mg O₂/L**。直接给定 KLa 时跳过曝气器数量、深度、α 和 β。[CSTR 的设置方法](../Tanks/CSTR.mdx) |
+
+一台 KLaPump 可以用同一序列连接多座 CSTR，各池获得完整参考值，再按各自水温修正。例如给两个池同一个 **100 d⁻¹**，设 `TRef = 15`、`θ = 1.024`。水温 15 °C 的池得到 100 d⁻¹，20 °C 的池得到约 112.59 d⁻¹。若多台 KLaPump 共用此序列，各泵的 TRef 必须一致。每个 CSTR 最多接收一条直接 KLa 连接；采用直接 KLa 的池须采用单一曝气方式，AirPump 可接到其他池。
+
+也可以在**列表 → 泵**中点击 **+** 来添加。演示中新建一台 KLaPump，将 `θ` 设为 `1`、`TRef` 设为 `20` °C，然后点击**应用**。
+
+<img className={styles.demo} src={klaPumpDemo} width={1488} height={930} loading="lazy" alt="从泵列表新建 KLaPump，将 θ 设为 1、TRef 设为 20 °C 并点击应用" />
+
+## 按 BSM1 晴天开环填写 {#bsm1}
+
+| From | Flow | Into | 序列数值 |
+| --- | --- | --- | ---: |
+| `KLaPump34` | `KLa_34` | `Tank3` | 240 d⁻¹ |
+| `KLaPump34` | `KLa_34` | `Tank4` | 240 d⁻¹ |
+| `KLaPump5` | `KLa_5` | `Tank5` | 84 d⁻¹ |
+
+两台泵都填 `θ = 1` 和 `TRef = 20`。若某时刻 Tank5 的溶解氧为 2 mg/L，曝气单独贡献的浓度变化率为 $84\times(8-2)=504$ mg O₂/(L·d)。闭环案例由 Controller 调节 `KLa_5`。在 Assessment 中，输入 `KLa_5` 读取连接信号的有效值，输入 `Tank5.KLa` 则读取施加到该池的实际传氧系数，包含池温修正。[在 BSM1 案例中核对曝气连接和运行值](../../../CaseStudy/BSM1/Setup.mdx#aeration)

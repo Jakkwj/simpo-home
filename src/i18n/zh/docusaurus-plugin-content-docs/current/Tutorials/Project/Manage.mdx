@@ -1,0 +1,31 @@
+---
+title: 管理个人项目
+sidebar_label: 管理
+---
+
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import listToolbarDemo from '@site/static/img/tutorials/project/list-toolbar-zh.gif'
+import manageDemo from '@site/static/img/tutorials/project/manage-zh.gif'
+
+打开**项目 → 个人**，点击项目名即可进入草稿。可以在个人列表中查找项目、分组或管理副本。
+
+## 表头工具栏 {#list-toolbar}
+
+| 按钮 | 操作 |
+| --- | --- |
+| **筛选 / Filter** | 显示列筛选后，打开「名称」等列的下拉菜单，勾选需要的值并确定。收起列筛选后条件仍然生效；点击「清除全部筛选」可恢复当前分组的完整列表。 |
+| **选择 / Select** | 显示行复选框。按 Ctrl 加选，按 Shift 选择连续多行，表头复选框选中当前页。再次点击「选择」会清空勾选。 |
+| **删除 / Delete** | 选中项目后才可用。核对已选项目再确认批量删除。 |
+| **分组 / Group** | 选组名查看组内项目，选「全部」返回个人列表，点「创建分组」添加组。在「全部」中勾选项目可加入分组；在组内移出项目后，仍可在「全部」中找到。 |
+
+<img className={styles.demo} src={listToolbarDemo} width={1488} height={930} loading="lazy" alt="按名称筛选项目，勾选匹配项并打开分组菜单" />
+
+## 行右侧菜单 {#row-menu}
+
+点击项目所在行最右侧的箭头，打开操作菜单。
+
+- **编辑 / Edit** 可修改项目名、描述、关联论文、模型和数据集，也可导入求解配置工作簿。更换输入后核对版本并解析保存项目。
+- **克隆 / Clone** 会创建独立的项目副本，并复制它引用的模型和数据集。副本名称需在三个个人列表中都可用。
+- **删除 / Delete** 会显示该项目的确认框。从列表删除会移除**项目草稿、所有已发布项目版本及其保存的项目结果**。关联模型和数据集仍保留在各自列表中。要单独删除某个历史版本，请到[版本](./Edit/Version.mdx)中操作对应条目。
+
+<img className={styles.demo} src={manageDemo} width={1488} height={930} loading="lazy" alt="从“曝气研究”的行菜单克隆项目，命名为“研究项目副本”，提交后查看个人列表" />

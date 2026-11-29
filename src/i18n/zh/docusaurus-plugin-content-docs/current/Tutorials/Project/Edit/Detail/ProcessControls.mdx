@@ -1,0 +1,24 @@
+---
+title: 过程启用、约束与停留时间
+---
+
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import processControlsDemo from '@site/static/img/tutorials/project/process-controls-zh.gif'
+
+## 按池启停反应过程 {#activator}
+
+在**详情 → 求解配置**中打开**过程启用 / Activator**，找到反应过程与池的交叉位置，设置该池是否启用此过程。例如，模型分别定义好氧和缺氧反应时，可按各反应区逐一核对开关。关闭表格后点击**解析保存**。曝气设备和连接关系在数据集中配置。
+
+## 用实测序列约束组分浓度 {#constraint}
+
+1. 打开**约束 / Constraint** 并新增一行。选择**池 / Tank**、要约束的模型**组分 / Component** 和该池有实测数据的**指标 / Target**。组分和指标的单位必须相同，同一池的同一组分只能配置一次。
+2. 选择**线性 / Linear** 进行线性插值，或选**前值保持 / Previous** 在下一个测点前保持上一测值。例如，池中有 DO 实测序列时，可对 `S_O2` 设置约束，使模拟状态使用指定浓度。
+3. 点击**解析保存**。动态计算按实测序列施加约束；稳态计算按选定的稳态输入平均方法，从原始实测值求出固定约束浓度，不进行流量加权。先稳态后动态时，两个阶段分别采用各自的处理方式。
+
+强制指定浓度会影响[质量平衡](../../BalanceAnalysis.mdx#mass-balance)。根据收支反推的约束补偿会与实测加药、曝气等供给量区别列出。
+
+## 选择 HRT 和 SRT 核算范围 {#retention}
+
+打开**停留时间 / Retention**。数据集中的每个池固定对应一行。勾选 **HRT**，该池体积计入系统水力停留时间的分子；勾选 **SRT**，该池固体库存计入系统污泥停留时间的分子。两项可以分别选择。核算 SRT 时，还需在数据集中指定总悬浮固体指标。旧项目缺少此表时，解析过程会生成默认选项，应先核对再使用结果。见[稳态结果中的 HRT 和 SRT](../../Calculation/SteadyState.mdx#hrt-与-srt)。
+
+<img className={styles.demo} src={processControlsDemo} width={1488} height={930} loading="lazy" alt="打开停留时间表，取消 T2 的 HRT 勾选" />

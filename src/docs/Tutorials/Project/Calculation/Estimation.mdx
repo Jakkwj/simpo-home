@@ -1,0 +1,79 @@
+---
+title: Estimation
+---
+
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment'
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import demo from '@site/static/img/tutorials/project/estimation-en.gif'
+
+<PreviewFragment />
+
+Estimation searches for variable values that make the project predictions agree with the measurements. For example, calibration against outlet ammonium and nitrate uses the conversions, observations and relative weights for those two targets.
+
+## Prepare the fitting problem {#setup}
+
+1. Run a [baseline Simulation](./Simulation.mdx) and check the timing and units of the observations against the predictions. In **Detail → Solution**, verify the [conversion coefficients and weights](../Edit/Detail/Conversions.mdx#weights) for each tank and target included in the fit.
+2. Turn on **Evaluation** for the [variables to estimate](../Edit/Detail/Variables.mdx#evaluation). Enter physically meaningful lower and upper bounds. If you have a previous candidate, enter it in **InitialValue** within those bounds. **Value** holds the baseline used for ordinary simulation.
+3. Click **Parse**, open **Calculation → Console → Estimation** and select the execution mode under **General**. Under **Task Settings**, choose **SCE-UA**, **GA** or **RFGA**.
+
+The execution mode determines the fitting score. **Dynamic** and **Steady-State Dynamic** use weighted Nash–Sutcliffe efficiency (NSE) over the dynamic time series. A perfect fit scores 1. Dynamic NSE needs at least one measured series that varies over time. **Steady-State** uses the final prediction and the [arithmetic mean of each series’ valid observations](./SteadyState.mdx#steady-state-representation-of-measured). The score is the negative weighted sum of the deviations. For a positive observation the deviation is the absolute error divided by the observation. For a zero observation it is the absolute error. With nonnegative observations, a perfect steady-state fit scores 0.
+
+## SCE-UA estimation {#sce-ua-estimation}
+
+SCE-UA (Shuffled Complex Evolution, engine code `SCEUA` in SimpoCLI) splits a population into complexes. Each complex evolves a subset of its points, then the complexes are shuffled to share progress. **Thread Number** sets the parallelism available to the calculation. The demonstration sets four complexes and a maximum of 400 evaluations.
+
+<img className={styles.demo} src={demo} width={1488} height={930} loading="lazy" alt="Set up SCE-UA parameter estimation with four complexes and a 400-evaluation budget" />
+
+### Initial population {#initial-population}
+
+Choose **Initial Method** to generate the starting population within the variable bounds.
+
+| Method | Starting points |
+| --- | --- |
+| **LHS** | Latin hypercube sampling draws one point from each stratum in each variable's range. |
+| **Scrambled Sobol** | A randomized low-discrepancy sequence covers the search space. |
+| **Sobol** | A deterministic low-discrepancy sequence. The seed controls are disabled. |
+| **Uniform** | Independent uniform draws for each variable. |
+
+For LHS, Scrambled Sobol and Uniform, enable **Fixed Initial Seed** and enter an integer from 1 to 4294967295 to reproduce the starting sample with the same bounds, dimension and population size. Enable **Inject Initial Value** to include the current **InitialValue** candidate. The selected method generates the remaining points.
+
+### Population and search budget {#population-and-search-budget}
+
+Let `d` be the number of independently estimated variables. The total population is the number of complexes multiplied by the population per complex.
+
+| Control | Effect |
+| --- | --- |
+| **Complexes** | Number of search groups. The default derived from the thread count is `min(max(2, Thread Number), 8)`. |
+| **Population per Complex** | Default `2d + 1`, minimum `d + 1`. Together with the complex count, this determines the cost of the first population. |
+| **Maximum Evaluations** | Hard limit on objective evaluations, including the initial population. The default is 20 times the total population. The minimum is one full population. |
+| **Sub-complex Size / Evolution Steps** | The number of points drawn for each evolution step must be between `d + 1` and the population per complex. The default is `d + 1`. Each complex runs at least one step per shuffle, by default as many steps as it has points. It selects a new subset for each step. |
+| **Reflection Coefficient / Contraction Coefficient** | Control how the search explores beyond a poor point and how far it contracts after a failed reflection. The standard values are 1 and 0.5 respectively. |
+| **Convergence Shuffles / Objective Tolerance** | The defaults are 10 and `1e-4`. The objective criterion triggers when the relative improvement stays within tolerance for the chosen number of successive shuffles. A positive tolerance requires at least one shuffle. Set both controls to zero to disable this criterion. |
+| **Parameter Tolerance** | Default `1e-4`. The second convergence criterion triggers when the normalized population spread in parameter space has contracted sufficiently. Zero disables it. |
+
+Open **Advanced Settings** for the sub-complex and convergence controls. SCE-UA can finish as soon as either convergence criterion is met. The Dashboard sends the optional **Maximum Shuffles** limit as zero, so the evaluation budget and enabled convergence criteria govern the run.
+
+### Choose a budget for a first run {#recommended-workflow}
+
+With two independent variables, four complexes and five points per complex give a total of 20 candidates. A budget of 400 evaluations is 20 times that initial population. Start with the default tolerances, record the seed or initialization method and inspect the result. If the search reaches its budget while scores are still improving, raise **Maximum Evaluations**. Repeating with another initialization helps show whether different starting points lead to a similar fit.
+
+## GA and RFGA {#ga-rfga}
+
+**GA** uses a genetic algorithm. **RFGA** uses a random forest to assist the genetic search. Both expose the same population controls. Select an initialization method and optionally inject your starting candidate.
+
+| Control | What to set |
+| --- | --- |
+| **Engine Number** | Number of genetic algorithm runs. |
+| **Individual Number** | Population size per generation. A multiple of the thread count uses the available parallel workers efficiently. |
+| **Generation Number** | Maximum number of generations for each run. |
+| **Escaped Threshold** | Number of consecutive generations with an unchanged objective that causes the search to end early. |
+
+## Run the estimation {#run}
+
+Check the engine, initialization and budget, then click **Start**. Follow the progress in the console. Once the result is saved, open **Calculation → Estimation**.
+
+## Inspect and reuse the best solution {#results}
+
+1. In the report, check the engine and fitting score for the selected execution mode. Under **Optimum**, select each tank and target in turn. Compare the predicted trajectory with its observations, especially peaks and periods of systematic bias. Weights affect the overall score, so a good total can coexist with a poor fit at one location.
+2. Open the **Best Variables** table and compare the returned values with their original bounds. Record the model and DataSet versions, variables and bounds, weights, engine, seed and budget with the result. A candidate on a bound warrants checking the physical range and the measurements.
+3. To run the fitted values in a draft, mark the required rows in **SetToValue**, click **Sync** and verify **Detail → Solution → Value**. Click **Parse** to save, then run a new [Simulation](./Simulation.mdx) with those values. For a saved best solution with balance data, open [Balance Analysis](../BalanceAnalysis.mdx).

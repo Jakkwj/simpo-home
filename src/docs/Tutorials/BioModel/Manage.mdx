@@ -1,0 +1,52 @@
+---
+title: Manage your BioModels
+sidebar_label: Manage
+---
+
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import toolbarDemo from '@site/static/img/tutorials/biomodel/manage/list-toolbar-en.gif'
+import rowMenuDemo from '@site/static/img/tutorials/biomodel/manage/list-row-menu-en.gif'
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment'
+
+<PreviewFragment />
+
+Open **BioModels → Personal** to manage the models you have [created or cloned](./Create.mdx).
+
+## List toolbar {#list-toolbar}
+
+The buttons appear from left to right in this order.
+
+<div className={styles.actions}>
+
+| Button | How to use it |
+| --- | --- |
+| **Filter** | Click **Show column filters**, then open the dropdown beside a column heading such as **Name**. Select the values to display and click **Apply**. Click **Hide column filters** to hide the dropdowns while keeping their conditions active. **Clear all filters** removes the column conditions. |
+| **Select** | Click to show the checkboxes beside model names. Ctrl-click to add individual rows or Shift-click the last row to select a range. The header checkbox selects the current page. Click **Select** again to clear the selection and leave selection mode. |
+| **Delete** | Select one or more models to enable **Delete (all selected rows)**. Review the selection, click the button, and confirm with **Yes**. |
+| **Group** | Open **Filter groups** and choose a group to see its models, or choose **All** to return to the full Personal list. Click **Create group** at the top of the menu to add a group. |
+
+</div>
+
+To add models to a group, select them in **All**, click **Add selected to group** when it appears, and choose a group. To remove models from a group, select them within that group and click **Remove selected from** followed by the group name. The models stay in your Personal list.
+
+<img className={styles.demo} src={toolbarDemo} width={1488} height={930} loading="lazy" alt="Filter models by name, select the matching rows, and open the group menu" />
+
+## Row menu {#row-menu}
+
+Click the arrow at the far right of a model's row to open its menu.
+
+<div className={styles.actions}>
+
+| Menu item | How to use it |
+| --- | --- |
+| **Edit** | Change the model name, source paper, or description and click **Submit**. To replace the model contents, upload an edited `.xlsx` template in the same dialog. |
+| **Clone** | Make a copy of this model. Keep the suggested name, such as `ASM1_clone` for `ASM1`, or enter another available name. Click **Submit** to add the copy to your Personal list. |
+| **Delete** | Check the model name in the confirmation dialog. Click **Yes** to delete it or **Cancel** to return to the list. |
+
+</div>
+
+<img className={styles.demo} src={rowMenuDemo} width={1488} height={930} loading="lazy" alt="Clone ASM1 from its row menu and find the new ASM1_clone draft in the list" />
+
+## Which versions does deletion remove? {#version-protection}
+
+Deleting a model from the toolbar or row menu checks the draft and each published version individually. If every version is in use by a Project, SIMPO keeps them all. If only `v1` is in use, SIMPO keeps `v1` and removes the unused versions, including an unused draft. If no Project uses any version or the draft, it removes the entire model.

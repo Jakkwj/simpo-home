@@ -1,0 +1,46 @@
+---
+title: 动态输入插值
+sidebar_label: 动态输入
+---
+
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment'
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import inputDemo from '@site/static/img/tutorials/project/dynamic-inputs-zh.gif'
+
+<PreviewFragment />
+
+在**计算 → 控制台**选择**动态**或**稳态后动态**，再设置动态阶段在相邻输入时刻之间的取值方法。
+
+<img className={styles.demo} src={inputDemo} width={1488} height={930} loading="lazy" alt="在控制台将动态输入插值方法设为线性" />
+
+## 动态输入插值方法 {#动态输入插值方法}
+
+`dynamic_input_interpolation_method` 用于决定动态计算中，两个输入事件时间点
+之间如何计算 `Flow`、`Inflow` 和 `Environment` 输入值。它不会把整段时间序列压缩成稳态输入值：
+
+| 方法 | 动态边界信号 |
+| --- | --- |
+| `previous` | 零阶保持：当前值保持不变，直到下一个输入事件。 |
+| `linear` | 相邻输入事件之间线性插值；最后一个事件之后保持最后值。 |
+
+例如，某进水浓度在 `0 h` 时为 `10 mg/L`，在 `2 h` 时为 `20 mg/L`：选择
+`previous` 时，整个区间使用 `10 mg/L`；选择 `linear` 时，`1 h` 时使用
+`15 mg/L`。动态 `Flow` 和各 Tank 的温度也使用相同的插值方法。若数据表示阶梯式/事件式输入，通常
+选择 `previous`；若测量值代表连续变化的信号，可选择 `linear`。
+
+温度按各列自己的有效采样点插值，其他 Tank 的时间点不会改变该列趋势。积分步会
+在 Flow、Inflow 和温度输入事件处停下，再按更新值继续计算；即使结果输出较稀疏，
+这些输入事件也受到 `resolution_rate` 降采样保护。含温度的 Rate 和曝气计算当前
+使用 Forward Euler。
+
+Dashboard 将此参数与 `steady_state_input_average_method` 分开设置：
+
+- `Dynamic` 只使用 `dynamic_input_interpolation_method`，不使用稳态输入平均方法。
+- `Steady-State` 使用 `steady_state_input_average_method` 汇总输入序列，不使用动态插值方法。
+- `Steady-State Dynamic` 先用稳态平均方法初始化，再在恢复原始时序后使用动态插值方法。
+
+动态插值方法为 `previous` 和 `linear`。稳态输入平均方法为 `previous`、`linear`
+和 `arithmetic`；具体公式及 Inflow 的流量加权规则见[稳态输入与收敛](./SteadyState.mdx)。API 字段名称为
+`dynamicInputInterpolationMethod`。旧字段 `inputInterpolation` 仍会被接受，以兼容
+旧客户端；新调用应使用语义明确的新名称。这两个设置都不改变 `Measured` 观测数据，
+也不改变 `Solution.Constraint` 自己的插值设置。

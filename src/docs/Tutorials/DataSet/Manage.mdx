@@ -1,0 +1,38 @@
+---
+title: Manage your DataSets
+sidebar_label: Manage
+---
+
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import manageDemo from '@site/static/img/tutorials/dataset/manage-en.gif'
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment'
+import listToolbarDemo from '@site/static/img/tutorials/dataset/list-toolbar-en.gif'
+
+<PreviewFragment />
+
+Open **DataSets → Personal**. Click a name to edit its draft. Use the list toolbar to find or group several DataSets, or the arrow at the far right of a row to act on that DataSet.
+
+## Filter and select rows {#toolbar}
+
+| Button | What it does |
+| --- | --- |
+| **Show column filters** | Open the dropdown next to a column such as **Name**, select values and click **Apply**. **Hide column filters** collapses the controls. Use **Clear all filters** to show all matching rows again. |
+| **Select** | Show row checkboxes. Ctrl-click individual rows or Shift-click the last row of a range. The header checkbox selects the current page. Toggle selection mode off to clear the selection. |
+| **Delete** | With rows selected, click the toolbar trash button, check the selection, then confirm with **Yes**. |
+| **Filter groups** | Choose a group to view it, choose **All** to see your full list, or use **Create group** to add a group. |
+
+To group related scenarios, select the DataSets in **All**, click **Add selected to group**, and choose the group. To remove an entry from that group, select it inside the group and use **Remove selected from**. It remains in your Personal list.
+
+<img className={styles.demo} src={listToolbarDemo} width={1488} height={930} loading="lazy" alt="Filter DataSets by name, select the matching rows and open the group menu" />
+
+## Edit, clone, or delete one DataSet {#row-menu}
+
+- **Edit** opens the name, associated paper, description and template file. Uploading an edited workbook replaces the contents of the draft.
+- **Clone** creates another editable draft. Use an unused name, for example `Pilot_winter`, and click **Submit**. Open the copy to change its temperatures or loads.
+- **Delete** opens a confirmation for this DataSet. Check its name before clicking **Yes**.
+
+<img className={styles.demo} src={manageDemo} width={1488} height={930} loading="lazy" alt="Clone a DataSet from its row menu, enter a name and find the copy in the Personal list" />
+
+## What happens to versions in use? {#version-protection}
+
+When you delete a DataSet from the list, SIMPO checks the draft and each release separately. For example, if a Project uses only `v1`, deletion keeps `v1` and removes the unused draft and other unused releases. If every version is referenced, all are retained. Check [Profile → Quoted By](./Edit/Profile.mdx#quoted-projects) to see which Project uses which version. To remove one unused release only, use its own menu in [Version](./Edit/Version.mdx).

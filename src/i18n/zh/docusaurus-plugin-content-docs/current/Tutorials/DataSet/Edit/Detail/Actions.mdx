@@ -1,0 +1,34 @@
+---
+title: 保存、编辑与导出
+---
+
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment'
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import actionsDemo from '@site/static/img/tutorials/dataset/actions-zh.gif'
+
+<PreviewFragment />
+
+修改流程图或表格后，先关闭设备窗口，再使用草稿详情页顶部的按钮。单元格弹窗包含**设置 / Set**时，先确认单元格的值再关闭。
+
+| 详情页按钮 | 用途 |
+| --- | --- |
+| **临时保存 / Temp** | 记录未完成的编辑，之后可以重新打开草稿。临时保存跳过完整格式校验。 |
+| **解析保存 / Parse** | 校验并保存数据集。若提示某个池体、流量、连接或指标有误，回到对应条目修改，再点**解析保存**。 |
+| **编辑 / Edit** | 修改名称、关联论文或描述。要整批替换草稿输入表，可在这里上传编辑过的 XLSX 工作簿。 |
+| **导出 / Export** | 下载已保存的数据集 XLSX 工作簿。要包含刚修改的值，先保存草稿。 |
+
+## 保存项目所用的草稿 {#save-draft}
+
+例如，修改反应池容积后点击**解析保存**。直接引用这个数据集草稿的项目草稿会一并保存更新后的输入，引用某个已发布版本的项目继续使用原版本。可以在[资料 → 被引用](../Profile.mdx#quoted-projects)核对相关项目。
+
+下图先撤销、重做一次池体容积修改，再点击**临时保存**，重新打开池体核对已保存的数值。
+
+<img className={styles.demo} src={actionsDemo} width={1488} height={930} loading="lazy" alt="修改池体容积后撤销、重做，临时保存草稿并核对容积" />
+
+## 按列筛选表格 {#column-filters}
+
+例如，在**列表 → 环境**中，可以在搜索框输入池体名称，或者使用列筛选缩小显示范围。点**清除全部筛选**即可恢复显示，再点某个池体名称打开水温序列。[水温与传氧](./Environment.mdx)
+
+## 编辑或复用工作簿 {#export}
+
+保存后点**导出**，下载副本并在本地编辑。要把修改过的工作簿用作另一套工况，可从[数据集 → 个人 → + 新建](../../Create.mdx#从-xlsx-模板导入)导入。克隆或删除整个数据集时，使用[个人列表的行菜单](../../Manage.mdx#row-menu)。

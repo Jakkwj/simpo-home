@@ -4,6 +4,9 @@ title: 平衡分析
 sidebar_label: 平衡分析
 ---
 
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import balanceDemo from '@site/static/img/tutorials/project/balance-zh.gif'
+
 # 平衡分析
 
 平衡分析用于回答三个问题：所选物质或指标从系统外进入了多少、通过哪些过程产生或消耗、最后的收支是否在容差内闭合。它读取本次计算保存的结果，在同一个窗口中提供**质量平衡**、**反应分析**和有异常时的**异常汇总**。
@@ -62,6 +65,8 @@ sidebar_label: 平衡分析
 拖动节点的色块可以调整位置，相连分支随之移动，数值与比例保持不变。单击可展开的汇总节点仍可展开或收起明细。下载图片保留当前布局；手动位置不会在刷新页面、切换核算项或改变展开状态后继续保留。
 
 稳态／动态及质量平衡／反应分析分别保留筛选项。在同一项目页面中切换页签或关闭后重新打开弹窗，可以恢复各自的选择；刷新页面或切换项目后不保证保留。
+
+<img className={styles.demo} src={balanceDemo} width={1488} height={930} loading="lazy" alt="打开平衡分析，从质量平衡切换到反应分析" />
 
 ## 选择核算维度与核算项 {#dimensions}
 

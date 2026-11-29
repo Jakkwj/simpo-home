@@ -1,0 +1,51 @@
+---
+title: Ionization
+---
+
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import ionizationDemo from '@site/static/img/tutorials/biomodel/edit/ionization-en.gif'
+
+<span id="Ionization" className={styles.sectionAnchor} />
+<span id="4-ionization" />
+
+To calculate pH from model components, open **Ionization** in the matrix toolbar. Click **+**, then click **Symbol** and choose a soluble `S_` component that has no ionization entry yet. You can select rows to delete them, or use **Sort** and drag the row handles.
+
+1. In **Compound**, select a weak acid, weak base, strong acid, or strong base. In **Step**, select **Mono**, **Di**, or **Tri**.
+2. Check the **Ionization** mode. A monoprotic weak acid or base uses **One Step** and requires `pK1`. For a polyprotic weak acid or base, choose **One Step** or **Stepwise**. For stepwise ionization, supply the pK for each step. Strong acids and bases use **Complete** and leave the pK fields empty.
+3. **Factor** converts the component's mass basis to mol/mg. The field accepts an integer, decimal, or simple fraction. For example, enter the table's nitrogen-based factor `1/(14*1000)` as `1/14000` in the editor. **pKw** is the negative logarithm of the ionic product of water. Its usual value at 25 °C is {/* SIMPO_PKW */}14{/* /SIMPO_PKW */}. Edit it in the first row only.
+4. Close the dialog and click **Parse**. You can use `pH` directly in a matrix Rate expression without adding it to Components. To display pH in project results, define a `pH` Target in the DataSet and map pH to that Target under **Conversion** in the Project, usually with a coefficient of `1`.
+
+<img className={styles.demo} src={ionizationDemo} width={1488} height={930} loading="lazy" alt="Set S_NO3 to a strong acid with one step, enter 1/14000 for Factor, and reopen the saved table" />
+
+The following entries give example settings for individual ions.
+
+{/* BEGIN GENERATED IONIZATION */}
+{/* Generated from SimpoHome/data/ionization/ionization.json; version 1; sha256 b95db023316a3dfb1afdc52204bc2a2a0fab1834e4f8c9e6042edc00091a2478. Do not edit this block. */}
+
+| Symbol | Compound | Step | Ionization | Factor (mol/mg) | pK1 | pK2 | pK3 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Borate | Weak Acid | Mono | One Step | 1/(10.8*1000) | 9.24 |  |  |
+| Nitrite | Weak Acid | Mono | One Step | 1/(14*1000) | 3.15 |  |  |
+| Arsenite | Weak Acid | Mono | One Step | 1/(75*1000) | 9.29 |  |  |
+| Formate | Weak Acid | Mono | One Step | 1/(16*1000) | 3.74 |  |  |
+| Acetate | Weak Acid | Mono | One Step | 1/(64*1000) | 4.76 |  |  |
+| Propionate | Weak Acid | Mono | One Step | 1/(112*1000) | 4.87 |  |  |
+| Butyrate | Weak Acid | Mono | One Step | 1/(160*1000) | 4.82 |  |  |
+| Valerate | Weak Acid | Mono | One Step | 1/(208*1000) | 4.84 |  |  |
+| Hexanoate | Weak Acid | Mono | One Step | 1/(256*1000) | 4.86 |  |  |
+| Lactate | Weak Acid | Mono | One Step | 1/(96*1000) | 3.86 |  |  |
+| Carbonate | Weak Acid | Di | Stepwise | 1/(12*1000) | 6.35 | 10.33 |  |
+| Sulfide | Weak Acid | Di | Stepwise | 1/(32*1000) | 7.02 | 13.9 |  |
+| Silicate | Weak Acid | Di | Stepwise | 1/(28*1000) | 9.84 | 13.2 |  |
+| Sulfite | Weak Acid | Di | Stepwise | 1/(32*1000) | 1.86 | 7.19 |  |
+| Thiosulfate | Weak Acid | Di | Stepwise | 1/(64*1000) | 0.6 | 1.6 |  |
+| Oxalate | Weak Acid | Di | Stepwise | 1/(16*1000) | 1.25 | 4.72 |  |
+| Phosphate | Weak Acid | Tri | Stepwise | 1/(31*1000) | 2.15 | 7.2 | 12.38 |
+| Arsenate | Weak Acid | Tri | Stepwise | 1/(75*1000) | 2.24 | 6.96 | 11.5 |
+| Ammonium | Weak Base | Mono | One Step | 1/(14*1000) | 4.76 |  |  |
+| Nitrate | Strong Acid | Mono | Complete | 1/(14*1000) |  |  |  |
+| Chloride | Strong Acid | Mono | Complete | 1/(35.5*1000) |  |  |  |
+| Sulfate | Strong Acid | Di | Complete | 1/(32*1000) |  |  |  |
+| Magnesium | Strong Base | Di | Complete | 1/(24*1000) |  |  |  |
+| Calcium | Strong Base | Di | Complete | 1/(40*1000) |  |  |  |
+{/* END GENERATED IONIZATION */}

@@ -1,0 +1,14 @@
+.actions td:first-child {
+  white-space: nowrap;
+}
+
+.demo {
+  display: block;
+  max-width: min(100%, 800px);
+  height: auto;
+  margin: 1rem auto;
+}
+
+:global(article):has(.sectionAnchor, .demo) :global(:is(h2, h3, h4, a[id], span[id])) {
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 0.75rem);
+}

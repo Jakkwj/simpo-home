@@ -25,9 +25,9 @@ AI_REFERENCE = Path(
     "app/services/ai/skills/simpo-create-biomodel/references/ionization-derivation.md"
 )
 DOCS = {
-    "en": Path("src/docs/Tutorials/BioModel/Edit.mdx"),
+    "en": Path("src/docs/Tutorials/BioModel/Edit/Detail/Ionization.mdx"),
     "zh": Path(
-        "src/i18n/zh/docusaurus-plugin-content-docs/current/Tutorials/BioModel/Edit.mdx"
+        "src/i18n/zh/docusaurus-plugin-content-docs/current/Tutorials/BioModel/Edit/Detail/Ionization.mdx"
     ),
 }
 

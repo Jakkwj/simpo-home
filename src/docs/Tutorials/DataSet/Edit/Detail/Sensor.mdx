@@ -1,0 +1,205 @@
+---
+title: Sensor response and noise
+---
+
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment'
+import styles from '@site/src/components/Tutorials/Guide.module.css'
+import sensorDemo from '@site/static/img/tutorials/dataset/sensor-en.gif'
+
+<PreviewFragment />
+
+In **Controllers → Sensor**, choose the measurement location, Target, preset, range and noise. The sensor reads the current simulated process value. Its response, noise and range determine the reading sent to the PI. The **Measured** table holds observations for comparing the simulation with reference data. The equations below describe the settings shown under **Fixed Settings**. [Sensor fields and presets](../../Controller.mdx#sensor)
+
+<img className={styles.demo} src={sensorDemo} width={1488} height={930} loading="lazy" alt="Select T1 and O2 as the sensor inputs and check the sensor preset and range" />
+
+## Response dynamics and the measured value {#response-dynamics-and-the-measured-value}
+
+For a non-ideal Sensor, let $C(t)$ be the current process concentration and
+$n$ be `DelayOrder`. The model uses $n$ identical first-order stages in series:
+
+$$
+\frac{dx_1}{dt}=\frac{C(t)-x_1}{\tau},\qquad
+\frac{dx_i}{dt}=\frac{x_{i-1}-x_i}{\tau},\quad i=2,\ldots,n.
+$$
+
+The internal states $x_i$ represent the response delay; they are not additional
+water-quality Components. `T90` is the time to complete 90% of a step response,
+starting from a previously settled reading. It is not the time taken to process
+one measurement before starting the next. The stage time constant is:
+
+$$
+\tau=\frac{T90}{c_n},\qquad
+c_1=\ln 10,\quad c_2\approx3.89,\quad c_8\approx11.7724.
+$$
+
+After the final stage, add noise and apply the measurement range:
+
+$$
+y(t)=\operatorname{clip}\!\left(x_n(t)+\sigma\eta(t),L,U\right)
+=\min\!\left(U,\max\!\left(L,x_n(t)+\sigma\eta(t)\right)\right).
+$$
+
+For `Controller`, $L$ and $U$ are `SensorLowerLimit` and `SensorUpperLimit`. The BSM predefined source sets $\sigma=0.025(U-L)$. Random noise uses the instrument standard deviation in Target units, and turning noise off sets $\sigma=0$. The probe response and sampling remain active in every mode. Internal Sensor times use days. The response equations below use seconds.
+
+## Continuous measurement and the different time intervals {#continuous-measurement-and-the-different-time-intervals}
+
+Continuous measurement means the dynamic states keep following the changing
+input. A new change starts influencing the first stage immediately; the Sensor
+does not wait for an earlier response to finish. BSM Class A and B0 use this
+continuous model. Classes with discrete measurements require a separate sample
+and hold operation, as described in [the BSM sensor report, Sections 2 and 3](https://assets.pubpub.org/8d7w4rqs/51603224743168.pdf).
+
+| Time quantity | Meaning in the current implementation |
+|---|---|
+| Accepted solver step | Advances the process and Sensor dynamic states. Its numerical step size is not an instrument sampling period. |
+| `T90` | Sets response speed. A 60-second T90 does not mean one reading every 60 seconds. |
+| Measurement sampling interval | Preset-defined: continuous for A/B0/C0, 5 min for B1/C1, 30 min with one-sample delay for D. |
+| Noise update interval | One minute for BSM predefined noise, configurable for random noise. Probe sampling follows its preset. |
+| Result output interval | Controls saved result points; saving an output does not advance the Sensor state again. |
+
+For example, with a Forward Euler step of $\Delta t=1$ second, both stages use
+their values at the **start** of the step:
+
+$$
+x_1^{k+1}=x_1^k+\frac{\Delta t}{\tau}(C^k-x_1^k),\qquad
+x_2^{k+1}=x_2^k+\frac{\Delta t}{\tau}(x_1^k-x_2^k).
+$$
+
+The second equation uses $x_1^k$, not the newly calculated $x_1^{k+1}$.
+One second is only an illustrative step size; SIMPO does not impose it as a
+fixed Sensor interval. More frequent result output does not create additional
+physical measurements or make the response faster.
+
+## Worked example: dissolved oxygen rises from 2 to 4 mg/L {#worked-example-dissolved-oxygen-rises-from-2-to-4-mgl}
+
+Assume that the Sensor has already settled at 2 mg/L, so
+$x_1(0)=x_2(0)=2$. At $t=0$, the true DO rises to 4 mg/L and remains there.
+Use two stages, `T90` = 60 seconds, and a range of 0–10 mg/L. For this analytical
+example only, omit the noise term to isolate the response dynamics.
+The current runtime initializes Sensor states at **zero**; the initial values
+of 2 here describe a previously settled Sensor, not an XLSX initial-state setting.
+
+The time constant is $\tau=60/3.89\approx15.424$ seconds. First solve the
+first stage by substituting $u=x_1-4$:
+
+$$
+\frac{dx_1}{dt}=\frac{4-x_1}{\tau}
+\quad\Longrightarrow\quad
+\frac{du}{dt}=-\frac{u}{\tau},\qquad u(0)=-2.
+$$
+
+Thus $u(t)=-2e^{-t/\tau}$ and:
+
+$$
+x_1(t)=4-2e^{-t/\tau}.
+$$
+
+Substitute this result into the second-stage equation:
+
+$$
+\frac{dx_2}{dt}+\frac{x_2}{\tau}
+=\frac{4}{\tau}-\frac{2}{\tau}e^{-t/\tau}.
+$$
+
+Multiply both sides by the integrating factor $e^{t/\tau}$. The left side is
+now the derivative of a product:
+
+$$
+\frac{d}{dt}\left(e^{t/\tau}x_2\right)
+=\frac{4}{\tau}e^{t/\tau}-\frac{2}{\tau}.
+$$
+
+Integrate from 0 to $t$ and use $x_2(0)=2$:
+
+$$
+e^{t/\tau}x_2(t)-2=4\left(e^{t/\tau}-1\right)-\frac{2t}{\tau}.
+$$
+
+Divide by $e^{t/\tau}$ to obtain the reading. No clipping occurs in this example:
+
+$$
+y(t)=x_2(t)=4-2\left(1+\frac{t}{\tau}\right)e^{-t/\tau}.
+$$
+
+| Time after the change (s) | True DO (mg/L) | Sensor reading (mg/L) |
+|---:|---:|---:|
+| 0 | 4.000 | 2.000 |
+| 10 | 4.000 | 2.276 |
+| 20 | 4.000 | 2.744 |
+| 30 | 4.000 | 3.158 |
+| 60 | 4.000 | 3.800 |
+| 120 | 4.000 | 3.993 |
+
+These are rounded **analytical values**, not saved SIMPO simulation results.
+Numerical integration approximates the continuous solution. For example, the
+one-second Euler steps above give $x_1\approx2.12967$, $x_2=2$ after the first
+step, then $x_2\approx2.00841$ after the second step.
+
+The factor 3.89 also follows from the solution. At $T90$, 10% of the original
+gap remains. Setting $a=T90/\tau$ gives:
+
+$$
+\frac{4-y(T90)}{4-2}=(1+a)e^{-a}=0.1,
+\qquad a\approx3.89.
+$$
+
+Consequently, the reading after 60 seconds is approximately
+$2+0.9(4-2)=3.8$ mg/L. If the true DO instead changes to 3 mg/L at 20 seconds,
+the model starts responding to that input at 20 seconds from its existing states.
+It does not wait until 60 seconds; the constant-input solution above then stops
+applying to the later interval.
+
+## Noise in BSM1 and other treatment plants {#noise-in-bsm1-and-other-treatment-plants}
+
+Open **Controllers → Sensor → Noise source**. Ordinary new Sensors start with noise off. The BSM1 reference template specifies predefined noise. Choose random noise for an instrument with a known standard deviation and update interval. For example, for a DO probe with a standard deviation of 0.05 mg/L and a 10-second noise interval, enter:
+
+```text
+NoiseSource = random
+NoiseStd    = 0.05
+Update interval (min) = 10 / 60 (enter 0.16666667)
+NoiseSeed   = 42
+```
+
+If a sample happens to be $\eta=0.4$ and the delayed reading is 3 mg/L,
+the reading before clipping is $3+0.05\times0.4=3.02$ mg/L. This sample is
+illustrative, not a prediction of the first value generated with seed 42.
+Between random-noise updates, the noise value is held while the Sensor dynamics
+continue. Choose the noise magnitude and interval from instrument or plant data.
+
+An imported explicit Sensor configuration can use a custom predefined file accessible to the
+calculation environment. Use whitespace-separated numeric text without a header:
+column 0 is time in days, starting at 0, and subsequent columns are noise values.
+`NoiseColumn` selects a noise column numbered from 1. Supply at least two points
+on a uniform grid matching `SampleTime`. Values are multiplied by `NoiseStd`;
+SIMPO does not normalize the file automatically. Use a dimensionless sequence
+with the intended statistics, rather than raw plant measurements that include
+actual process changes. Predefined noise is linearly interpolated between points.
+
+The legacy `NoiseFile=builtin:BSM1` selects a particular predefined resource. The standard
+BSM noise convention uses a one-minute grid; its purpose is repeatable benchmark
+comparisons, rather than reproducing the noise of a particular real instrument.
+See [the official sensor report, pages 4–5](https://assets.pubpub.org/8d7w4rqs/51603224743168.pdf).
+The two-channel BSM1 resource covers days 0–14. Selecting BSM predefined noise for a new binding uses the 25-channel `builtin:BSM` resource over the same interval. Random noise on a fixed update grid and sensors with noise off can run for the full duration of a 100-day case.
+
+## BSM presets and their measurement ranges {#bsm-presets-and-their-measurement-ranges}
+
+The default BSM1 configuration specifies the following two Sensors. The response
+models and benchmark settings are described in [the BSM1 report, Section 7](https://assets.pubpub.org/pdihltqg/01603112315958.pdf).
+
+| Parameter | DO in Tank5 | NOx in Tank2 |
+|---|---|---|
+| Class | A | B0 |
+| Measurement mode | Continuous | Continuous |
+| `T90` | 1 min | 10 min |
+| `DelayOrder` | 2 | 8 |
+| Measurement range | 0–10 mg O₂/L | 0–20 mg N/L |
+| `NoiseStd` | 0.25 mg O₂/L | 0.50 mg N/L |
+| Noise grid interval | 1 min | 1 min |
+
+A standard BSM class specifies response characteristics; it does not select the
+Sensor name, Tank, measured variable, or measurement range. The complete default
+BSM1 configuration specifies these additional settings. Retain the prescribed
+settings when reproducing that benchmark; document any customized assumptions.
+In `Controller`, `SensorPreset=BSM_Class_A` does set the one-minute, two-stage
+response. The six presets also define continuous or discrete output behavior.
+Choose the location, Target and measurement range for the individual probe. BSM predefined noise uses the upper limit minus the lower limit to set its amplitude.
