@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "target": "cli-public",
-  "version": "1.1.3",
+  "version": "1.1.4",
   "files": {
-    "release.json": "695b40f5e92ef84a7e0ac4478ffebe90bed0409d10d435306814405a41db017c",
+    "release.json": "6aada56589cd6eb86443721a3ac85d8af153c4d39b5969626dc9670c61a7500d",
     "skills/calculation-result-analysis/SKILL.md": "3f73146c8d6d71d5cebc9aacf2ce3e68c2e2755eb0671ba971cc1081384f5d81",
     "skills/calculation-result-analysis/references/balance-analysis.md": "529e95f84230e77dc8f569828cca7b76c9762436b52c9aa66eb6895a58a847fb",
-    "skills/calculation-result-analysis/source.json": "d6cc815da6773035b7d15df689f6a80a6cc645493eb307c19ddaf012931313de",
+    "skills/calculation-result-analysis/source.json": "4df433b63d6e4a0257401defacb8b58c273803d954a16a5166ab459c57fb09b0",
     "skills/simpo-create-biomodel/SKILL.md": "0bc42ec674abd3f811cff6a43444027366edbcf670ec0b2540f425005fd3d375",
     "skills/simpo-create-biomodel/agents/openai.yaml": "1bb9d3d1e6a80f778a5283515ef835500bec6a6dd02582284ffd0e2d66d00fd2",
     "skills/simpo-create-biomodel/references/biomodel-analysis-rules.md": "eec2c42d5f2e1d92ec9f3f9d3fca0a6dca55712c4ce76ca5fddd9c92f4e34b34",
     "skills/simpo-create-biomodel/references/composition-derivation.md": "5853554dab3ae66148d1ec3c7309f5e6ebd1d5382e16abc4f6c3bc970f58fc5a",
     "skills/simpo-create-biomodel/references/ionization-derivation.md": "f55f485a54b56638dfa56b2f93482ae146c3f78fcc18ce6e8b7dd37f56358374",
-    "skills/simpo-create-biomodel/source.json": "5681c768fca69fbd356772769984971b07e2f16571b847d7bbaacdf1211ba44c",
+    "skills/simpo-create-biomodel/source.json": "64f564c345fa59eae6c9fe3027f847b90d052d61ebb1924abb53ce5a52e75388",
     "skills/simpo-create-dataset/SKILL.md": "906270edfee7d58edd1ba673b5bc41ef2c297a2becdc2071d62922f20e51a869",
     "skills/simpo-create-dataset/agents/openai.yaml": "366b4fefde8b5f47d78ac4b05f8d792194f85103e279d9f4a130bdd83bc2c380",
     "skills/simpo-create-dataset/references/dataset-json-format.md": "3f7a1fdebc7ebd3cb559b57a5b179eff2c047df0c5ef873a74bb7c23a45ee3c1",
@@ -21,13 +21,13 @@
     "skills/simpo-create-dataset/references/process-design-rules.md": "1d0cb531165e94ccce70732d8e63957940052490f6aea1281b883fc71f6a055b",
     "skills/simpo-create-dataset/scripts/import_digitized_series.py": "ea7a64231e0267ec4c5b95ac21d334b2be3bdf08efd208f177d513de9829ee05",
     "skills/simpo-create-dataset/scripts/prepare_paper_figures.py": "991868bf050fdc46eeaaff1fc008c3e1dd04d649c82572c786a69802e1c8334a",
-    "skills/simpo-create-dataset/source.json": "2b925feec2d7cb4dc4d0dbc1a6bb7dd3d6531a1a44a78efa42c315386e174d59",
+    "skills/simpo-create-dataset/source.json": "c85ee1d3b365b98df0a9ea9f29917122e9292b17bafe1be871201547e786ded0",
     "skills/simpo-create-project/SKILL.md": "b81b1ef5b1f57febd878cb47927f12c11d45c0c5a05622585aa5c2b19db8d6ca",
     "skills/simpo-create-project/agents/openai.yaml": "e119261c48852c7a6cd0844ffabd226c2b823c471248d13bf2c85c327fb7a0b3",
     "skills/simpo-create-project/references/figure-digitization.md": "128d4fca4e27294ddf5a5b713c917048c1fbcda5b53a0906c463245e7b851154",
     "skills/simpo-create-project/references/paper-reproduction-workflow.md": "858cc0205929401ee7fccfcd15d6f651ab261df222202ad64d045dc78169731d",
     "skills/simpo-create-project/references/paper-to-resources.md": "bd8c72abf8a74d2ec49acc01eccbf3b755e9700ebe9ed268d68b224b2f92e953",
-    "skills/simpo-create-project/source.json": "5805b7717e3ed00bb97e1c407df0468aaff026301cf6da35329d94c65dcedd83",
+    "skills/simpo-create-project/source.json": "e24e071174b77965fa45f998bbeda891a3c2dac391527561d5b3ae6431d670a6",
     "skills/simpo/SKILL.md": "33bc7c0323cf8c0019e06a0d70e0b327eb0a5ba4fba14d4dab71bf43a56bc31c",
     "skills/simpo/agents/openai.yaml": "68fa2a8df16a6af2de3135e785c4e80354e0579aef8a481a761728819aadda3c",
     "skills/simpo/references/biomodel.md": "4e745c536e61c9a5da3071599de56c4614bd63775ea1d47fb83f79437b6b384b",
@@ -35,6 +35,6 @@
     "skills/simpo/references/dataset-and-project.md": "7f1f278e82c581d485944f6c2da50e1c14b8f3b1deea06f824aaf4ced74cda41",
     "skills/simpo/references/operations.md": "d54abade3cce054283021e2dc6289bbdab07fba7085e59569b515e086559ca7e",
     "skills/simpo/references/token-and-cli.md": "9aa70acb6577f54f188593ec62a5dd516ed6067f9083a628ad15e550dabf8367",
-    "skills/simpo/source.json": "52ccf4ca546a40082fe56f74903db5e33ff52ed5af7a86181860cee5efe703b7"
+    "skills/simpo/source.json": "2c76c451d8b879d6eb636d9eb95f9369aa983e2c0a984e44dcf3eedf69070a4f"
   }
 }

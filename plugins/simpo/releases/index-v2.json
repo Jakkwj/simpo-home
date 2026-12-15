@@ -81,8 +81,13 @@
       "artifacts": {
         "linux-amd64": {
           "url": "https://gitee.com/Jakkwj/simpo-home/releases/download/package/SimpoCLI_0.2.5_amd64.deb",
-          "size": 27909024,
-          "sha256": "220bb58b022be8ec7a3a0c2e1d6f99f47faefb34b41a4d23b571ee66d02af9dd"
+          "size": 27904476,
+          "sha256": "0331ff9fbb2524baffd9b97fa7a34c33afe5a3c77ee568c12e08c07001c48ac7"
+        },
+        "windows-x64": {
+          "url": "https://gitee.com/Jakkwj/simpo-home/releases/download/package/SimpoCLI_0.2.5_windows_x64.exe",
+          "size": 16501733,
+          "sha256": "8fd334c31d7af595cd42beba0ea8e85ee4af61bca34798738ae9e41825f4b6ae"
         }
       }
     }
@@ -268,16 +273,26 @@
       "artifacts": {
         "linux-amd64": {
           "url": "https://gitee.com/Jakkwj/simpo-home/releases/download/package/SimpoClient_1.9.0_amd64.deb",
-          "size": 41295840,
-          "sha256": "1094a69d053057c90cc2716b459340c363b966e6eee1cef5d479938b19ae9693"
+          "size": 41306164,
+          "sha256": "572e0a3f08c5302f4fb15f807204834103faecc9feb95d81142f154e533796ff"
+        },
+        "windows-x64": {
+          "url": "https://gitee.com/Jakkwj/simpo-home/releases/download/package/SimpoClient_1.9.0.exe",
+          "size": 29855193,
+          "sha256": "844ec27ca6715f4c914bc8bbbc7d3592fc3f239ac78f8b474039375a3f88a89f"
         }
       },
       "distribution": "split",
       "packages": {
         "linux-amd64": {
           "url": "https://gitee.com/Jakkwj/simpo-home/releases/download/package/package.tar.xz",
-          "size": 13485980,
-          "sha256": "d22f671e068375199a2cf61065116032313c4f4573abcba2a78cf0added44d21"
+          "size": 13488940,
+          "sha256": "7431153d581c5a0b3d8cef904f5a130f5fd35275deb52eefeb4e621cb10a6356"
+        },
+        "windows-x64": {
+          "url": "https://gitee.com/Jakkwj/simpo-home/releases/download/package/package.zip",
+          "size": 46024834,
+          "sha256": "fddc8e75e59a1c3f7fc00f60f4e4d7eeb4d2d8c44edb766e292e3adbe3683966"
         }
       }
     }
@@ -326,6 +341,15 @@
         "url": "https://gitee.com/Jakkwj/simpo-home/releases/download/package/SIMPOSkills_1.1.3.zip",
         "size": 129532,
         "sha256": "fc6513080d0f8e893c0b72b59e3d0bf462f2df974e1301f0c3eb8f4fdb6c703c"
+      }
+    },
+    {
+      "version": "1.1.4",
+      "cli_min_version": "0.2.0",
+      "artifact": {
+        "url": "https://gitee.com/Jakkwj/simpo-home/releases/download/package/SIMPOSkills_1.1.4.zip",
+        "size": 134821,
+        "sha256": "f8a4af32341b57c827b226901b0eaf4b2da3754b40c90fa502d4402dd8496ca2"
       }
     }
   ]

@@ -3,7 +3,7 @@
   "name": "calculation-result-analysis",
   "target": "cli-public",
   "rules_version": "6",
-  "version": "1.1.3",
+  "version": "1.1.4",
   "workflow_sha256": "aa1e976994105aa924924163b4dd1ee9c036e7643481fbbb81d3153f710d28ef",
   "adapter_sha256": "206709ca7b5271430eff87312d6d3adaecf960229545ac36d7cbcdf73eebdf1a",
   "files": {
