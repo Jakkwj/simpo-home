@@ -2,16 +2,16 @@
   "schema_version": 2,
   "name": "simpo",
   "target": "cli-public",
-  "rules_version": "3",
+  "rules_version": "4",
   "version": "1.1.3",
   "workflow_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-  "adapter_sha256": "9174f2ef1edbdf760c7c1618e67e83939f84904f02a5df70533a8b3369391868",
+  "adapter_sha256": "77289b5477b2ee6d0f11cb158791b806fba4aaf13adb10c683518bcef49ad9ac",
   "files": {
-    "SKILL.md": "4f1b63b90603d1e45a70db37be585ee49087697168b66844de1238b9e21d9e03",
+    "SKILL.md": "33bc7c0323cf8c0019e06a0d70e0b327eb0a5ba4fba14d4dab71bf43a56bc31c",
     "agents/openai.yaml": "68fa2a8df16a6af2de3135e785c4e80354e0579aef8a481a761728819aadda3c",
     "references/biomodel.md": "4e745c536e61c9a5da3071599de56c4614bd63775ea1d47fb83f79437b6b384b",
-    "references/calculation.md": "c002ef7134dd8abc987280e2f27b56415cd7900c5cad429874dd32048da0f4ea",
-    "references/dataset-and-project.md": "0d4521aa5ae81abc61bfe32e15f213d9989afc2c13464c433cbbb5373dbe6fc3",
+    "references/calculation.md": "0a6f529d09fb61d8d27129c1008de762dbb3007a406a02dbb82136fe65679334",
+    "references/dataset-and-project.md": "7f1f278e82c581d485944f6c2da50e1c14b8f3b1deea06f824aaf4ced74cda41",
     "references/operations.md": "d54abade3cce054283021e2dc6289bbdab07fba7085e59569b515e086559ca7e",
     "references/token-and-cli.md": "9aa70acb6577f54f188593ec62a5dd516ed6067f9083a628ad15e550dabf8367"
   }

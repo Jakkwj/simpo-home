@@ -228,6 +228,58 @@
   transform: translateY(1px);
 }
 
+:global(html[data-theme='dark']) .downloadButton {
+  background: var(--ifm-background-surface-color);
+  border-color: #66739d;
+}
+
+:global(html[data-theme='dark']) .downloadButton:hover,
+:global(html[data-theme='dark']) .downloadButtonOpen {
+  background: #303a58;
+  border-color: var(--ifm-color-primary);
+}
+
+:global(html[data-theme='dark']) .downloadPanel {
+  color: var(--ifm-font-color-base);
+  background: var(--ifm-background-surface-color);
+  border-color: var(--ifm-color-emphasis-300);
+}
+
+:global(html[data-theme='dark']) .productSection {
+  background: var(--ifm-background-color);
+  border-color: var(--ifm-color-emphasis-300);
+}
+
+:global(html[data-theme='dark']) .platformLink {
+  color: var(--ifm-font-color-base);
+  background: var(--ifm-background-surface-color);
+}
+
+:global(html[data-theme='dark']) .productIcon,
+:global(html[data-theme='dark']) .platformLink:is(:hover, :focus-visible) {
+  color: var(--ifm-color-primary);
+  background: #303a58;
+}
+
+:global(html[data-theme='dark']) .productTitle {
+  color: var(--ifm-font-color-base);
+}
+
+:global(html[data-theme='dark']) .productDescription,
+:global(html[data-theme='dark']) .platformText small,
+:global(html[data-theme='dark']) .linkDownloadIcon {
+  color: var(--ifm-color-emphasis-700);
+}
+
+:global(html[data-theme='dark']) .windowsIcon {
+  color: #70baff;
+}
+
+:global(html[data-theme='dark']) .downloadButton:focus-visible,
+:global(html[data-theme='dark']) .platformLink:focus-visible {
+  outline-color: var(--ifm-color-primary);
+}
+
 @keyframes download-panel-enter {
   from {
     opacity: 0;

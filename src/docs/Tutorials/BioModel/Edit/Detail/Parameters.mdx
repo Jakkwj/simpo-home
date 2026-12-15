@@ -14,7 +14,7 @@ Click **Parameters** in the matrix toolbar, then click **+**. Enter a symbol, un
 | --- | --- |
 | **Symbol** | Begin with a letter. Use letters, digits, and underscores, with no consecutive underscores. Choose a unique symbol and avoid reserved names such as `T`. |
 | **Unit** | Required. Give rate constants a time basis. A default value of `6` with unit `/d` is equivalent to `0.25` with unit `/h`. Use `/minute` or `/m` for minutes and `/s` for seconds. For half-saturation constants and yields, use the appropriate physical unit, such as `mgCOD/L` or `gCOD/gCOD`. |
-| **DefaultValue** | Required. This initializes the variable in the Solution of a new Project. Calculations use the value currently set in that Project. |
+| **DefaultValue** | Required. This supplies the starting parameter value when the Solution is created. To change what an existing project uses, edit [**Value** in its variable table](../../../Project/Edit/Detail/Variables.mdx#value). |
 | **LowerBound**, **UpperBound** | Optional. When both are set, the lower bound must be smaller than the upper bound. The default value must be within any bounds you enter. |
 | **Name**, **Description** | Optional. Use them to record what the parameter means or where its value came from. |
 

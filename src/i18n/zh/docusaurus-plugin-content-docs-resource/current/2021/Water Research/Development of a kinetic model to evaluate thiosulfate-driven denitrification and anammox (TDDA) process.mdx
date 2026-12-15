@@ -3,11 +3,13 @@ slug: /10.1016/j.watres.2021.117155
 title: Development of a kinetic model to evaluate thiosulfate-driven denitrification and anammox (TDDA) process
 ---
 
-import config from "@generated/docusaurus.config";
+import PaperCatalog from '@site/src/components/PaperCatalog';
 import Tabs from "@theme/Tabs";
 import TabItem from "@theme/TabItem";
 
 # [Development of a kinetic model to evaluate thiosulfate-driven denitrification and anammox (TDDA) process](https://doi.org/10.1016/j.watres.2021.117155)
+
+[SIMPO 复现案例 · 图 2、3](/docs/CaseStudy/Deng2021) · [关联的数据集和项目](/resource/Catalog?doi=10.1016%2Fj.watres.2021.117155)
 
 <img style={{marginBottom: '0.8rem', marginRight: '0.8rem'}} alt="" src="https://img.shields.io/badge/unapproved-red?style=for-the-badge" />
 
@@ -30,23 +32,12 @@ import TabItem from "@theme/TabItem";
 ----
 
 
-[SIMPO Dashboard](https://dash.simpowater.com/dashboard/biomodels/public/name/10.1016-j.watres.2021.117155/id/748/did/737):
+图 2、3 的[复现案例](/docs/CaseStudy/Deng2021#replay)使用[模型 #2271 v1](https://dash.simpowater.com/dashboard/biomodels/public/name/TDDA_Deng2021/id/2271/did/2270)，保留表 S1 的 1.14、1.71、4.57、6.85。早期[模型 #748 v3](https://dash.simpowater.com/dashboard/biomodels/public/name/10.1016-j.watres.2021.117155/id/748/did/737)为了核算电子当量，将这四项分别改为 16/14、24/14、64/14、96/14。
 
-<iframe
-src="https://dash.simpowater.com/dashboard/biomodels/iframe/public/name/10.1016-j.watres.2021.117155/id/748/did/737"
-
-width="100%"
-height="400"
-style={{ border: 'none', marginBottom: '0.8rem' }}
-></iframe>
-
-这个 Public version 的主要修订内容包括：
-
-1. 为了准确进行Balance核算，将计量学矩阵中的:
-    - `1.14` 替换为 `16/14`。
-    - `1.71` 替换为 `24/14`。
-    - `4.57` 替换为 `64/14`。
-    - `6.85` 替换为 `96/14`。
+<PaperCatalog
+  doi="10.1016/j.watres.2021.117155"
+  modelPreview="https://dash.simpowater.com/dashboard/biomodels/iframe/public/name/TDDA_Deng2021/id/2271/did/2270"
+/>
 
 ------
 

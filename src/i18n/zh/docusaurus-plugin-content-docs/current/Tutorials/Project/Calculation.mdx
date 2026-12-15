@@ -25,11 +25,15 @@ import calculationDemo from '@site/static/img/tutorials/project/calculation-zh.g
 
 ## 计算前检查
 
-1. 修改求解配置、生化模型或数据集后，先到[详情中解析并保存](./Edit/Detail/Actions.mdx#joint-save)。
+1. **计算以项目中保存的「值 / Value」列作为变量基准。** 到[详情 → 求解配置](./Edit/Detail/Variables.mdx#value)逐项核对，尤其是在调整过生化模型的参数默认值或数据集中的数值之后。修改求解配置或关联输入后，点击[解析保存](./Edit/Detail/Actions.mdx#joint-save)。
 2. 做灵敏度分析、不确定性分析或参数估计时，打开[参与计算的变量的「评价」开关](./Edit/Detail/Variables.mdx#evaluation)。做不确定性分析和参数估计时，还要核对变量上下界。
 3. 需要和实测数据比较时，核对实测序列、池体、[指标转换](./Edit/Detail/Conversions.mdx)和权重。先跑一次基准模拟，可以提前发现测点或单位选错的问题。
 
 ## 发起计算 {#console-settings}
+
+:::warning[点「开始」前，核对解析保存时的时间序列偏移]
+若出现**时间序列偏移**提示，查看本项目每项 Flow 或 Inflow 的「DataSet 首行值 → 项目基准」和 **Δ**。动态阶段使用平移后的流量和进水，稳态阶段先平移再平均。若 Δ 与预期不符，回到**详情 → 求解配置**核对相应的 **Value** 和进水的转换关系，重新解析保存后再开始。[在项目中核对偏移](./Edit/Detail/Variables.mdx#time-series)
+:::
 
 1. 选定任务，在**通用 → 执行模式**中选择**动态**、**稳态**或**稳态后动态**。动态按时间序列计算，稳态用平均后的输入运行至收敛，稳态后动态以稳态结果作为动态阶段的起点。
 2. 有稳态阶段时，选择[稳态输入平均方式](./Calculation/SteadyState.mdx)；有动态阶段时，选择[动态输入插值方式](./Calculation/Dynamic.mdx)。先稳态后动态的计算会用到这两项设置。

@@ -247,7 +247,7 @@ const sidebars = {
       ],
     },
 
-    // SimpoCLI 是独立的产品使用文档，与 Tutorials 和 Case Study 同级。
+    // SimpoCLI 是独立的产品使用文档，与 Tutorials 同级。
     // 目录默认折叠；进入总览或任一命令页时，Docusaurus 会自动展开当前分支。
     {
       type: 'category',
@@ -485,52 +485,6 @@ const sidebars = {
       ],
     },
 
-    {
-      type: 'category',
-      label: 'Case Study',
-      collapsible: true,
-      collapsed: true,
-      "link": {
-        "type": "generated-index",
-        "description": "Case Study of SIMPO."
-        // type: 'doc',
-        // id: 'Case Study',
-      },
-      items: [
-        // 'Case Study/ASM1',
-        {
-          type: 'category',
-          label: 'BSM1',
-          link: { type: 'doc', id: 'CaseStudy/BSM1' },
-          items: [
-            'CaseStudy/BSM1/Setup',
-            'CaseStudy/BSM1/Assessment',
-            'CaseStudy/BSM1/Results',
-          ],
-        },
-
-        {
-          type: 'category',
-          label: 'AQUASIM',
-          items: [
-            'CaseStudy/AQUASIM/T2P17',
-          ]
-        },
-
-        {
-          type: 'category',
-          label: 'Biological Wastewater Treatment: Examples and Exercises',
-          items: [
-            'CaseStudy/Biological Wastewater Treatment: Examples and Exercises/BWTEE 2.3.4',
-          ]
-        },
-
-
-
-
-      ]
-    },
-
     'Tips',
 
 
@@ -601,6 +555,57 @@ const sidebars = {
     // },
   ],
 
+  cases: [
+    {
+      type: 'category',
+      label: 'Case Study',
+      collapsible: false,
+      link: {
+        type: 'generated-index',
+        slug: '/category/case-study',
+        description: 'Use SIMPO to work through modelling exercises, run the BSM1 benchmark, and reproduce published results.',
+      },
+      items: [
+        {
+          type: 'category',
+          label: 'AQUASIM',
+          items: ['CaseStudy/AQUASIM/T2P17'],
+        },
+        {
+          type: 'category',
+          label: 'Biological Wastewater Treatment: Examples and Exercises',
+          className: 'case-textbook',
+          items: [
+            'CaseStudy/Biological Wastewater Treatment: Examples and Exercises/BWTEE 2.3.4',
+          ],
+        },
+        {
+          type: 'category',
+          label: 'BSM1',
+          link: { type: 'doc', id: 'CaseStudy/BSM1' },
+          items: [
+            'CaseStudy/BSM1/Setup',
+            'CaseStudy/BSM1/Assessment',
+            'CaseStudy/BSM1/Results',
+          ],
+        },
+        {
+          type: 'category',
+          label: 'Paper Reproductions',
+          collapsed: false,
+          link: {
+            type: 'generated-index',
+            description: 'Compare SIMPO simulations with the curves published in the original papers.',
+          },
+          items: [
+            'CaseStudy/NiYu2008',
+            'CaseStudy/Xu2016',
+            'CaseStudy/Deng2021',
+          ],
+        },
+      ],
+    },
+  ],
 };
 
-module.exports = sidebars;
+export default sidebars;

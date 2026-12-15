@@ -12,6 +12,7 @@ import {
   FiTerminal,
 } from "react-icons/fi";
 
+import CaseBanner from "./CaseBanner";
 import styles from "./styles.module.css";
 
 export default function HomepageHeader() {
@@ -129,7 +130,7 @@ export default function HomepageHeader() {
 
   return (
     <div>
-      <div className="hero tw-bg-white tw-py-16">
+      <div className="hero tw-py-16">
         <div className="tw-container tw-mx-auto tw-px-4">
           <div className="tw-grid tw-grid-cols-1 md:tw-grid-cols-2 tw-gap-8 tw-items-center">
             <div
@@ -260,22 +261,21 @@ export default function HomepageHeader() {
               </div>
             </div>
 
-            {/* 右侧：图片 */}
-            <div className="tw-flex tw-justify-left">
+            {/* 小屏幕上先显示案例入口，再显示产品预览图。 */}
+            <div className="tw-flex tw-justify-left tw-order-last md:tw-order-none">
               <img
-                // src="/img/hero.png" // 替换为您的图片路径
+                className="md:tw-mt-[2.8rem]"
                 src={siteConfig.customFields.imgUrlBanner as string}
                 alt="Preview of using SIMPO"
                 width="80%"
                 style={{
                   borderRadius: "10px",
                   boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)",
-                  marginTop: "2.8rem",
                   marginLeft: "10%",
                 }}
               />
-              {/* className="tw-rounded-lg tw-shadow-lg" */}
             </div>
+            <CaseBanner />
           </div>
         </div>
       </div>

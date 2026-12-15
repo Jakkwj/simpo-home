@@ -147,16 +147,16 @@ const config = {
     // urlDownloadClientWindows: 'https://github.com/Jakkwj/simpo-home/releases/download/v1.0.0/SimpoClient_1.0.0.exe',
     // urlDownloalClientUbuntu: 'https://github.com/Jakkwj/simpo-home/releases/download/v1.0.0/SimpoClient_1.0.0_amd64.deb',
     urlDownloadClientWindows:
-      "https://gitee.com/Jakkwj/simpo-home/releases/download/package/SimpoClient_1.8.0.exe",
+      "https://gitee.com/Jakkwj/simpo-home/releases/download/package/SimpoClient_1.9.0.exe",
     urlDownloalClientUbuntu:
-      "https://gitee.com/Jakkwj/simpo-home/releases/download/package/SimpoClient_1.8.0_amd64.deb",
+      "https://gitee.com/Jakkwj/simpo-home/releases/download/package/SimpoClient_1.9.0_amd64.deb",
 
     // SimpoCLI 与 SimpoClient 使用同一个长期 package release。构建脚本
     // 发布的文件名必须与这里完全一致；更新 CLI 版本时同步更新这两个地址。
     urlDownloadCLIWindows:
-      "https://gitee.com/Jakkwj/simpo-home/releases/download/package/SimpoCLI_0.2.4_windows_x64.exe",
+      "https://gitee.com/Jakkwj/simpo-home/releases/download/package/SimpoCLI_0.2.5_windows_x64.exe",
     urlDownloadCLILinux:
-      "https://gitee.com/Jakkwj/simpo-home/releases/download/package/SimpoCLI_0.2.4_amd64.deb",
+      "https://gitee.com/Jakkwj/simpo-home/releases/download/package/SimpoCLI_0.2.5_amd64.deb",
 
     // 登录用户在此创建、查看和撤销属于自己的 OpenAPI Token。
     urlDashApiTokens:
@@ -192,6 +192,8 @@ const config = {
       "https://gitee.com/Jakkwj/simpo-home/releases/download/template/Solution.xlsx",
 
     iframeIfSignSrc: `${dashOrigin}/ifsign`,
+    paperCatalogUrl: new URL("/dashboard/library/iframe/papers", dashOrigin).href,
+    useLocalPaperCatalog: !process.env.SIMPO_DASH_ORIGIN,
   },
 
   // urlDownloadClientWindows: 'https://sludge.readthedocs.io/en/latest/_downloads/4269e5ad1fd14053bd80f03977e51dad/SimpoClient_installer.exe',
@@ -399,9 +401,8 @@ const config = {
       },
 
       colorMode: {
-        disableSwitch: true,
         defaultMode: "light",
-        // respectPrefersColorScheme: true,
+        respectPrefersColorScheme: false,
       },
 
       liveCodeBlock: {
@@ -422,16 +423,12 @@ const config = {
         content:
           '<strong>🎉 <a target="_blank" rel="noopener noreferrer" href="' +
           (isChinese ? "/zh" : "") +
-          '/changelog/SIMPO%20Client/2026">SimpoClient v1.8.0</a> ' +
+          '/changelog/SIMPO%20Client/2026">SimpoClient v1.9.0</a> ' +
           (isChinese ? "已发布！" : "has been released!") +
           "</strong>",
         isCloseable: true,
-        // backgroundColor: '#5e72e4',
-        // textColor: '#ffffff',
-        backgroundColor: "#eee",
-        textColor: "#5e72e4",
-        // backgroundColor: '#ffffff',
-        // textColor: '#5e72e4',
+        backgroundColor: "var(--simpo-announcement-background, #eee)",
+        textColor: "var(--ifm-color-primary)",
       },
 
       algolia: {
@@ -473,10 +470,6 @@ const config = {
           // },
 
           {
-            type: "localeDropdown",
-            position: "right",
-          },
-          {
             // label: 'Tutorials',
             // label: 'Documentation',
             label: "Docs",
@@ -493,6 +486,12 @@ const config = {
           //   position: 'left',
           //   // label: 'Guides',
           // },
+          {
+            label: "Case",
+            type: "docSidebar",
+            sidebarId: "cases",
+            position: "left",
+          },
           {
             label: "Resource",
             to: "resource",
@@ -542,10 +541,13 @@ const config = {
           //   to: 'https://dyte.io/contact',
           // },
           {
+            type: "localeDropdown",
+            position: "right",
+          },
+          {
             type: "search",
             position: "right",
           },
-
           {
             href: "https://github.com/jakkwj/simpo_home",
             position: "right",
@@ -553,7 +555,6 @@ const config = {
             "aria-label": "GitHub repository",
             docspluginid: "GitHub",
           },
-
           // { href: `${urlConsole}`, label: true ? 'Dashboard' : 'Login', position: 'right'},
           // { href: `${urlConsole}`, label: true ? 'Sign In' : 'Dashboard', position: 'right'},
           // { href: `${urlConsole}`, label: !!global.localStorage.getItem('accessToken') ? 'Dashboard' : 'Sign In', position: 'right'},
@@ -735,7 +736,7 @@ const config = {
         //   height: 30,
         // },
 
-        copyright: `<span style="color: grey;">Copyright © ${new Date().getFullYear()} SIMPO. All Rights Reserved. <a style="color: grey;" href="https://beian.mps.gov.cn/#/query/webSearch?code=44011302005105" target="_blank" rel="noreferrer"> <img src="https://qcloudimg.tencent-cloud.cn/raw/eed02831a0e201b8d794c8282c40cf2e.png" style="width: 14px; margin-right: 5px;"> <span>粤公网安备44011302005105号 </span></a> <a style="color: grey;" href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2025444806号-2</a></span>`,
+        copyright: `<span>Copyright © ${new Date().getFullYear()} SIMPO. All Rights Reserved. <a href="https://beian.mps.gov.cn/#/query/webSearch?code=44011302005105" target="_blank" rel="noreferrer"> <img src="https://qcloudimg.tencent-cloud.cn/raw/eed02831a0e201b8d794c8282c40cf2e.png" style="width: 14px; margin-right: 5px;"> <span>粤公网安备44011302005105号 </span></a> <a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2025444806号-2</a></span>`,
 
         // Built with Docusaurus.
       },

@@ -1,0 +1,460 @@
+---
+slug: /10.1016/j.watres.2021.117155
+title: Development of a kinetic model to evaluate thiosulfate-driven denitrification and anammox (TDDA) process
+---
+
+import PaperCatalog from '@site/src/components/PaperCatalog';
+import Tabs from "@theme/Tabs";
+import TabItem from "@theme/TabItem";
+
+# [Development of a kinetic model to evaluate thiosulfate-driven denitrification and anammox (TDDA) process](https://doi.org/10.1016/j.watres.2021.117155)
+
+[SIMPO reproduction of Figures 2 and 3](/docs/CaseStudy/Deng2021) · [Associated DataSets and Projects](/resource/Catalog?doi=10.1016%2Fj.watres.2021.117155)
+
+<img style={{marginBottom: '0.8rem', marginRight: '0.8rem'}} alt="" src="https://img.shields.io/badge/unapproved-red?style=for-the-badge" />
+
+
+{/*
+<img style={{marginBottom: '0.8rem', marginRight: '0.8rem'}} alt="" src="https://img.shields.io/badge/approved-brightgreen?style=for-the-badge" /> */}
+
+
+<img style={{marginBottom: '0.8rem', marginRight: '0.8rem'}} alt="" src="https://img.shields.io/badge/access-subscription-orange?style=for-the-badge" />
+
+<div class="theme-admonition theme-admonition-info admonition_node_modules-@docusaurus-theme-classic-lib-theme-Admonition-Layout-styles-module alert alert--info">
+  <div class="admonitionContent_node_modules-@docusaurus-theme-classic-lib-theme-Admonition-Layout-styles-module">
+    DOI: [10.1016/j.watres.2021.117155](https://doi.org/10.1016/j.watres.2021.117155)
+
+    Authors: Yang-Fan Deng, Wen-Tao Tang, Hao Huang, Jin Qian, Di Wu, Guang-Hao Chen
+  </div>
+</div>
+
+
+----
+
+
+The [reproduction of Figures 2 and 3](/docs/CaseStudy/Deng2021#replay) uses [BioModel #2271 v1](https://dash.simpowater.com/dashboard/biomodels/public/name/TDDA_Deng2021/id/2271/did/2270), which retains the printed coefficients 1.14, 1.71, 4.57 and 6.85 from Table S1. [Earlier BioModel #748 v3](https://dash.simpowater.com/dashboard/biomodels/public/name/10.1016-j.watres.2021.117155/id/748/did/737) uses 16/14, 24/14, 64/14 and 96/14 for the electron equivalent balance.
+
+<PaperCatalog
+  doi="10.1016/j.watres.2021.117155"
+  modelPreview="https://dash.simpowater.com/dashboard/biomodels/iframe/public/name/TDDA_Deng2021/id/2271/did/2270"
+/>
+
+------
+
+<Tabs>
+
+<TabItem value="abstract" label="Abstract" >
+
+Recently, the integration of sulfur-driven denitrification and anammox process has been extensively studied as a promising alternative nitrogen removal technology. Most of these studies investigated the process feasibility and monitored the community dynamics. However, an in-depth understanding of this new sulfur–nitrogen cycle bioprocess based on mathematical modeling and elucidation of complex interactions among different microorganisms has not yet been achieved. To fill this gap, we developed a kinetic model (with 7 bioprocesses, 12 variables, and 19 parameters) to assess the sulfur(thiosulfate)-driven denitrification and anammox (TDDA) process in a single reactor. The parameters used in this process were separately estimated by fitting the data obtained from the experiments. Then, the model was further validated under different conditions, and the results demonstrated that the developed model could describe the dynamic behaviors of nitrogen and sulfur conversions in the TDDA system. The newly developed branched thiosulfate oxidation model was also verified by conducting a metagenomics analysis. Using the developed model, we i) examined the interactions between sulfur-oxidizing bacteria and anammox bacteria at steady-state conditions with varying substrates to demonstrate the reliability of TDDA, and ii) evaluated the feasibility and operation of the TDDA process in terms of practical implementation. Our results will benefit further exploration of the significance of this novel S-N cycle bioprocess and guide its future applications.
+
+</TabItem>
+
+<TabItem value="objective" label="Objective" >
+
+**Q: What problem does this paper attempt to solve?**
+
+
+
+------
+
+**Claude Sonnet 4.6:**
+
+
+
+- **Lack of mathematical model for the integrated TDDA system**: Although the integration of sulfur-driven denitrification and anammox has been studied as a promising nitrogen removal technology, no kinetic mathematical model existed for the combined thiosulfate-driven denitrification and anammox (TDDA) process in a single reactor.
+- **Incomplete understanding of thiosulfate oxidation pathways**: Previous simplified models assumed thiosulfate was directly oxidized to sulfate without intermediates (Sox pathway), but in the TDDA system, significant elemental sulfur ($S^0$) accumulation was observed, indicating a different (branched) oxidation pathway that had not been modeled.
+- **Unknown interactions between SOB and anammox bacteria**: The complex interactions between sulfur-oxidizing bacteria (SOB) and anammox bacteria — including competition for $NO_2^-$ as electron acceptor, and the supply of $NO_2^-$ from partial denitrification to anammox — were not quantitatively understood.
+- **No practical tool for process evaluation and optimization**: There was no model-based tool to assess the feasibility of the TDDA process, evaluate the effects of key operational parameters (e.g., S/N ratio, $NH_4^+/NO_3^-$ ratio), and guide thiosulfate dosage for treating industrial wastewaters containing high concentrations of nitrate and ammonium.
+
+
+
+
+
+------
+
+**Gemini 3.1 Pro:**
+
+- Lack of in-depth understanding of the sulfur-nitrogen cycle bioprocess (specifically the integration of sulfur-driven denitrification and anammox) based on mathematical modeling.
+- Lack of elucidation of complex interactions among different microorganisms (Sulfur-Oxidizing Bacteria and anammox bacteria) in the TDDA process.
+- Absence of a comprehensive kinetic model for the integrated sulfur(thiosulfate)-driven denitrification and anammox (TDDA) system.
+
+
+------
+
+**Gemini 3.0 Pro:**
+
+The paper attempts to solve the lack of in-depth understanding of the integrated sulfur-driven denitrification and anammox (TDDA) process. Specifically:
+- Previous studies focused mainly on feasibility and community dynamics but lacked mathematical modeling.
+- There was no existing model that elucidated the complex interactions between sulfur-oxidizing bacteria (SOB) and anammox bacteria (AnAOB) in a single reactor.
+- Existing models for sulfur-driven denitrification were often simplified and did not account for the intermediate formation of elemental sulfur ($S^0$) or the integration with anammox.
+- The paper aims to provide a tool to assess process stability, optimize operation, and understand the competition for substrates (specifically nitrite) between the two bacterial groups.
+
+</TabItem >
+
+<TabItem value="solution" label="Solution" >
+
+**Q: How the paper solves this problem?**
+
+
+------
+
+**Claude Sonnet 4.6:**
+
+
+
+### 1. Development of a Novel Kinetic Model (TDDA Model)
+- A kinetic model comprising **7 bioprocesses, 12 variables, and 19 parameters** was developed for the TDDA system.
+- The model involves two bacterial consortia: sulfur-oxidizing bacteria ($X_{SOB}$) and anammox bacteria ($X_{AMX}$).
+- A **branched thiosulfate oxidation model** was proposed, where:
+  - Step 1: $S_2O_3^{2-}$ is oxidized to equal fractions of $SO_4^{2-}$ and $S^0$ (releasing 2 electrons per molecule): $S_2O_3^{2-} + H_2O \rightarrow SO_4^{2-} + S^0 + 2H^+ + 2e^-$
+  - Step 2: $S^0$ is further oxidized to $SO_4^{2-}$ (releasing 6 electrons per molecule): $S^0 + 4H_2O \rightarrow SO_4^{2-} + 8H^+ + 6e^-$
+- A **two-step denitrification model** was adopted: $NO_3^-$ → $NO_2^-$ → $N_2$, with dual-term Monod-type kinetics for substrate uptake.
+- The 7 bioprocesses include: (1) nitrate reduction coupled with thiosulfate oxidation, (2) nitrite reduction coupled with thiosulfate oxidation, (3) nitrate reduction coupled with elemental sulfur oxidation, (4) nitrite reduction coupled with elemental sulfur oxidation, (5) anammox, (6) decay of $X_{SOB}$, and (7) decay of $X_{AMX}$.
+
+### 2. Model Calibration and Parameter Estimation
+- Parameters were estimated by fitting experimental batch test data using **AQUASIM** and **MATLAB R2018a**.
+- The least-squares cost function was minimized: $J(\theta) = \min \sum_{t=1}^{N}(y(t) - y(t,\theta))^2$
+- An **identifiability analysis** using the Fisher Information Matrix (FIM) was conducted to assess parameter accuracy, and 95% confidence regions were calculated.
+- 9 parameters were estimated ($\mu^1_{SOB}$, $\mu^2_{SOB}$, $\mu^3_{SOB}$, $\mu^4_{SOB}$, $K_{S_2O_3}$, $K_{S^0}$, $Y_{SOB1}$, $Y_{SOB2}$, $\mu_{AMX}$), while 10 were taken from literature.
+
+### 3. Model Validation under Different Conditions
+- The model was validated against two independent batch experiments (B1 and B2) under different substrate combinations, achieving $R^2 > 0.84$ and $R^2 > 0.86$ respectively.
+
+### 4. Metagenomics Analysis to Verify the Thiosulfate Oxidation Pathway
+- Metagenomic sequencing (Illumina MiSeq 2500) of sludge from the UASB reactor was performed to verify the branched thiosulfate oxidation pathway.
+- Key gene abundances (SoxXA, SoxYZ, SoxB, SoxCD, DsrAB, AprAB, Sat) were quantified in reads per million (RPM), confirming the dominance of the branched oxidation pathway (incomplete Sox + DsrAB/AprAB/Sat) over the Sox or $S_4I$ pathways.
+
+### 5. Steady-State Simulation to Evaluate SOB–Anammox Interactions
+- The model was used to simulate the TDDA system under varying S/N (0.5–3.5 gS/gN) and $NH_4^+/NO_3^-$ (0.3–1.2 gN/gN) ratios to evaluate biomass fractions, nitrogen removal pathways, and process feasibility.
+
+
+
+
+
+------
+
+**Gemini 3.1 Pro:**
+
+- Developed a kinetic model comprising 7 bioprocesses, 12 variables, and 19 parameters to assess the TDDA process in a single reactor.
+- Conducted batch experiments to calibrate and estimate the parameters of the model separately for thiosulfate-driven denitrification and anammox.
+- Validated the model under different conditions (e.g., varying electron donors and substrate competition).
+- Conducted metagenomics analysis to verify the newly developed branched thiosulfate oxidation model.
+- Simulated steady-state conditions to evaluate the interactions between SOB and anammox bacteria under varying substrate ratios (S/N and $$NH_4^+/NO_3^-$$).
+
+
+**Gemini 3.0 Pro:**
+
+The paper solves the problem by developing and validating a comprehensive kinetic model:
+- **Model Development**: Constructed a kinetic model comprising 7 bioprocesses, 12 variables, and 19 parameters. It explicitly models thiosulfate oxidation in two steps: thiosulfate ($S_2O_3^{2-}$) to elemental sulfur ($S^0$) and sulfate ($SO_4^{2-}$), and then $S^0$ to $SO_4^{2-}$.
+- **Parameter Estimation**: Used batch experiments to separately estimate kinetic parameters for SOB (using thiosulfate and $S^0$ as electron donors) and Anammox bacteria.
+- **Validation**: Validated the model against independent batch tests and long-term UASB reactor data.
+- **Metagenomics Verification**: Conducted metagenomic sequencing to confirm the metabolic pathways, verifying the "branched thiosulfate oxidation pathway" (involving Sox and rDsr systems) assumed in the model.
+- **Simulation**: Used the model to simulate steady-state conditions under various influent S/N and $NH_4^+/NO_3^-$ ratios to evaluate process robustness and dominant nitrogen removal pathways.
+
+</TabItem >
+
+<TabItem value="experiment" label="Experiment" >
+
+**Q: What experiments were done for the paper?**
+
+
+------
+
+**Claude Sonnet 4.6:**
+
+
+### 1. UASB Reactor Long-Term Operation
+- A **2.0 L upflow anaerobic sludge blanket (UASB) reactor** was operated for 205 days (days 221–425) across 3 phases with increasing substrate concentrations:
+  - Phase 1 (days 221–268): Inf. $NO_3^-$-N ~101.8 mgN/L, $NH_4^+$-N ~97.2 mgN/L, $S_2O_3^{2-}$-S ~201.4 mgS/L
+  - Phase 2 (days 269–340): Inf. $NO_3^-$-N ~123.5 mgN/L, $NH_4^+$-N ~118.9 mgN/L, $S_2O_3^{2-}$-S ~238.7 mgS/L
+  - Phase 3 (days 341–425): Inf. $NO_3^-$-N ~141.9 mgN/L, $NH_4^+$-N ~140.3 mgN/L, $S_2O_3^{2-}$-S ~276.1 mgS/L
+- Temperature: 30 ± 1°C; HRT: 12 h throughout.
+- TN removal efficiency reached 75.68%–82.01%; thiosulfate removal was 100%.
+
+### 2. Batch Experiments for Model Calibration (A1 and A2)
+- Conducted in 250 mL serum bottles at 30°C, 220 rpm, pH 8.0 (buffered with 20 mM HEPES).
+- **Batch A1** (calibration for thiosulfate-driven denitrification):
+  - Initial substrates: $NO_3^-$-N = 40 mgN/L, $S_2O_3^{2-}$-S = 136 mgS/L (S/N = 3.4)
+  - Measured: $NO_3^-$, $NO_2^-$, $S_2O_3^{2-}$, $SO_4^{2-}$, $S^0$ over time
+  - Used to estimate: $\mu^1_{SOB}$, $\mu^2_{SOB}$, $\mu^3_{SOB}$, $\mu^4_{SOB}$, $K_{S_2O_3}$, $K_{S^0}$, $Y_{SOB1}$, $Y_{SOB2}$
+- **Batch A2** (calibration for anammox):
+  - Initial substrates: $NO_2^-$-N = 40 mgN/L, $NH_4^+$-N = 40 mgN/L
+  - Used to estimate: $\mu_{AMX}$
+
+### 3. Batch Experiments for Model Validation (B1 and B2)
+- **Batch B1** (Case 1: thiosulfate-driven denitrification supplies anammox with nitrite):
+  - Initial substrates: $NO_3^-$-N = 40 mgN/L, $NH_4^+$-N = 40 mgN/L, $S_2O_3^{2-}$-S = 80 mgS/L (S/N = 2.0)
+- **Batch B2** (Case 2: thiosulfate-driven denitrification competes with anammox for nitrite):
+  - Initial substrates: $NO_2^-$-N = 40 mgN/L, $NH_4^+$-N = 40 mgN/L, $S_2O_3^{2-}$-S = 80 mgS/L (S/N = 2.0)
+
+### 4. Chemical Analysis
+- $NO_2^-$, $NO_3^-$, $S_2O_3^{2-}$, $SO_4^{2-}$: ion chromatography (Dionex Ionpac AS19 columns)
+- $S^{2-}$ and $SO_3^{2-}$: spectrophotometric method
+- $NH_4^+$: flow-injection analyzer (QuickChem 8500, Lachat)
+- MLSS and MLVSS: standard methods
+- $S^0$ concentration: calculated by mass balance
+
+### 5. Metagenomic Sequencing and Analysis
+- Sludge sample collected from Phase 3 of the UASB reactor.
+- DNA extracted using FastDNA SPIN Kit; sequenced on **Illumina MiSeq 2500**.
+- Assembly with IDBA_UD; ORF prediction with Prodigal; functional annotation with KEGG via GhostKOALA.
+- Key sulfur oxidation genes quantified in reads per million (RPM): SoxXA, SoxYZ, SoxB, SoxCD, DoxAD, TsdA, SorAB, AprAB, DsrAB, Sat.
+
+
+
+
+
+------
+
+**Gemini 3.1 Pro:**
+
+- Operated an upflow anaerobic sludge blanket (UASB) reactor fed with synthetic wastewater containing thiosulfate, nitrate, and ammonium for over 200 days.
+- Conducted two sets of batch tests for model calibration: A1 for thiosulfate-driven denitrification parameters and A2 for anammox parameters.
+- Conducted two additional sets of batch tests for model validation: B1 (thiosulfate-driven denitrification supplying anammox with nitrite) and B2 (thiosulfate-driven denitrification competing with anammox for nitrite).
+- Performed chemical analysis to measure concentrations of $$NO_2^-$$, $$NO_3^-$$, $$S_2O_3^{2-}$$, $$SO_4^{2-}$$, $$S^0$$, and $$NH_4^+$$.
+- Performed metagenomic sequencing and analysis on sludge samples from the UASB reactor to investigate sulfur metabolic pathways.
+
+
+------
+
+
+**Gemini 3.0 Pro:**
+
+- **Reactor Operation**: Operated an Upflow Anaerobic Sludge Blanket (UASB) reactor for over 400 days (divided into 3 phases) treating synthetic wastewater containing thiosulfate, nitrate, and ammonium.
+- **Batch Experiments**:
+  - **Calibration Sets (A1, A2)**: A1 for thiosulfate-driven denitrification parameters; A2 for anammox parameters.
+  - **Validation Sets (B1, B2)**: Conducted under different initial concentrations to validate the model.
+- **Chemical Analysis**: Measured concentrations of nitrogen species ($NO_3^-$, $NO_2^-$, $NH_4^+$) and sulfur species ($S_2O_3^{2-}$, $SO_4^{2-}$, $S^2-$, $S^0$) using Ion Chromatography and spectrophotometric methods.
+- **Metagenomic Analysis**: DNA extraction from reactor sludge, Illumina MiSeq sequencing, assembly, and functional annotation (KEGG) to identify key genes (e.g., *sox*, *dsr*, *apr*, *sat*) involved in sulfur oxidation.
+- **Mathematical Modeling**: Performed sensitivity analysis, parameter estimation using the Fisher Information Matrix (FIM), and simulations using AQUASIM and MATLAB.
+
+</TabItem >
+
+<TabItem value="exploration" label="Exploration" >
+
+**Q: What are the points that can be explored further?**
+
+
+------
+
+**Claude Sonnet 4.6:**
+
+
+- **Genome-centric metagenomics**: The paper notes that binning scaffolds from metagenomic assembly to reconstruct genomes of individual species needs to be further explored. This genome-centric approach would provide a better understanding of the phylogenetic diversity and metabolic pathways in the TDDA system.
+
+- **Discrepancy between batch and continuous reactor biomass yield coefficients**: The different values of $Y_{SOB1}$ and $Y_{SOB2}$ between batch and continuous reactor conditions remained unclear. The potential role of chemical or biological oxidation of thiosulfate by other electron acceptors (e.g., oxygen) in continuous reactors warrants further investigation.
+
+- **Inhibitory effects of nitrite**: The model did not consider the inhibitory effects of $NO_2^-$ on denitrification and anammox, as the maximum nitrite concentration in the experiments was 40.0 mgN/L at pH 8.0. Future studies could incorporate nitrite inhibition kinetics for systems with higher nitrite concentrations.
+
+- **NO and $N_2O$ intermediates in denitrification**: The model simplified denitrification as a two-step process ($NO_3^- \rightarrow NO_2^- \rightarrow N_2$) without considering NO and $N_2O$ intermediates. Incorporating these intermediates could improve model accuracy and is relevant for greenhouse gas emission assessment.
+
+- **Coupling with heterotrophic denitrification**: The paper briefly discusses the challenges of coupling heterotrophic denitrification with anammox (risk of heterotrophic overgrowth). A more comprehensive model incorporating heterotrophic denitrification could be developed for treating wastewaters containing both organics and inorganic nitrogen.
+
+- **Scale-up and full-scale application**: The model was developed and validated at lab scale. Its applicability to pilot- and full-scale TDDA systems under varying environmental conditions (temperature, pH, fluctuating influent quality) needs to be evaluated.
+
+- **Extension to other sulfur electron donors**: The current model focuses on thiosulfate ($S_2O_3^{2-}$) and elemental sulfur ($S^0$). Extending the model to include other sulfur compounds (e.g., $S^{2-}$, $SO_3^{2-}$, $S_4O_6^{2-}$) would broaden its applicability.
+
+- **Dynamic optimization of thiosulfate dosage**: While the model provides a framework for evaluating S/N and $NH_4^+/NO_3^-$ ratios, real-time model-based control strategies for thiosulfate dosage optimization in response to fluctuating wastewater compositions could be developed.
+
+- **Biofilm and granular sludge modeling**: The current model is based on suspended growth kinetics. Extending it to biofilm or granular sludge configurations (e.g., UASB with granular sludge) would require incorporating mass transfer limitations and spatial gradients.
+
+
+
+
+
+------
+
+**Gemini 3.1 Pro:**
+
+- Binning the scaffolds obtained from metagenomic assembly to reconstruct genomes of individual species to better understand the phylogenetic diversity and metabolic pathway of the TDDA system.
+- Investigating the reasons for the different values of biomass yield coefficients between batch and continuous reactors, such as potential chemical or biological oxidation of thiosulfate by other electron acceptors (e.g., oxygen) in continuous reactors.
+- Further polishing of the effluent after the TDDA process, as $$NH_4^+$$ might be in excess depending on the influent ratios and discharge standards.
+------
+
+
+
+**Gemini 3.0 Pro:**
+
+- **Long-term Continuous Simulation**: The paper notes that long-term validation was less satisfactory than dynamic batch simulations, possibly due to changes in biomass yield coefficients or chemical oxidation of thiosulfate in the continuous reactor. This discrepancy requires further investigation.
+- **Heterotrophic Denitrification**: The model neglected heterotrophic denitrification (assuming no organics). In practical applications treating real wastewater (e.g., industrial effluents), organics might be present, requiring an extension of the model.
+- **Effluent Polishing**: The study mentions that $NH_4^+$ is often in excess, and further polishing is required to meet discharge standards.
+- **Specific Metabolic Genes**: The abundance of the *dsrL* gene could not be determined due to annotation limitations, which is a key part of the proposed sulfur oxidation pathway.
+- **Application to Real Wastewater**: The feasibility analysis was based on synthetic wastewater; application to real industrial streams with fluctuating concentrations needs pilot-scale testing.
+
+</TabItem >
+
+<TabItem value="summary" label="Summary" >
+
+**Q: Summarize the main points of the paper.**
+
+
+
+------
+
+**Claude Sonnet 4.6:**
+
+
+This paper presents the development, calibration, validation, and application of a kinetic mathematical model for the thiosulfate-driven denitrification and anammox (TDDA) process. The key contributions and findings are:
+
+### 1. Novel Kinetic Model Development
+- A kinetic model with **7 bioprocesses, 12 variables, and 19 parameters** was developed for the TDDA system in a single reactor.
+- The model incorporates two bacterial groups: SOB ($X_{SOB}$) and anammox bacteria ($X_{AMX}$), with dual-term Monod-type kinetics.
+- A **branched thiosulfate oxidation pathway** was proposed: $S_2O_3^{2-}$ is first oxidized to $SO_4^{2-}$ and $S^0$, and then $S^0$ is further oxidized to $SO_4^{2-}$.
+
+### 2. Model Calibration and Validation
+- 9 key parameters were estimated from batch experiments (A1 and A2), including $\mu^1_{SOB}$ = 5.47/d, $\mu^2_{SOB}$ = 1.16/d, $\mu^3_{SOB}$ = 0.0147/d, $\mu^4_{SOB}$ = 0.0076/d, $\mu_{AMX}$ = 0.0899/d, $K_{S_2O_3}$ = 48.26 mgS/L, $K_{S^0}$ = 1.77 mgS/L.
+- The model was validated under two different conditions (B1 and B2), achieving $R^2 > 0.84$ and $R^2 > 0.86$, demonstrating its ability to describe dynamic nitrogen and sulfur conversions.
+
+### 3. Metagenomics Verification of Thiosulfate Oxidation Pathway
+- Metagenomic analysis confirmed that thiosulfate oxidation in the TDDA system follows the **branched oxidation pathway** (incomplete Sox system + DsrAB + AprAB + Sat), not the complete Sox or $S_4I$ pathway.
+- The absence of SoxCD genes and high abundances of DsrAB, AprAB, and Sat genes support the elemental sulfur accumulation observed experimentally.
+
+### 4. Interactions Between SOB and Anammox Bacteria
+- At steady-state conditions, the proportion of anammox bacteria ranged from **12% to 51%** under varying S/N (0.5–3.5 gS/gN) and $NH_4^+/NO_3^-$ (0.3–1.2 gN/gN) ratios.
+- Anammox bacteria could **not be outcompeted** by SOB over a wide range of operating conditions, due to the low biomass yield and growth rates of SOB.
+- Anammox was the **dominant nitrogen removal pathway** (>73% of TN removal) when $NH_4^+/NO_3^-$ > 0.6.
+- The stable cooperation is attributed to: (1) higher nitrate reduction rate than nitrite reduction rate in SOB ($\mu^1_{SOB}$ is 4.8× $\mu^2_{SOB}$), ensuring nitrite supply to anammox; (2) higher nitrite affinity of anammox ($K_{NO_2}^{AMX}$ = 0.05 mgN/L) compared to SOB ($K_{NO_2}^{SOB}$ = 0.43 mgN/L).
+
+### 5. Practical Implications for Process Operation
+- A linear relationship between $NH_4^+/NO_3^-$ (Y) and S/N (X) was derived: $X = 3.2 - 1.9 \times Y$, $Y \in [0, 0.9]$, defining the optimal operating region for complete thiosulfate oxidation and high TN removal (>98%).
+- The model provides a practical tool for assessing TDDA feasibility and regulating thiosulfate dosage for treating industrial wastewaters with varying nitrate and ammonium concentrations.
+
+
+
+
+
+------
+
+**Gemini 3.1 Pro:**
+
+- A kinetic model for the TDDA process was successfully developed, calibrated, and validated, accurately describing the dynamics of nitrogen and sulfur conversions.
+- Metagenomics analysis confirmed that thiosulfate oxidation in the TDDA system follows a branched oxidation pathway with elemental sulfur as an intermediate.
+- Model simulations revealed that SOB and anammox bacteria can stably cooperate under various substrate concentrations.
+- Anammox is more competitive for nitrite than SOB and remains the dominant nitrogen removal pathway as long as ammonium is sufficient.
+- The developed model can be used to assess the feasibility of the TDDA process and optimize thiosulfate dosage for treating industrial wastewaters containing nitrate and ammonium.
+
+
+
+**Gemini 3.0 Pro:**
+
+- **Model Construction**: A kinetic model for the TDDA process was successfully developed, incorporating a two-step thiosulfate oxidation pathway ($S_2O_3^{2-} \rightarrow S^0 \rightarrow SO_4^{2-}$).
+- **Pathway Verification**: Metagenomics confirmed the presence of a branched thiosulfate oxidation pathway involving the Sox enzyme complex and the rDsr system, supporting the model structure.
+- **Parameter Insights**: The electron donor capacity of thiosulfate was found to be significantly higher than that of elemental sulfur. Anammox bacteria showed a higher affinity for nitrite ($K_{NO2}^{AMX} = 0.05$ mgN/L) compared to SOB ($K_{NO2}^{SOB} = 0.43$ mgN/L).
+- **Process Dynamics**: Simulations showed that Anammox and SOB can coexist stably. Anammox is the dominant nitrogen removal pathway (contributing >73%) as long as ammonium is sufficient.
+- **Operational Strategy**: The paper identified optimal operating regions based on S/N and $NH_4^+/NO_3^-$ ratios. Region I (S/N > 1.8, $NH_4^+/NO_3^-$ < 0.9) was identified for high TN removal efficiency (>98%) without elemental sulfur accumulation.
+
+</TabItem>
+
+<TabItem value="related" label="Related" >
+
+**Q: What are the relevant studies?**
+
+
+
+------
+
+**Claude Sonnet 4.6:**
+
+
+The following relevant studies are cited in the paper:
+
+- Deng et al. (2019): *Coupling of sulfur(thiosulfate)-driven denitratation and anammox process to treat nitrate and ammonium contained wastewater.* Water Research 163, 114854.
+
+- Mora et al. (2015): *Investigating the kinetics of autotrophic denitrification with thiosulfate: Modeling the denitritation mechanisms and the effect of the acclimation of SO-NR cultures to nitrite.* Chemical Engineering Journal 262, 235–241.
+
+- Mora et al. (2014): *Examining thiosulfate-driven autotrophic denitrification through respirometry.* Chemosphere 113, 1–8.
+
+- Kostrytsia et al. (2018): *Elemental sulfur-based autotrophic denitrification and denitritation: microbially catalyzed sulfur hydrolysis and nitrogen conversions.* Journal of Environmental Management 211, 313–322.
+
+- Liu et al. (2016): *Evaluation of Nitrous Oxide Emission from Sulfide- and Sulfur-Based Autotrophic Denitrification Processes.* Environmental Science & Technology 50 (17), 9407–9415.
+
+- Xu et al. (2016): *Mathematical modeling of autotrophic denitrification (AD) process with sulphide as electron donor.* Water Research 91, 225–234.
+
+- Baeten et al. (2019): *Modelling anaerobic, aerobic and partial nitritation-anammox granular sludge reactors - A review.* Water Research 149, 322–341.
+
+- Hao et al. (2002): *Model-based evaluation of temperature and inflow variations on a partial nitrification–ANAMMOX biofilm process.* Water Research 36 (19), 4839–4849.
+
+- Kartal et al. (2011): *Molecular mechanism of anaerobic ammonium oxidation.* Nature 479 (7371), U127–U159.
+
+- Kartal et al. (2012): *Advances in Microbial Physiology, Vol 60.* Academic Press Ltd-Elsevier Science Ltd, London, pp. 211–262.
+
+- Campos et al. (2008): *Kinetics of denitrification using sulphur compounds: effects of S/N ratio, endogenous and exogenous compounds.* Bioresource Technology 99 (5), 1293–1299.
+
+- Qian et al. (2015): *Investigation on thiosulfate-involved organics and nitrogen removal by a sulfur cycle-based biological wastewater treatment process.* Water Research 69, 295–306.
+
+- Dasgupta et al. (2017): *Coupling autotrophic denitrification with partial nitritation-anammox (PNA) for efficient total inorganic nitrogen removal.* Bioresource Technology 243, 700–707.
+
+- Wang et al. (2019): *Efficient nitrogen removal in separate coupled-system of anammox and sulfur autotrophic denitrification with a nitrification side-branch under substrate fluctuation.* Science of the Total Environment 696, 133929.
+
+- Li et al. (2019): *Simultaneous removal of ammonia and nitrate by coupled $S^0$-driven autotrophic denitrification and Anammox process in fluorine-containing semiconductor wastewater.* Science of the Total Environment 661, 235–242.
+
+- Canfield et al. (2010): *A Cryptic Sulfur Cycle in Oxygen-Minimum-Zone Waters off the Chilean Coast.* Science 330 (6009), 1375–1378.
+
+- Russ et al. (2013): *Presence and diversity of anammox bacteria in cold hydrocarbon-rich seeps and hydrothermal vent sediments of the Guaymas Basin.* Frontiers in Microbiology 4 (219).
+
+- Strous et al. (1998): *The sequencing batch reactor as a powerful tool for the study of slowly growing anaerobic ammonium-oxidizing microorganisms.* Applied Microbiology and Biotechnology 50 (5), 589–596.
+
+- Lackner et al. (2008): *Heterotrophic activity compromises autotrophic nitrogen removal in membrane-aerated biofilms: Results of a modeling study.* Water Research 42 (4-5), 1102–1112.
+
+- Di Capua et al. (2017): *High-rate autotrophic denitrification in a fluidized-bed reactor at psychrophilic temperatures.* Chemical Engineering Journal 313, 591–598.
+
+- Di Capua et al. (2019): *Electron donors for autotrophic denitrification.* Chemical Engineering Journal 362, 922–937.
+
+- Khanongnuch et al. (2018): *Effect of N/S ratio on anoxic thiosulfate oxidation in a fluidized bed reactor: Experimental and artificial neural network model analysis.* Process Biochemistry 68, 171–181.
+
+- Zhang et al. (2019): *Elucidating functional microorganisms and metabolic mechanisms in a novel engineered ecosystem integrating C, N, P and S biotransformation by metagenomics.* Water Research 148, 219–230.
+
+- Mozumder et al. (2014): *Effect of heterotrophic growth on autotrophic nitrogen removal in a granular sludge reactor.* Environmental Technology 35 (8), 1027–1037.
+
+- Du et al. (2014): *Advanced nitrogen removal with simultaneous Anammox and denitrification in sequencing batch reactor.* Bioresource Technology 162, 316–322.
+
+- Du et al. (2017): *Simultaneous domestic wastewater and nitrate sewage treatment by DEnitrifying AMmonium OXidation (DEAMOX) in sequencing batch reactor.* Chemosphere 174, 399–407.
+
+- Mulder et al. (1995): *Anaerobic ammonium oxidation discovered in a denitrifying fluidized bed reactor.* FEMS Microbiology Ecology 16 (3), 177–183.
+
+- Third et al. (2001): *The CANON System (Completely Autotrophic Nitrogen-removal Over Nitrite) under Ammonium Limitation: Interaction and Competition between Three Groups of Bacteria.* Systematic and Applied Microbiology 24 (4), 588–596.
+
+- Schedel et al. (1980): *Anaerobic oxidation of thiosulfate and elemental sulfur in thiobacillus-denitrificans.* Archives of Microbiology 124 (2-3), 205–210.
+
+- Friedrich et al. (2001): *Oxidation of Reduced Inorganic Sulfur Compounds by Bacteria: Emergence of a Common Mechanism?* Applied and Environmental Microbiology 67 (7), 2873–2882.
+
+- Ghosh et al. (2009): *Biochemistry and molecular biology of lithotrophic sulfur oxidation by taxonomically and ecologically diverse bacteria and archaea.* FEMS Microbiology Reviews 33 (6), 999–1043.
+
+- Dahl et al. (2008): *Microbial Sulfur Metabolism.* Springer-Verlag Berlin Heidelberg.
+
+- Sin et al. (2008): *Modelling nitrite in wastewater treatment systems: a discussion of different modelling concepts.* Water Science and Technology 58 (6), 1155–1171.
+
+
+
+
+
+------
+
+**Gemini 3.1 Pro:**
+
+- Mora et al. (2015) Investigating the kinetics of autotrophic denitrification with thiosulfate: Modeling the denitritation mechanisms and the effect of the acclimation of SO-NR cultures to nitrite.
+- Deng et al. (2019) Coupling of sulfur(thiosulfate)-driven denitratation and anammox process to treat nitrate and ammonium contained wastewater.
+- Baeten et al. (2019) Modelling anaerobic, aerobic and partial nitritation-anammox granular sludge reactors
+- A review.
+- Kostrytsia et al. (2018) Elemental sulfur-based autotrophic denitrification and denitritation: microbially catalyzed sulfur hydrolysis and nitrogen conversions.
+- Xu et al. (2016) Mathematical modeling of autotrophic denitrification (AD) process with sulphide as electron donor.
+- Campos et al. (2008) Kinetics of denitrification using sulphur compounds: effects of S/N ratio, endogenous and exogenous compounds.
+- Qian et al. (2015) Investigation on thiosulfate-involved organics and nitrogen removal by a sulfur cycle-based biological wastewater treatment process.
+
+------
+
+
+
+**Gemini 3.0 Pro:**
+
+- **Mora et al. (2015)**: Investigating the kinetics of autotrophic denitrification with thiosulfate (Provided basis for SOB kinetics).
+- **Deng et al. (2019)**: Coupling of sulfur(thiosulfate)-driven denitratation and anammox process (Previous experimental work by the authors).
+- **Strous et al. (1998)**: The sequencing batch reactor as a powerful tool for the study of slowly growing anaerobic ammonium-oxidizing microorganisms (Source for Anammox yield parameters).
+- **Hao et al. (2002)**: Model-based evaluation of temperature and inflow variations on a partial nitrification–ANAMMOX biofilm process (Source for Anammox kinetic parameters).
+- **Dahl and Friedrich (2008)**: Microbial Sulfur Metabolism (Reference for sulfur oxidation pathways).
+- **Henze et al. (2006)**: Activated Sludge Models ASM1, ASM2, ASM2d and ASM3 (Standard reference for biomass composition parameters).
+
+</TabItem >
+
+</Tabs>
+

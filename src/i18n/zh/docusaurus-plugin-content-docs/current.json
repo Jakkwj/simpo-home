@@ -71,20 +71,28 @@
     "message": "SIMPO Pro",
     "description": "The label for category SIMPO Pro in sidebar docs"
   },
-  "sidebar.docs.category.Case Study": {
+  "sidebar.cases.category.Case Study": {
     "message": "案例研究",
-    "description": "The label for category Case Study in sidebar docs"
+    "description": "The label for category Case Study in sidebar cases"
   },
-  "sidebar.docs.category.Case Study.link.generated-index.description": {
-    "message": "SIMPO的案例研究。",
-    "description": "The generated-index page description for category Case Study in sidebar docs"
+  "sidebar.cases.category.Case Study.link.generated-index.description": {
+    "message": "用 SIMPO 完成建模练习、运行 BSM1 基准测试并复现论文结果。",
+    "description": "The generated-index page description for category Case Study in sidebar cases"
   },
-  "sidebar.docs.category.AQUASIM": {
+  "sidebar.cases.category.Paper Reproductions": {
+    "message": "论文复现",
+    "description": "The label for category Paper Reproductions in sidebar cases"
+  },
+  "sidebar.cases.category.Paper Reproductions.link.generated-index.description": {
+    "message": "将 SIMPO 的模拟结果与论文中的原始曲线逐一对照。",
+    "description": "The generated-index page description for category Paper Reproductions in sidebar cases"
+  },
+  "sidebar.cases.category.AQUASIM": {
     "message": "AQUASIM",
-    "description": "The label for category AQUASIM in sidebar docs"
+    "description": "The label for category AQUASIM in sidebar cases"
   },
-  "sidebar.docs.category.Biological Wastewater Treatment: Examples and Exercises": {
+  "sidebar.cases.category.Biological Wastewater Treatment: Examples and Exercises": {
     "message": "Biological Wastewater Treatment: Examples and Exercises",
-    "description": "The label for category Biological Wastewater Treatment: Examples and Exercises in sidebar docs"
+    "description": "The label for category Biological Wastewater Treatment: Examples and Exercises in sidebar cases"
   }
 }

@@ -2,12 +2,12 @@
   "schema_version": 2,
   "name": "calculation-result-analysis",
   "target": "cli-public",
-  "rules_version": "5",
+  "rules_version": "6",
   "version": "1.1.3",
-  "workflow_sha256": "43330b58017d0d078b7b9d8baf132e128651cafefd57ba70e7318f5ed28527ae",
-  "adapter_sha256": "1235d819a2d822ab781d510b063aed8cac72a64998f0077cbeedbab53a16ce6c",
+  "workflow_sha256": "aa1e976994105aa924924163b4dd1ee9c036e7643481fbbb81d3153f710d28ef",
+  "adapter_sha256": "206709ca7b5271430eff87312d6d3adaecf960229545ac36d7cbcdf73eebdf1a",
   "files": {
-    "SKILL.md": "e896f51a581785daf01d2a1d2f50fa22414b2ec274b0c65f9a00e44e437a59e4",
+    "SKILL.md": "3f73146c8d6d71d5cebc9aacf2ce3e68c2e2755eb0671ba971cc1081384f5d81",
     "references/balance-analysis.md": "529e95f84230e77dc8f569828cca7b76c9762436b52c9aa66eb6895a58a847fb"
   }
 }

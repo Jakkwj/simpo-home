@@ -1,6 +1,6 @@
 ---
 name: calculation-result-analysis
-description: "Interpret saved SIMPO simulation, sensitivity, uncertainty, and estimation results. Use for Assessment metrics, controller response, benchmark WNSE, comparisons with observations, Mass Balance and Reaction Analysis, including Composition/Component/Target accounting. This workflow reads existing results."
+description: "Interpret saved SIMPO simulation, sensitivity, uncertainty, and estimation results. Use for NSGA-II and ε-NSGA-II Pareto solutions, rolling SetPoint control, Assessment metrics, controller response, benchmark WNSE, comparisons with observations, Mass Balance and Reaction Analysis, including Composition/Component/Target accounting. This workflow reads existing results."
 ---
 
 <!-- BEGIN SHARED WORKFLOW -->
@@ -12,7 +12,7 @@ description: "Interpret saved SIMPO simulation, sensitivity, uncertainty, and es
 
 1. 使用用户明确指定的项目记录 ID；若仅有名称或“刚才的项目”，从会话操作记录取得候选 ID，并读取项目详情核对真实名称、版本、模型和数据集。多个候选时澄清，不混用项目、Draft、模型、数据集的 ID。
 2. 读取计算状态，结合项目详情已返回的实际引擎目录、重算标志和关联草稿变化；已取得引擎目录就直接读取选定 engine，不必再次请求相同目录。`unknown` 不等于完成；已保存结果也不证明当前运行已完成。运行中或结果过时时明确分析的是已存结果，不声称是刚完成的批次。
-3. 用户提供的计算类型是选择线索，仍要匹配真实目录。SIM 为模拟，OAT 为敏感性，UNC（兼容历史 LHS）为不确定性，GA/RFGA/SCEUA 为参数估计。缺少目标引擎时停止该类型的分析，说明缺失，不以另一个引擎冒充。
+3. 用户提供的计算类型是选择线索，仍要匹配真实目录。SIM 为模拟，OAT 为敏感性，UNC（兼容历史 LHS）为不确定性，GA/RFGA/SCEUA 为参数估计。NSGA-II 和 ε-NSGA-II 各有静态优化与滚动控制两个独立目录。缺少目标引擎时停止该类型的分析，说明缺失，不以另一个引擎冒充。
 
 ## 读取证据
 
@@ -50,6 +50,16 @@ description: "Interpret saved SIMPO simulation, sensitivity, uncertainty, and es
 - **敏感性**：读取方法、参数、指标、扰动范围及归一化信息，按实际敏感性统计量比较大小和方向。局部 OAT 结论只适用于基准附近；LHS 的相关性或排名不等同因果关系。不同单位或归一化方式的系数不能直接混排，相关参数也不能直接判定为不可辨识。
 - **不确定性**：先确认分位数/区间的概率含义、采样信息及有效样本。报告范围、随时间变化及宽度。预测区间、置信区间和输入取值范围不能互换；缺少分位定义或有效样本信息时说明限制，不推断概率覆盖率。
 - **参数估计**：读取实际目标函数、权重、拟合参数、约束/边界、收敛或优化过程和对应预测数据。报告边界附近参数、残差方向及拟合局限。优化器结束不代表全局最优；校准数据上的拟合不等于独立验证。只对完整对齐的有效配对计算误差，并注明样本数和定义；观测方差为零时 R² 无定义，观测为零时不使用 MAPE。
+
+## NSGA-II 与 ε-NSGA-II
+
+按保存的 `objectives`、`constraints`、`variables` 顺序解读各数组，核对名称、公式、优化方向、单位、阈值与评价时段。引用 Assessment 时优先使用本次保存的 `assessments`。支持单目标，约束可以为空。遵守原比较符，按 `Satisfied` 判断达标，严格不等式在等号处也可能不满足。缺值或公式错误应单列说明。
+
+- **静态优化**。读取 `pareto.solutions` 的候选编号 `id`、目标、变量和约束。区分累计评价次数 `evaluations`、终代可行个体数 `feasible_count` 和去重后的非支配方案数。ε 版本给出按目标分辨率保留的档案代表，结合实际 `epsilons`、`archive_size` 和 `restarts` 解释，不能按方案数量判断优劣。前沿为空时检查 `least_violation` 和无效个体，不能将最小违反量方案写成达标方案。
+- **选择方案**。单目标按方向给出已找到的最佳可行值及并列方案。多目标展示有代表性的取舍及决策变量，推荐时写明用户的偏好或采用的选择规则。静态常规图表的代表轨迹按保存的 `representative_selection` 和 `representative_id` 核实。加权 NSE 最高仅说明拟合表现，不能据此指定综合最优方案。
+- **滚动控制**。用户问最终结果时，先读 `rolling.realized.objectives`、`rolling.realized.constraints`，按各指标的评价时段报告实际执行结果。若有 `rolling.realized.errors`，说明对应缺值。全程结果不能用最后一段、重叠预测的平均值或各段末值代替。
+- **逐段排查**。按需读取 `rolling.decisions`。核对执行起止分钟和预测终点，区分计划 `planned_setpoints`、执行 `setpoints`、预测 `forecast` 和本段实绩 `realized`。`selected` 表示选中可行计划，`held` 表示保持原设定值，`recovery` 表示仍不可行时减轻预测违反量。核查 `valid_count`、`feasible_count` 和保存的控制器响应后再解释原因。各段候选编号只在该次搜索内有意义。
+- **比较**。仅比较已有且来水、模型、窗口、目标定义、单位和约束可比的结果。报告控制间隔、预测范围、分段、初始化、种子和评价预算的差异。缺少固定设定值或静态对照时说明缺项，不额外启动计算。
 
 ## BSM1 基准复核
 
@@ -112,6 +122,26 @@ For Uncertainty and Estimation, check the selected engine for its saved
 best-solution controller traces under the same `controllers.controllers` path.
 For a completed PI trial use `simpo get-controller-trial PROJECT_ID TRIAL_ID`
 to read its window, status and baseline/candidate metrics when available.
+
+## NSGA-II and ε-NSGA-II
+
+Use the exact saved engine. `NSGA2` and `EPS_NSGA2` read static results,
+`NSGA2_ROLLING` and `EPS_NSGA2_ROLLING` read rolling results. Examples of
+bounded reads on the corresponding Projects follow.
+
+```text
+simpo get-calculation-result PROJECT_ID --engine NSGA2 --section pareto.objectives
+simpo get-calculation-result PROJECT_ID --engine NSGA2 --section pareto.solutions --limit 10
+simpo get-calculation-result PROJECT_ID --engine EPS_NSGA2_ROLLING --section rolling.realized.objectives
+simpo get-calculation-result PROJECT_ID --engine EPS_NSGA2_ROLLING --section rolling.realized.constraints
+simpo get-calculation-result PROJECT_ID --engine EPS_NSGA2_ROLLING --section rolling.decisions --limit 5
+```
+
+Read the matching definitions under `pareto` or `rolling` and use `--report`
+with that engine for its report directory. Carry each returned `snapshot_id`
+with `--snapshot-id ID` across pages of that result or report. On conflict
+restart that read at offset 0. Use the total across all pages for counts.
+Only rank a complete set of feasible solutions.
 
 ## Balance views in the existing result command
 

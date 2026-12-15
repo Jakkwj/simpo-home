@@ -41,7 +41,9 @@ Suppose a simplified influent contains only two COD components, `S_S` and `X_S`.
 | First | 100 | 30 | 70 |
 | Next | 120 | 36 | 84 |
 
-All values are in mg COD/L. The baselines add up to the first measurement. SIMPO then allocates the next measurement in proportions of 30% and 70%, giving `36 + 84 = 120`. If a component has its own usable one-to-one influent series, SIMPO accounts for its contribution first and distributes the remainder to the other components. Use influent fractionation data to choose the proportions for your plant.
+All values are in mg COD/L. The baselines add up to the first measurement. SIMPO then allocates the next measurement in proportions of 30% and 70%, giving `36 + 84 = 120`. If you enter 15 and 35 mg COD/L in the project instead, the baseline total is 50 and the offset is 50 − 100 = −50 mg COD/L. The total COD available for distribution is then **50 → 70 mg COD/L**. [Check the project input offset](./Variables.mdx#time-series)
+
+If a component has its own usable one-to-one influent series, SIMPO accounts for its contribution first and distributes the remainder to the other components. Use influent fractionation data to choose the proportions for your plant.
 
 ### Add a target just for this Project {#additional-targets}
 

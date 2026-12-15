@@ -1,6 +1,6 @@
 ---
 name: simpo-create-project
-description: "Reproduce a wastewater-treatment paper or benchmark such as BSM1 in SIMPO. Use when building linked BioModel, DataSet and Project Drafts from a paper, reproducing a reference Project, digitizing calibration or validation data, comparing against published results, or diagnosing discrepancies. Supports reviewed simulation, uncertainty analysis and estimation."
+description: "Reproduce a wastewater-treatment paper or benchmark such as BSM1 in SIMPO. Use when building linked BioModel, DataSet and Project Drafts from a paper, reproducing a reference Project, digitizing calibration or validation data, comparing against published results, or diagnosing discrepancies. Supports reviewed simulation, uncertainty analysis, estimation, NSGA-II and ε-NSGA-II static optimization or rolling SetPoint control."
 ---
 
 <!-- BEGIN SHARED WORKFLOW -->
@@ -222,6 +222,41 @@ the missing evidence.
    and parser warnings. Do not release, publish, share, start a calculation, or
    delete resources automatically.
 
+## Optional NSGA-II and ε-NSGA-II optimization
+
+Use this branch only when requested. Keep the original Project, baseline,
+units, time grid and reporting periods identifiable. Reading saved results,
+configuring objectives and launching a calculation are separate actions.
+
+1. In `Solution.Optimization` give each row a unique `Name` and a scalar
+   Assessment `Formula`. One or more objectives use `Operator` set to
+   `Minimize` or `Maximize` with a blank `Limit`. Optional operating constraints
+   use `<`, `<=`, `>` or `>=` with finite limits. Leave NSGA-II disabled without
+   objectives. Keep measured-component forcing in `Solution.Constraint`.
+2. Use an actual Assessment such as `Metric("EQ")` or a direct formula.
+   Blank `StartDay` and `EndDay` inherit referenced Assessment periods.
+   Signals alone use the full simulation. Mixed raw signals and metrics
+   need a common period. Explicit bounds in days re-evaluate the formula.
+   For a validated signal `x`, `Mean(x)` gives the time-weighted mean,
+   `Max(x)` the peak, `Integral(If(x > 4, 1, 0))` days above an illustrative
+   limit of 4, and `Last(x)` the endpoint. Verify convergence separately.
+   Check Target and Conversion coverage for every referenced signal.
+3. Use `Evaluation=true` on the intended Variable rows, checking strict
+   finite bounds, units, `Value` and any `InitialValue`. Static optimization
+   uses a fixed vector over a dynamic window, optionally after steady-state
+   initialization. Rolling control requires dynamic execution and only
+   `SetPoint` decision rows. Each row's `Tank` is the existing controller ID.
+   Verify the measured target and sensor range. The controller determines
+   the manipulated output while tracking the SetPoint.
+4. Record the initialization method, seed policy, injection, population,
+   generations including initialization, and execution settings. For ε
+   optimization use automatic resolution or one positive finite width per
+   objective in its own units and Project order. Recheck the order on edits.
+   For rolling control record the control interval, horizon, block lengths,
+   warm start and fallback. Execute one interval per plan, then replan.
+   Budget one search per interval. Do not add fixed or static runs to a
+   rolling request. Compare only compatible cases and label missing baselines.
+
 ## Review and write boundaries
 
 Show the user one review package before each write or, when the user explicitly
@@ -317,6 +352,15 @@ user-provided images does not require Poppler.
 When derived Targets are present, use `--json` with the complete reviewed
 Variable, Target, Conversion, and Weight tables. Pass the audit using
 `--description`. Read the `simpo` Project reference for the complete contract.
+
+## Optional optimization
+
+Use the installed `simpo` Skill's `references/dataset-and-project.md` for
+the `Optimization` table and `references/calculation.md` for the requested
+`NSGA2`, `EPS_NSGA2`, `NSGA2_ROLLING` or `EPS_NSGA2_ROLLING` engine.
+Use `simpo get-project-variables PROJECT_ID` to identify SetPoint rows.
+Preserve the complete reviewed Solution when submitting a Draft update.
+For a read-only request use `calculation-result-analysis` on saved results.
 
 ## Digitizer exports
 

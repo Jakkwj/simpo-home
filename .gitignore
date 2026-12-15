@@ -13,6 +13,34 @@ src/build/
 .git/
 dev/
 resource/
+!/src/resource/
+/src/resource/*
+!/src/resource/Catalog.mdx
+!/src/resource/2008/
+/src/resource/2008/*
+!/src/resource/2008/Chemical Engineering Science/
+/src/resource/2008/Chemical Engineering Science/*
+!/src/resource/2008/Chemical Engineering Science/An approach for modeling two-step denitrification in activated sludge systems.mdx
+!/src/resource/2016/
+/src/resource/2016/*
+!/src/resource/2016/Water Research/
+/src/resource/2016/Water Research/*
+!/src/resource/2016/Water Research/Mathematical modeling of autotrophic denitriﬁcation (AD) process with sulphide as electron donor.mdx
+!/src/resource/2021/
+/src/resource/2021/*
+!/src/resource/2016/
+/src/resource/2016/*
+!/src/resource/2016/Water Research/
+/src/resource/2016/Water Research/*
+!/src/resource/2016/Water Research/Mathematical modeling of autotrophic denitriﬁcation (AD) process with sulphide as electron donor.mdx
+!/src/resource/2021/Water Research/
+/src/resource/2021/Water Research/*
+!/src/resource/2016/
+/src/resource/2016/*
+!/src/resource/2016/Water Research/
+/src/resource/2016/Water Research/*
+!/src/resource/2016/Water Research/Mathematical modeling of autotrophic denitriﬁcation (AD) process with sulphide as electron donor.mdx
+!/src/resource/2021/Water Research/Development of a kinetic model to evaluate thiosulfate-driven denitrification and anammox (TDDA) process.mdx
 archived/
 
 # Generated files

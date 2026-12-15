@@ -29,7 +29,7 @@
 }
 
 .copyButton:hover {
-  color: var(--ifm-color-white);
+  color: var(--ifm-font-color-base-inverse);
   background: var(--ifm-color-primary);
 }
 
@@ -46,7 +46,7 @@
 
 .copyButtonSuccess,
 .copyButtonSuccess:hover {
-  color: var(--ifm-color-white);
+  color: var(--ifm-font-color-base-inverse);
   background: var(--ifm-color-primary);
   border-color: var(--ifm-color-primary);
 }

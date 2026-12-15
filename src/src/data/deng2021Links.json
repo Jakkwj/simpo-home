@@ -1,0 +1,23 @@
+{
+  "model": "https://dash.simpowater.com/dashboard/biomodels/public/name/TDDA_Deng2021/id/2271/did/2270",
+  "A1": {
+    "project": "https://dash.simpowater.com/dashboard/projects/public/name/Deng2021_A1_Fig2ab/id/4861/did/4857?result=simulation&tank=Batch&target=S_S2O3",
+    "dataset": "https://dash.simpowater.com/dashboard/datasets/public/name/Deng2021_A1_Fig2ab_Reference/id/4387/did/4383?catalogPaper=10.1016%2Fj.watres.2021.117155",
+    "estimation": "https://dash.simpowater.com/dashboard/projects/public/name/Deng2021_A1_Fig2ab/id/4861/did/4857?result=estimation&figure=optimum&tank=Batch&target=S_S2O3"
+  },
+  "A2": {
+    "project": "https://dash.simpowater.com/dashboard/projects/public/name/Deng2021_A2_Fig2c/id/4862/did/4858?result=simulation&tank=Batch&target=S_N2",
+    "dataset": "https://dash.simpowater.com/dashboard/datasets/public/name/Deng2021_A2_Fig2c_Reference/id/4388/did/4384?catalogPaper=10.1016%2Fj.watres.2021.117155",
+    "estimation": "https://dash.simpowater.com/dashboard/projects/public/name/Deng2021_A2_Fig2c/id/4862/did/4858?result=estimation&figure=optimum&tank=Batch&target=S_N2"
+  },
+  "B1": {
+    "project": "https://dash.simpowater.com/dashboard/projects/public/name/Deng2021_B1_Fig3ab/id/4863/did/4859?result=simulation&tank=Batch&target=S_S2O3",
+    "dataset": "https://dash.simpowater.com/dashboard/datasets/public/name/Deng2021_B1_Fig3ab_Reference/id/4389/did/4385?catalogPaper=10.1016%2Fj.watres.2021.117155",
+    "estimation": "https://dash.simpowater.com/dashboard/projects/public/name/Deng2021_B1_Fig3ab/id/4863/did/4859?result=estimation&figure=optimum&tank=Batch&target=S_S2O3"
+  },
+  "B2": {
+    "project": "https://dash.simpowater.com/dashboard/projects/public/name/Deng2021_B2_Fig3cd/id/4864/did/4860?result=simulation&tank=Batch&target=S_S2O3",
+    "dataset": "https://dash.simpowater.com/dashboard/datasets/public/name/Deng2021_B2_Fig3cd_Reference/id/4390/did/4386?catalogPaper=10.1016%2Fj.watres.2021.117155",
+    "estimation": "https://dash.simpowater.com/dashboard/projects/public/name/Deng2021_B2_Fig3cd/id/4864/did/4860?result=estimation&figure=optimum&tank=Batch&target=S_S2O3"
+  }
+}

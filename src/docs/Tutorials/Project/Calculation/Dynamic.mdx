@@ -9,7 +9,7 @@ import inputDemo from '@site/static/img/tutorials/project/dynamic-inputs-en.gif'
 
 <PreviewFragment />
 
-In **Calculation → Console**, choose **Dynamic** or **Steady-State Dynamic**. Then set **Dynamic Input Interpolation Method** for values between time points.
+In **Calculation → Console**, choose **Dynamic** or **Steady-State Dynamic**. Select **Dynamic Input Interpolation Method** to specify how values change between recorded times. For **Flow** and **Inflow**, SIMPO [aligns the input series to the project’s Value](../Edit/Detail/Variables.mdx#time-series) before interpolation. For **Environment** water temperature, it interpolates the valid DataSet readings directly.
 
 <img className={styles.demo} src={inputDemo} width={1488} height={930} loading="lazy" alt="Choose Linear for dynamic input interpolation in Console" />
 
@@ -45,8 +45,7 @@ The Dashboard exposes this setting separately from
 - Steady-State calculations use `steady_state_input_average_method` to reduce
   the input series; the dynamic interpolation choice is ignored.
 - Steady-State Dynamic calculations use the steady-state averaging method for
-  initialization, then the dynamic interpolation method when the original time
-  series resumes.
+  initialization, then interpolate the project-adjusted Flow and Inflow series in the dynamic phase.
 
 The dynamic interpolation methods are `previous` and `linear`. The steady-state
 average methods are `previous`, `linear`, and `arithmetic`; see [Steady-state inputs and convergence](./SteadyState.mdx) for their formulas and flow-weighting rules. The API field is

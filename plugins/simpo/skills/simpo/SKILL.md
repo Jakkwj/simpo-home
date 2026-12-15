@@ -1,6 +1,6 @@
 ---
 name: simpo
-description: "Operate SIMPO through the installed SimpoCLI safely and efficiently. Use for CLI configuration, identity or scopes, BioModel/DataSet/Project lifecycle, Project Variables, starting or monitoring calculations and Controller PI trials, SIMC tuning estimates, paginated result retrieval, troubleshooting, or scripts that consume CLI JSON output."
+description: "Operate SIMPO through the installed SimpoCLI safely and efficiently. Use for CLI configuration, identity or scopes, BioModel/DataSet/Project lifecycle, Project Variables, NSGA-II and ε-NSGA-II static optimization or rolling SetPoint control, starting or monitoring calculations and Controller PI trials, SIMC tuning estimates, paginated result retrieval, troubleshooting, or scripts that consume CLI JSON output."
 ---
 
 # SimpoCLI
@@ -57,6 +57,12 @@ an OAT run includes them. Correlation output is opt-in: pass both
 Variables have `Evaluation=true`. An empty correlation object is expected when
 the switches are omitted or fewer than two parameters are evaluated; it does
 not mean that all parameter correlations are zero.
+
+For NSGA-II and ε-NSGA-II, review [Project optimization](references/dataset-and-project.md#project-optimization)
+and [static or rolling control](references/calculation.md#nsga-ii-and-rolling-control).
+One objective is sufficient. Optimization constraints are optional. For an
+existing result read the saved Pareto solutions or full-run rolling outcomes
+without scheduling new runs.
 
 For SCE-UA estimation, use the `SCEUA` engine and read the calculation
 reference for its shared initialization methods, reproducible seed switch,

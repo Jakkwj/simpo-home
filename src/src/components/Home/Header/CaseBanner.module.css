@@ -1,0 +1,144 @@
+.banner {
+  --edge: rgb(112 132 209 / 20%);
+  --link: #465ed4;
+  --aqua: #189aa6;
+  --water: #d5f5f3;
+  --tank: #dce4ff;
+  --top: #f8faff;
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.5fr 1fr 1fr;
+  align-items: center;
+  grid-column: 1 / -1;
+  margin: 0.6rem 5% 0;
+  padding-block: 1.15rem;
+  border: 1px solid var(--edge);
+  border-radius: 1rem;
+  background: linear-gradient(110deg, #eef2ff, #f8faff 44%, #f3fafb);
+}
+:global(html[data-theme='dark']) .banner {
+  --edge: rgb(155 175 235 / 24%);
+  --link: var(--ifm-color-primary);
+  --aqua: #60ded3;
+  --water: #254854;
+  --tank: #3c4a7c;
+  --top: #212d50;
+  background: linear-gradient(110deg, #242c48, #20283d 44%, #1e303a);
+}
+.intro {
+  padding-left: clamp(1.2rem, 2.3vw, 2.25rem);
+}
+.intro h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.35rem;
+}
+.intro a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--link);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 0.25rem clamp(1.2rem, 2vw, 2rem);
+  border-left: 1px solid var(--edge);
+  font-size: 0.9rem;
+  color: var(--ifm-color-emphasis-700);
+  line-height: 1.55;
+}
+.item strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 1.1rem;
+  color: var(--ifm-color-emphasis-900);
+}
+.item > svg:last-child {
+  font-size: 1.15rem;
+  color: var(--link);
+}
+.item:is(:hover, :focus-visible) {
+  color: var(--ifm-color-emphasis-700);
+  text-decoration: none;
+}
+.item:is(:hover, :focus-visible) strong {
+  color: var(--link);
+}
+.art {
+  width: clamp(4rem, 6vw, 5.6rem);
+  color: var(--ifm-color-primary);
+}
+@media (max-width: 1279px) {
+  .banner {
+    margin-inline: 0;
+    grid-template-columns: 1fr 1fr;
+    padding: 1.2rem;
+    gap: 1rem;
+  }
+  .intro {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0;
+  }
+  .intro h2 {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+  .item {
+    padding-inline: 0;
+    gap: 0.8rem;
+    border: none;
+  }
+  .item + .item {
+    padding-left: 1rem;
+    border-left: 1px solid var(--edge);
+  }
+}
+@media (max-width: 767px) {
+  .banner {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-block: 1rem 0.25rem;
+    margin-top: 0;
+  }
+  .intro {
+    padding-bottom: 0.7rem;
+  }
+  .item,
+  .item + .item {
+    padding: 0.85rem 0;
+    border: none;
+    border-top: 1px solid var(--edge);
+    font-size: 0.85rem;
+  }
+  .item strong {
+    font-size: 1rem;
+  }
+  .art {
+    width: 3.5rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .banner {
+    padding-inline: 0.75rem;
+  }
+  .intro h2 {
+    font-size: 1rem;
+  }
+  .intro a {
+    font-size: 0.8rem;
+  }
+  .item {
+    gap: 0.5rem;
+  }
+  .art {
+    width: 2.5rem;
+  }
+}

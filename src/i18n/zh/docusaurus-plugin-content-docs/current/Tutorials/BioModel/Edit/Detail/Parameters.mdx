@@ -14,7 +14,7 @@ import parametersDemo from '@site/static/img/tutorials/biomodel/edit/parameters-
 | --- | --- |
 | 符号 / Symbol | 以英文字母开头，可使用字母、数字和下划线，不能连续使用下划线。符号必须唯一，避开 `T` 等系统保留字。 |
 | 单位 / Unit | 必填。带时间倒数的速率常数应写明时间基准，例如默认值填 `6`、单位填 `/d`，等效于 `0.25` 和 `/h`。按分钟写 `/minute` 或 `/m`，按秒写 `/s`。半饱和常数、产率等按自身的物理单位填写，例如 `mgCOD/L` 或 `gCOD/gCOD`。 |
-| 默认值 / DefaultValue | 必填。新建 Project 时，此值用于初始化 Solution 的变量值。计算使用该 Project 当前的变量值。 |
+| 默认值 / DefaultValue | 必填。创建求解配置时用它初始化参数。要改已有项目实际使用的值，请编辑该项目变量表的 [**值 / Value**](../../../Project/Edit/Detail/Variables.mdx#value)。 |
 | 下限 / LowerBound、上限 / UpperBound | 可留空。两端都填时，下限必须小于上限，默认值应在所填边界内。 |
 | 名称 / Name、描述 / Description | 可留空，适合记录参数含义或来源。 |
 

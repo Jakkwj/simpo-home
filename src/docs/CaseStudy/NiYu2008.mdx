@@ -1,0 +1,233 @@
+---
+title: Two-step denitrification model
+sidebar_label: Two-step denitrification
+description: Compare SIMPO with the published curves in Figures 6–9, check classic ASM3 in Figure 7 and rerun all eight public Dash projects.
+---
+
+import projectLinks from '@site/src/data/niYu2008ProjectLinks.json';
+import dataSetLinks from '@site/src/data/niYu2008DataSetLinks.json';
+import CurveComparison from '@site/src/components/NiYu2008';
+import styles from '@site/src/components/CurveMetrics/styles.module.css';
+import Nse from '@site/src/components/CurveMetrics/ReportedNse';
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment';
+
+<PreviewFragment />
+
+# Two-step denitrification model
+
+> Ni, B.-J., & Yu, H.-Q. (2008). [An approach for modeling two-step denitrification in activated sludge systems](https://doi.org/10.1016/j.ces.2007.12.003). *Chemical Engineering Science, 63*(6), 1449–1459. DOI 10.1016/j.ces.2007.12.003
+
+Nitrate is reduced to nitrite, then nitrite is reduced to nitrogen gas. When the first reaction outpaces the second, nitrite accumulates. Ni and Yu (2008) modelled both steps and distinguished direct use of external carbon from storage and later use.
+
+**Can we reproduce the authors’ simulations by filling in missing initial states while keeping the published parameters fixed?** SIMPO closely matches all three curves in Figure 8. Figures 6 and 9 depend on additional assumptions. The four solid curves in Figure 7 cannot all be reconciled under the same published reaction conditions.
+
+| Figure | Result | What determines the result? |
+| --- | --- | --- |
+| [6 · Municipal wastewater](#fig6) | Conditional match | The nitrogen intercepts are visible. The initial split between carbon pools is uncertain. |
+| [7 · Two-step model](#fig7) | Partial match | The two panels imply incompatible electron equivalents for carbon oxidation and nitrogen reduction. |
+| [7 · Classic ASM3](#fig7-asm3) | No simultaneous match | Fitting biomass to acetate leaves PHB and oxidized nitrogen too high. |
+| [8 · Limited carbon](#fig8) | Close match | With the published simulation intercepts, estimating initial active biomass suffices. |
+| [9 · Cumulative nitrogen gas](#fig9) | Conditional approximation | The curves depend on liquid volume, gas recovery and how active biomass is assigned to the two doses. |
+
+[Paper summary and BioModel](/resource/10.1016/j.ces.2007.12.003) · [Associated DataSets and Projects](/resource/Catalog?doi=10.1016%2Fj.ces.2007.12.003)
+
+[Public Dash projects and rerun instructions](#replay) · [Summary and analysis](#summary) · [Why the simulations differ](#reproduction-gaps) · [Time series CSV](/files/ni-yu-2008/curves.csv) · [Initial states and errors CSV](/files/ni-yu-2008/metrics.csv)
+
+## What do the plots compare? {#comparison}
+
+Our main references are the **solid AQUASIM two-step model curves** on pp. 1457–1458. We use panel A of Figures 6 and 8 and both panels of Figures 7 and 9. We score the **dashed classic ASM3 curves** in Figure 7 separately. All comparisons exclude experimental markers and sensitivity analysis. The two panels of Figure 7 share one tank. Figure 9 uses two doses. The five conditions, the ASM3 comparison and the two shared-biomass runs give eight SIMPO projects.
+
+We read vector paths from the PDF, calibrated each axis and linearly interpolated each polyline at **401 equally spaced times** within the common time span of each experiment. The root mean square error (RMSE) compares the SIMPO output and published curve at those times in the units of the vertical axis. Line width and the number of original vertices limit the precision of this comparison.
+
+Each panel shows the full-run **Nash–Sutcliffe efficiency (NSE)** for that target from the public SIMPO report. Values closer to 1 indicate closer agreement. A negative value means the mean of the published curve gives a smaller sum of squared errors. Select shared biomass in Figure 9 to compare both scores. A dash marks the independent LSODA run in Figure 7, which has no SIMPO report.
+
+Move the pointer over a plot or adjust its time slider to compare values. **A close fit establishes that a set of initial states can explain the plotted curves.** Other starting conditions may also fit. Since we estimated missing inputs over the full reference trajectories, this exercise provides no independent test against experimental observations.
+
+## Figure 6 · Can nitrogen curves identify the carbon pools? {#fig6}
+
+[Çokgör et al.](https://doi.org/10.1016/S0043-1354(97)00209-1) used municipal wastewater in the 1 L D15 batch assay. The published lines start at 177.41 mg N/L of nitrate and 178.51 mg N/L of total oxidized nitrogen. Their difference gives approximately **1.10 mg N/L of initial nitrite**.
+
+<CurveComparison figure="6" />
+
+**All three trajectories can be reconstructed, but the initial carbon split remains uncertain.** We adopted the D15 nitrate uptake assay's readily biodegradable COD of 50 mg/L, assumed that concentration persisted after inoculation and set initial storage to zero. The joint fit gave about 709.2 mg COD/L of active denitrifiers (`X_HD`) and 10.1 mg COD/L of slowly biodegradable substrate (`X_S`). RMSE ranged from 0.033 to 0.036 mg N/L.
+
+NOₓ–N is the sum of nitrate and nitrite nitrogen. The corrected series is NO₃–N + 0.6 × NO₂–N. It follows from the other two series, so we used it only as a consistency check to avoid double weighting. Recovering the original conditions would require the actual COD fractions and storage concentration after mixing.
+
+## Figure 7 · Why does nitrate diverge when acetate is close? {#fig7}
+
+[Beun et al.](https://pubmed.ncbi.nlm.nih.gov/10797235/) ran a 2 L anoxic sequencing batch reactor on a 4 h cycle. [Chapter 3 of the experimental record](https://repository.tudelft.nl/file/File_91afa27e-3942-4422-99a5-c36f9e91b504#page=46) places the end of feeding at minute 13. We start at the first plotted point, **0.2214 h** into the cycle. The SIMPO clock starts at zero there. The plots below restore cycle time.
+
+We approximate the full window with a closed, well-mixed tank of constant volume. Sludge wasting at minutes 208–210 and subsequent settling overlap the last 12 minutes of the plotted window, which ends at minute 220.3. We did not simulate these stages separately. The electron balance below covers minutes 13.3–20.0, well before either event.
+
+| Quantity | Published intercept | Conversion to the model state |
+| --- | ---: | --- |
+| 7A Acetate | 5.082 mmol C/L | 32 mg COD per mmol C in `S_S` |
+| 7A Polyhydroxybutyrate (PHB) | 4.377 mmol C/L | 36 mg COD per mmol C in `X_STO` |
+| 7B Nitrate | 3.400 mmol/L | 14 mg N per mmol in `S_NO3` |
+| 7B Nitrite | 0.450 mmol/L | 14 mg N per mmol in `S_NO2` |
+
+<CurveComparison figure="7" />
+
+Fitting the four series together gave an initial active biomass concentration of about **1,393 mg COD/L**. At cycle time 0.420 h the published nitrate concentration is 2.156 mmol/L and SIMPO gives 1.056 mmol/L, a gap of **1.100 mmol/L**. By 1.024 h the discrepancy has changed sign, with 0.270 mmol/L in the paper and 0.617 mmol/L in SIMPO.
+
+### An electron balance using only the published curves {#electron-balance}
+
+Part of the acetate becomes biomass or storage material. Oxidation of the remainder releases electrons that nitrate and nitrite accept under the model's anoxic conditions. Expressing both sides in mg COD/L lets us check the panels against each other. The following calculation uses **common vertices of the published curves at 0.2214 and 0.3328 h**, independently of our biomass estimate.
+
+| Check | Calculation |
+| --- | --- |
+| Net acetate loss | A drop of 3.0933 mmol C/L gives 3.0933 × 32 = **98.99 mg COD/L**. |
+| Minimum electron acceptor demand | The yields for storage and direct growth on acetate are 0.55 and 0.40. Even assigning all acetate to the higher yield requires 98.99 × (1 − 0.55) = **44.54 mg COD/L**. |
+| Electron acceptor use from nitrogen | Nitrate drops by 0.72375 mmol/L. Nitrite increases by 0.26510 mmol/L. Together the two steps account for 16 × 0.72375 + 24 × (0.72375 − 0.26510) = **22.59 mg COD/L**. |
+
+Reducing 1 mmol of nitrate to nitrite requires 16 mg COD equivalents. Reducing 1 mmol of nitrite to N₂ requires another 24 mg COD equivalents. The second term subtracts the nitrite that accumulated in the liquid.
+
+**The nitrogen curves account for about half the minimum demand.** Lowering biomass slows nitrate removal and also slows acetate consumption. Adjusting initial states alone cannot close this gap under the same closed reaction period, plotted units and Tables 1–4. The original AQUASIM files or output would help distinguish differences in operating conditions, model versions or plotting conversions.
+
+### Can classic ASM3 reproduce the dashed lines in Figure 7? {#fig7-asm3}
+
+**The three dashed lines still cannot be matched together.** [Section 6.2 of the paper](https://doi.org/10.1016/j.ces.2007.12.003) includes a classic ASM3 comparison. We ran the public SIMPO model ASM3 (#2227 v4) with its 38 default parameters. We set the initial heterotrophic biomass `X_OHO` to 1,393.44 mg COD/L, the same active biomass concentration as in the two-step run. We assume sufficient ammonium and alkalinity, initially 100 mg N/L and 10 mol/m³. The dashed curves overlap from cycle hour 0.2214 to 3.9729. We use the same closed-batch approximation through the end of this interval.
+
+- **Figure 7A.** The acetate and PHB dashed lines start at 5.082 and 4.124 mmol C/L. The PHB intercept is lower than the 4.377 mmol C/L used for the two-step model.
+- **Figure 7B.** The authors call the only dashed nitrogen curve nitrate. Classic ASM3 combines nitrate and nitrite nitrogen in `S_NOx`. We use `S_NOx / 14` as a proxy, starting at the dashed intercept of 3.400 mmol/L without adding nitrite a second time. The model cannot give an independent nitrite trajectory.
+
+<CurveComparison figure="7_ASM3" />
+
+**At cycle hour 1, the paper shows complete acetate depletion. SIMPO still has residual acetate and gives higher PHB and oxidized nitrogen.** The table uses linear interpolation of each published line and SIMPO output at exactly 1 h. The cursor starts at the nearest output time, 0.9998 h, which slightly changes the last digit for acetate.
+
+| Quantity | Published ASM3 at 1 h | SIMPO ASM3 at 1 h | Full-run RMSE |
+| --- | ---: | ---: | ---: |
+| 7A Acetate (mmol C/L) | 0.000 | 0.994 | 0.382 |
+| 7A PHB (mmol C/L) | 5.266 | 6.678 | 1.474 |
+| 7B Published NO₃⁻ and SIMPO NOₓ proxy (mmol/L) | 1.197 | 2.503 | 1.206 |
+
+Select **biomass fitted to acetate alone** to see the independent LSODA calculation. Changing only the initial biomass to about **1,886.15 mg COD/L** reduces acetate RMSE to 0.004 mmol C/L. PHB RMSE increases to 1.522 mmol C/L, and the nitrogen proxy still has an RMSE of 1.075 mmol/L.
+
+To compare <a href={projectLinks['7_ASM3']}>NOₓ in classic ASM3</a> with <a href={projectLinks['7']}>nitrate in the two-step model</a> in Dash, use about 0.7786 h of elapsed time for cycle hour 1.
+
+<details>
+<summary>Why can biomass alone never reconcile acetate and PHB under these assumptions?</summary>
+
+Between cycle hours 0.2214 and 1, the acetate loss is about 162.61 mg COD/L. At the default anoxic storage yield of 0.80, this produces 130.09 mg COD/L of storage material. The dashed PHB curve gains only 41.12 mg COD/L. Matching both lines would therefore require **88.96 mg COD/L** of storage consumption in this interval.
+
+Let X denote active biomass and P stored material. The growth factor X × P / (K × X + P) cannot exceed P / K. Setting all other saturation factors to 1 gives an upper bound on hourly consumption of (0.6 × 2 / 0.54 + 0.1) × P / 24 for this project's anoxic growth rate, yield and storage respiration rate. With no other carbon supply, the largest possible P is the initial inventory plus all new storage, or 148.46 + 130.09 = 278.55 mg COD/L. Even sustaining that maximum throughout the interval would consume at most **20.99 mg COD/L**.
+
+This check uses Figure 7A alone and is independent of the NOₓ mapping in Figure 7B. It assumes the default parameters, a closed batch and PHB representing the entire storage pool. The paper does not list the full classic ASM3 parameter set, starting conditions or output conversions, so the authors' precise settings remain uncertain.
+
+</details>
+
+## Figure 8 · Which initial nitrite value should we use? {#fig8}
+
+[Oh and Silverstein](https://doi.org/10.1061/%28ASCE%290733-9372%281999%29125%3A3%28234%29) studied nitrite accumulation under acetate limitation. Ni and Yu report about 50 mg nitrate-N/L and a carbon-to-nitrogen mass ratio of 1 to 1. The initial nitrite marker is **7.41 mg N/L**, while the authors' simulation begins at **12.39 mg N/L**.
+
+<CurveComparison figure="8" />
+
+We used the simulation intercepts of 52.31 mg nitrate-N/L, 12.39 mg nitrite-N/L and 47.86 mg acetate-C/L. Reading acetate from the original right axis and multiplying by 64/24 gives 127.63 mg COD/L. With initial storage and slowly biodegradable substrate set to zero, the only fitted state was `X_HD`, about **802.5 mg COD/L**.
+
+After 60 min, nitrite reaches 26.11 mg N/L in the paper and 26.06 mg N/L in SIMPO. The respective RMSE values for nitrate, nitrite and acetate are 0.036 mg N/L, 0.032 mg N/L and 0.126 mg C/L. **Figure 8 provides the clearest check of the model implementation and unit conversions.**
+
+## Figure 9 · How much gas does each bottle produce? {#fig9}
+
+[Buys et al.](https://doi.org/10.2166/wst.2000.0252) used doses of 100 and 1,000 mg nitrate-N/L. A COD/N ratio of 3.5 gives 350 and 3,500 mg COD/L of acetate. The vertical axis reports **cumulative µmol of N₂ per bottle**. Converting the model’s `S_N2` nitrogen concentration to this amount requires the liquid volume and gas recovery conditions.
+
+<CurveComparison figure="9" />
+
+Select **shared biomass** to see what happens when both bottles start with the same active biomass concentration. The cursor tracks the same fraction of each experiment, covering 4 h in panel A and 12 h in panel B.
+
+The original study reports 60 or 110 mL bottles and about 10 mL of headspace. Both doses used roughly 1 g/L of volatile suspended solids (VSS). Converting that value to active biomass requires the active fraction. We could not establish the liquid volume for each dose. Under immediate, complete gas recovery, each µmol N₂ contains 0.028 mg N. **Cumulative N₂ (µmol) = increase in nitrogen concentration (mg N/L) × liquid volume (L) ÷ 0.028**.
+
+- **Exactly 50 mL.** With the nitrate dose as the sole nitrogen source for gas production, the maximum amounts are 178.6 and 1,785.7 µmol. The published curves end at about 195.9 and 1,802.8 µmol, above both limits. This combination of assumptions cannot reproduce the endpoints.
+- **100 mL.** Fitting a separate active biomass concentration for each bottle brings both trajectories closer. Requiring a common initial concentration increases both errors.
+
+| Dose | Fitted biomass (mg COD/L) | Separate RMSE (µmol N₂) | RMSE at a shared 964.1 mg COD/L (µmol N₂) |
+| --- | ---: | ---: | ---: |
+| 9A | 603.3 | 3.88 | 32.29 |
+| 9B | 1,150.0 | 32.27 | 173.66 |
+
+Even with separate estimates, panel B ends at 1,895.4 µmol, compared with 1,802.8 µmol in the paper. Biomass estimates may compensate for uncertain liquid volumes or gas partitioning. They give insufficient evidence that the actual inocula differed by nearly a factor of two. The liquid volume, active fraction of the inoculum and pressure-to-gas conversion for each bottle would resolve these uncertainties.
+
+## How to run these cases in SIMPO {#replay}
+
+The links open saved simulation results in public Dash projects. You can view them without signing in. For Figure 7, the links open nitrate in the two-step model and the NOₓ proxy in classic ASM3. For Figure 9, compare dose-specific and shared biomass estimates across the two columns.
+
+| Figure | Two-step model | Comparison project | Reference DataSets |
+| --- | --- | --- | --- |
+| 6 | <a href={projectLinks['6']}>Municipal wastewater · nitrate</a> | — | <a href={dataSetLinks['6']}>Reference curves</a> |
+| 7 | <a href={projectLinks['7']}>Two-step model · solid lines</a> | <a href={projectLinks['7_ASM3']}>Classic ASM3 · dashed lines</a> | <a href={dataSetLinks['7']}>Two-step</a> · <a href={dataSetLinks['7_ASM3']}>ASM3</a> |
+| 8 | <a href={projectLinks['8']}>Limited carbon · nitrite</a> | — | <a href={dataSetLinks['8']}>Reference curves</a> |
+| 9A | <a href={projectLinks['9A']}>Low dose · separate estimate</a> | <a href={projectLinks['9A_shared']}>Low dose · shared biomass</a> | <a href={dataSetLinks['9A']}>Shared DataSet</a> |
+| 9B | <a href={projectLinks['9B']}>High dose · separate estimate</a> | <a href={projectLinks['9B_shared']}>High dose · shared biomass</a> | <a href={dataSetLinks['9B']}>Shared DataSet</a> |
+
+**The “Measured” legend in Dash refers to the authors’ simulations in this case.** Each DataSet stores the digitized reference values in `Measured`. The predicted values come from `Batch.Predicted` in SIMPO. Select another target under `Batch` to inspect the other curves in that project.
+
+1. Sign in to Dash, open a project above and [clone it to your personal library](../Tutorials/Project/Create.mdx). Choose a name available in all three lists of projects, models and datasets. The copy includes the model, dataset, solver settings and saved results.
+2. Open the copy in your personal projects and check the initial states and parameters in `Variable.Value`. All runs assume one constant-volume tank at 20 °C with no aeration or flow. Keep the explicit inlet and outlet flow `Q_closed` in classic ASM3 at **0 m³/d**.
+3. Run **dynamic simulation (SIM)** with Forward Euler, **0.01%** relative step tolerance, **100%** output resolution and no concentration constraints. The optional acetate-only fit in Figure 7 uses LSODA. To test that estimate in SIMPO, set initial `X_OHO` in your ASM3 copy to 1,886.15 mg COD/L and run again.
+4. Compare the output with the [time series CSV](/files/ni-yu-2008/curves.csv). Dash shows elapsed hours. Multiply by 60 for minutes in Figures 6 and 8. Add **0.2213977 h** for cycle time in Figure 7. Figure 9 already uses elapsed hours.
+
+### Parameters and assumptions {#parameters}
+
+The seven two-step projects use [public model #914 v4](https://dash.simpowater.com/dashboard/biomodels/public/name/10.1016-j.ces.2007.12.003/id/914/did/910) with the eight active components and nine processes of Tables 1–2. An unused column stays at zero. The following values apply only to the two-step model. We fixed the five parameters below to Table 4 and retained the other values from Table 3. The first four columns of parameters use h⁻¹. The last uses mg COD/L. The growth rate on stored material in Figure 8 is **1.57 h⁻¹** as printed.
+
+| Figure | `k_STO_D` | `mu_HD_STO` | `mu_HD_S` | `b_HD` | `K_S` |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 6 | 0.086 | 0.032 | 0.021 | 0.018 | 99.85 |
+| 7 | 0.27 | 0.14 | 0.010 | 0.0025 | 1.74 |
+| 8 | 0.069 | 1.57 | 0.011 | 0.023 | 4.91 |
+| 9A, 9B | 0.083 | 0.029 | 0.022 | 0.0042 | 6.47 |
+
+- **Units and stoichiometry.** Table 3 prints g COD/m³ for the nitrogen half-saturation constants. Consistent with the nitrogen terms in Table 2, the public model uses 0.5 g N/m³ for both `K_NO3` and `K_NO2`. Electron equivalents are 16/14 and 24/14, printed as 1.14 and 1.71. Tables 1 and 3 assign 20% of endogenous decay to inert material.
+- **Initial states.** We used SciPy least squares with LSODA to estimate missing initial states, then ran SIMPO independently with those values. We normalized residuals by each reference series' range. Search bounds for `X_HD` were 1–1,100, 1–6,000, 1–2,130 and 1–1,420 mg COD/L for Figures 6 through 9. Figure 6 used 0–475 mg COD/L for `X_S`. These were numerical search limits. Unless specified above, we set initial slowly biodegradable substrate and storage to zero and tracked N₂ and inert material as changes from a zero baseline.
+- **Numerical checks.** Nitrogen and theoretical oxygen demand (ThOD) balances closed in all eight SIM runs. For two-step nitrate in Figure 7B, the largest difference between SIMPO and LSODA was approximately 0.0000064 mmol/L, far smaller than the discrepancy with the paper. [Download all errors and solver comparisons](/files/ni-yu-2008/metrics.csv)
+
+<details>
+<summary>How should I interpret the balance messages in Figures 7 and 9?</summary>
+
+For the two-step run in Figure 7, cubic spline integration over the 401 output times gave a cumulative residual of about −1.95 × 10⁻⁶ mol C for the derived target `PHB_C`. The relative difference of 0.123% slightly exceeded the 0.1% tolerance. The absolute residual for the underlying `X_STO` component was within tolerance in kg COD. This calculation is independent of the electron balance read directly from the two published panels.
+
+In Figure 9, the current balance module cannot evaluate `GasN2` in µmol N₂ per bottle as a concentration target and reports `incomplete`. The model's nitrogen balance covers nitrate, nitrite and N₂. Internal closure cannot establish complete recovery of gas from the bottle.
+
+</details>
+
+## Summary and analysis {#summary}
+
+**Both [Figure 6](#fig6) and [Figure 8](#fig8) agree closely with the published curves. Figure 8 provides the stronger check of the model.** In Figure 6, two of the nitrogen curves determine the third, and the carbon split after inoculation remains uncertain. Figure 8 uses an initial nitrite concentration of 12.39 mg N/L from the published simulation. The first experimental point was 7.41 mg N/L. Starting from the simulated concentrations, fitting one biomass concentration reproduces acetate consumption, nitrate removal and nitrite accumulation together.
+
+To compare different units, we divided each full-curve RMSE by the range of the published simulation over the 401 comparison times. The table shows the **largest ratio in each group**. In Figure 7, the two-step model uses the solid reference lines and classic ASM3 uses the dashed lines. Figure 9 uses separate biomass estimates for the two bottles.
+
+**Target NSE** refers to the curve shown in each row. **Weighted NSE** uses the weights assigned to all targets in that SIMPO project. Each Figure 9 project has just one gas curve, so its two scores are identical. We assess NSE alongside the absolute errors, their timing and the assumptions about initial states, without a fixed cutoff.
+
+| Case | Weighted NSE | Variable | Full-curve RMSE | RMSE / range | Target NSE |
+| --- | ---: | --- | ---: | ---: | ---: |
+| [Figure 6](#fig6) | 0.99999 | Total oxidized nitrogen | 0.034 mg N/L | 0.12% | 0.99998 |
+| [Figure 7 · Two-step](#fig7) | 0.90903 | Nitrite | 0.100 mmol/L | 9.12% | 0.81132 |
+| [Figure 7 · Classic ASM3](#fig7-asm3) | -14.28155 | PHB | 1.474 mmol C/L | 128.54% | -41.93824 |
+| [Figure 8](#fig8) | 0.99995 | Acetate carbon | 0.126 mg C/L | 0.27% | 0.99992 |
+| [Figure 9A](#fig9) | 0.99628 | Cumulative N₂ | 3.88 µmol N₂ | 1.98% | 0.99628 |
+| [Figure 9B](#fig9) | 0.99689 | Cumulative N₂ | 32.27 µmol N₂ | 1.79% | 0.99689 |
+
+### Why the simulations differ {#reproduction-gaps}
+
+The table compares **SIMPO with the authors’ simulations**. Figure 7 uses cycle time. Figure 9 shows the runs with the same initial biomass in both bottles. Select a figure to review the curves or an individual NSE to open the corresponding public SIMPO result.
+
+<div className={styles.gaps}>
+
+| Figure and target | Target NSE | Difference from the paper | Explanation and evidence |
+| --- | ---: | --- | --- |
+| [Figure 7B · Two-step](#fig7)<br/>Nitrate | <Nse project="7" target="Nitrate"/> | 1.100 mmol/L lower at cycle hour 0.420. | In a closed batch, the [early electron balance](#electron-balance) shows that the published nitrogen curves account for only 51% of the minimum electron acceptor demand. Matching acetate uptake requires more nitrate reduction. |
+| [Figure 7B · Two-step](#fig7)<br/>Nitrite | <Nse project="7" target="Nitrite"/> | 0.374 mmol/L higher at cycle hour 0.420. | A closed-batch nitrogen balance indicates that the first step produced 1.100 mmol/L more nitrite than in the paper. The second consumed 0.726 mmol/L more. The difference accumulated in the tank. |
+| [Figure 7A · Classic ASM3](#fig7-asm3)<br/>Acetate | <Nse project="7_ASM3" target="Acetate_C"/> | At cycle hour 1, SIMPO still has 0.994 mmol C/L after the published curve reaches zero. | Acetate uptake is too slow with the initial biomass from the two-step run. Fitting biomass to acetate alone with LSODA gives 1,886 mg COD/L and reduces RMSE from 0.382 to 0.004 mmol C/L. |
+| [Figure 7A · Classic ASM3](#fig7-asm3)<br/>PHB | <Nse project="7_ASM3" target="PHB_C"/> | 1.412 mmol C/L higher at cycle hour 1. | If PHB represents all storage, matching both carbon curves requires consuming 88.96 mg COD/L of storage by this time. The default parameters allow at most 20.99 mg COD/L. |
+| [Figure 7B · Classic ASM3](#fig7-asm3)<br/>NOₓ proxy | <Nse project="7_ASM3" target="NOx_proxy"/> | At cycle hour 1, the paper gives 1.197 mmol/L and SIMPO gives 2.503 mmol/L. | The paper labels the curve nitrate. ASM3 pools nitrate and nitrite as NOₓ, so it cannot resolve nitrate separately or establish how much of the gap is due to nitrite. |
+| [Figure 9A · Shared biomass](#fig9)<br/>Cumulative N₂ | <Nse project="9A_shared" target="GasN2"/> | 61.0 µmol N₂ higher at 1.56 h. | The shared biomass of 964.1 mg COD/L exceeds the low-dose estimate of 603.3 mg COD/L, so gas accumulates too quickly. Fitting this bottle separately reduces RMSE from 32.29 to 3.88 µmol N₂. |
+| [Figure 9B · Shared biomass](#fig9)<br/>Cumulative N₂ | <Nse project="9B_shared" target="GasN2"/> | 285.9 µmol N₂ lower at 9.99 h. | The shared biomass of 964.1 mg COD/L falls below the high-dose estimate of 1,150.0 mg COD/L, so gas accumulates too slowly. Fitting this bottle separately reduces RMSE from 173.66 to 32.27 µmol N₂. |
+
+</div>
+
+**Can a change in biomass resolve the Figure 7 discrepancies?** In the two-step model, reducing biomass slows both acetate uptake and nitrate reduction, leaving the electron imbalance in the published curves unresolved. In classic ASM3, fitting biomass to acetate alone increases PHB RMSE from 1.474 to 1.522 mmol C/L. Both values exceed the full range of the dashed curve, 1.147 mmol C/L.
+
+Both checks assume a closed batch over the selected interval. The authors’ **AQUASIM files, parameter values, flow schedules and output conversions** would help distinguish differences in operating conditions, parameter settings and plotting conventions. The evidence does not identify a fault in the original model or solver.
+
+**Did the two bottles in Figure 9 really have different active biomass concentrations?** Assuming 100 mL of liquid and complete gas recovery, separate biomass estimates reduce RMSE by 88.0% in 9A and 81.4% in 9B. NSE rises to <Nse project="9A" target="GasN2"/> and <Nse project="9B" target="GasN2"/>, respectively. The 9B endpoint still exceeds the published value by 92.6 µmol N₂ (5.1%). Biomass estimates can absorb part of the conversion error. Actual liquid volumes, active fractions of the inocula and gas recovery records would help establish how much the active biomass differed between bottles.
+
+In the [TDDA case study by Deng et al. (2021)](./Deng2021.mdx#summary), fitting each batch separately improves the overall score while increasing errors in both N₂ pathways. Both cases show why it helps to examine several variables over the full reaction period.

@@ -9,7 +9,7 @@ import inputDemo from '@site/static/img/tutorials/project/dynamic-inputs-zh.gif'
 
 <PreviewFragment />
 
-在**计算 → 控制台**选择**动态**或**稳态后动态**，再设置动态阶段在相邻输入时刻之间的取值方法。
+在**计算 → 控制台**选择**动态**或**稳态后动态**，再设置相邻记录时刻之间的取值方法。对于**流量（Flow）**和**进水（Inflow）**，SIMPO 会[先按项目 Value 对齐输入序列](../Edit/Detail/Variables.mdx#time-series)，再插值。对于**环境（Environment）**水温，则直接用 DataSet 中的有效读数插值。
 
 <img className={styles.demo} src={inputDemo} width={1488} height={930} loading="lazy" alt="在控制台将动态输入插值方法设为线性" />
 
@@ -37,7 +37,7 @@ Dashboard 将此参数与 `steady_state_input_average_method` 分开设置：
 
 - `Dynamic` 只使用 `dynamic_input_interpolation_method`，不使用稳态输入平均方法。
 - `Steady-State` 使用 `steady_state_input_average_method` 汇总输入序列，不使用动态插值方法。
-- `Steady-State Dynamic` 先用稳态平均方法初始化，再在恢复原始时序后使用动态插值方法。
+- `Steady-State Dynamic` 在稳态阶段对已按项目基准对齐的流量和进水序列求平均，动态阶段对这些序列插值。
 
 动态插值方法为 `previous` 和 `linear`。稳态输入平均方法为 `previous`、`linear`
 和 `arithmetic`；具体公式及 Inflow 的流量加权规则见[稳态输入与收敛](./SteadyState.mdx)。API 字段名称为

@@ -243,6 +243,8 @@ help remains authoritative:
   `LHS` remains accepted for historical calculations);
 - `GA`, `RFGA`, `SCEUA`: parameter estimation. `SCEUA` is the SCE-UA
   (Shuffled Complex Evolution) engine.
+- `NSGA2` and `EPS_NSGA2` optimize a single fixed decision vector per
+  candidate. `NSGA2_ROLLING` and `EPS_NSGA2_ROLLING` replan SetPoints.
 
 Do not invent tuning values. Preserve CLI defaults unless the user's scientific
 goal supplies a reason to change them. Match engine-specific flags to the
@@ -250,19 +252,90 @@ selected family; for example, OAT intensity for OAT, sample count for UNC/LHS,
 population/generation options for GA or RFGA, and Complex/Shuffle options for
 SCEUA.
 
+### NSGA-II and rolling control
+
+These are Estimation engines in Dash. First check the
+[Project objectives, optional constraints and decision rows](dataset-and-project.md#project-optimization).
+Keep previously saved settings when reproducing a run. Start only the requested
+calculation. A comparison needs compatible saved runs or separate authorization
+for missing ones. Rolling control does not require a fixed or static rerun.
+
+| `--engine` | Saved engine | Execution mode |
+| --- | --- | --- |
+| `NSGA2` | `Optimization` | `dynamic` or `steady_state_then_dynamic` |
+| `EPS_NSGA2` | `EpsilonOptimization` | `dynamic` or `steady_state_then_dynamic` |
+| `NSGA2_ROLLING` | `RollingOptimization` | `dynamic` |
+| `EPS_NSGA2_ROLLING` | `EpsilonRollingOptimization` | `dynamic` |
+
+Static optimization uses the same decision values throughout each simulation.
+All four engines need a dynamic output window, including when optimizing an
+endpoint with `Last`. Examples of separate runs on a configured Project follow.
+
+```text
+simpo calculate PROJECT_ID --engine NSGA2 --execution-mode dynamic --initialization-method LHS --random-seed 101
+simpo calculate PROJECT_ID --engine EPS_NSGA2_ROLLING --execution-mode dynamic --control-interval-minutes 15 --prediction-steps 96 --move-blocks 5
+```
+
+- `--nsga2-population-size` defaults to 40 (4–512), `--nsga2-generations` to
+  20 (at least 1, including initialization). Their product is the search
+  budget, at most 1,000,000 per search. Rolling repeats the search at every
+  control interval. Estimate the work before starting. At 15 minutes this
+  means 96 searches per day, each with up to 800 candidate evaluations at
+  these defaults, plus execution and any fallback forecasts. `--threads`
+  controls parallel candidate work. Intervals depend on previous execution.
+- The initialization methods below apply. `--random-seed N` (1–4294967295)
+  fixes sampling and evolution together. Omit it for an automatic seed
+  unless using the fixed initialization options. Record the effective seed.
+- Only the two ε engines use `--nsga2-epsilon`. Omit it to estimate each
+  objective's resolution from the initial population or repeat it once per
+  objective, in Project order, with a positive finite width in the objective's
+  units. Exclude constraints. Recheck this list after edits to the objectives.
+- `--inject-initial-value` replaces the first sampled candidate. Static defaults
+  to off and uses `InitialValue` with `Value` as fallback when enabled. Rolling
+  defaults to on and tests holding the current SetPoints through every block
+  at every search, starting with Project `Value` and then the previously
+  executed vector. Use `--no-inject-initial-value` to override.
+
+For rolling control use only evaluated `SetPoint` rows. The controller tracks
+each target and determines its manipulated output. New runs use the following
+defaults unless explicitly overridden.
+
+- `--control-interval-minutes 15 --prediction-steps 96` looks ahead 24 hours,
+  clipped at the DataSet end. Execute only the first 15 minutes and replan
+  from the resulting state, even with one block.
+- `--move-blocks` sets the number of independently chosen SetPoint vectors
+  over the horizon, from 1 to the prediction step count. The default is
+  `min(5, prediction steps)`. Steps are split evenly with surplus steps first,
+  giving `20,19,19,19,19` for 96 steps. For custom lengths, e.g.
+  `--move-block-steps 1,3,12,32,48`, supply positive integers summing to the
+  forecast length. The list sets the block count if omitted and must match it
+  if supplied.
+- `--rolling-warm-start` defaults on for two or more blocks and requires at
+  least two. It offers the previous feasible plan shifted by one interval
+  as another starting candidate when available. This is independent of
+  injection. Use `--no-rolling-warm-start` to disable.
+- `--rolling-move-penalty` defaults to 0. A positive weight penalizes the
+  first normalized SetPoint change in scoring, leaving reported objective
+  values and constraints intact. `--rolling-fallback hold` keeps current
+  SetPoints if no plan is feasible. `non_worsening` allows a recovery move
+  only with lower total predicted violation and no individual increase
+  compared with holding. Report recovery separately from feasible choices.
+
 ### SCE-UA and shared initialization
 
 Use the public engine code `SCEUA` with `simpo calculate`. The initial
-population options are shared with `UNC`, legacy `LHS`, `GA`, and `RFGA`; they
+population options are shared with `UNC`, legacy `LHS`, `GA`, `RFGA` and all four NSGA-II engines. They
 support `LHS`, `scrambled_sobol`, `sobol`, and `uniform` through
 `--initialization-method`. Enable
 `--fixed-initialization-seed --initialization-seed N` to reproduce LHS,
 scrambled Sobol, or uniform initialization. Unscrambled `sobol` is deterministic
-and does not use a seed. The seed range is `1` through `4294967295`.
+and does not use a seed for sampling. Estimation engines also use the fixed
+seed for evolution. The seed range is `1` through `4294967295`.
 
-`--inject-initial-value` is shared by GA, RFGA, and SCEUA. When enabled, the
-current `Solution.Variable.InitialValue` values are inserted into the initial
-population; it does not replace the remaining generated points.
+For GA, RFGA and SCEUA, `--inject-initial-value` uses the current
+`Solution.Variable.InitialValue` values, falling back to `Value` when empty.
+The remaining generated points are preserved. GA with multiple engines
+injects once in the first engine.
 
 The total SCE-UA population is:
 
@@ -352,7 +425,7 @@ After the calculation has completed, use the bounded result reader:
 
 ```text
 simpo get-calculation-result PROJECT_ID [--engine ENGINE] [--report] [--section NAME] \
-  [--offset N] [--limit N] [--output result.json]
+  [--offset N] [--limit N] [--snapshot-id ID] [--output result.json]
 ```
 
 Navigate before retrieving values:
@@ -366,6 +439,16 @@ Navigate before retrieving values:
    `S_NH` series.
 4. Walk `offset` while `hasNext` is true. Reduce `--limit` or select a deeper
    section if the server reports that a page exceeds its response-size limit.
+   Pass the returned `snapshot_id` via `--snapshot-id ID` on subsequent pages
+   of the same saved output. Track report and result reads separately. On a
+   snapshot conflict discard mixed pages and restart the read at offset 0.
+
+For static NSGA-II read `pareto.solutions` with `pareto.objectives`,
+`pareto.variables` and `pareto.constraints` in their saved order. For rolling
+control read `rolling.realized.objectives` and `rolling.realized.constraints`
+for full-run outcomes and `rolling.decisions` for interval details. Read the
+matching engine's `--report` directory for run settings and available summaries.
+Use the `calculation-result-analysis` Skill for interpretation.
 
 The endpoint returns JSON metadata (`kind`, `mode`, `total`, `offset`, `limit`,
 and `hasNext`) and the current page in `data`. Use `--output` for large pages

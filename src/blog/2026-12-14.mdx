@@ -1,0 +1,67 @@
+---
+slug: SIMPO-blog-2026-12-14
+title: "SIMPO 1.9.0 Released: Multi-objective Optimization with NSGA-II"
+tags: [SIMPO]
+---
+
+:::info
+**SIMPO**, initiated by Professor Jiang Feng's team at the School of Environmental Science and Engineering, Sun Yat-sen University, is a platform for code-free modelling and sharing of wastewater treatment processes. See the [SIMPO 1.9.0 changelog](/changelog/SIMPO%20Client/2026#2026-12-14).
+:::
+
+In the [BSM1 dry-weather cases](/docs/CaseStudy/BSM1/Assessment#first-assessment) from our last release, switching from open-loop to closed-loop control reduced the average daily effluent pollution load by **8.48%** over days 7–14. With the same influent, aeration used an extra **356.96 kWh** per day.
+
+Could a different dissolved oxygen setpoint in Tank5 save electricity without increasing the effluent pollution load?
+
+**SIMPO 1.9.0** adds **NSGA-II** (Non-dominated Sorting Genetic Algorithm II) and **ε-NSGA-II** to **Estimation**. You can now set separate objectives for effluent pollution load and aeration energy and compare multiple setpoints in a single run.
+
+## Optimize effluent quality and aeration energy with NSGA-II
+
+Open [case 04, dry weather with feedback](/docs/CaseStudy/BSM1/Setup#closed-loop). The first controller adjusts internal recirculation and the second adjusts aeration in Tank5. Leave the first controller's setpoint unchanged and vary only the dissolved oxygen setpoint of the second controller. Its original value is **2 g O₂/m³**.
+
+![The two controllers in case 04. BSM1_KLa5 in the second row adjusts aeration using the dissolved oxygen reading in Tank5.](/img/bsm1/dry-closed-controllers-en.png)
+
+1. Clone case 04 to your drafts. Open **Detail → Solution → SetPoint**, enable **Evaluation** for `BSM1_KLa5` and set the dissolved oxygen range to **1.5–3.0 g O₂/m³**.
+2. Open **Multi-objective optimization** and add two objectives using the existing Assessment metrics **EQ** (effluent pollution load) and **AE** (aeration energy). Select **Minimize** for both and keep the assessment period at **days 7–14**.
+3. Click **Apply**, then **Parse**. Go to **Calculation → Console → Estimation**, select **NSGA-II** and **Static optimization**, and keep the case's original **Dynamic** mode.
+4. Set the population size to 24 and the number of generations to 6. To reproduce the plot below, select **LHS** sampling, enable **Inject Initial Value**, fix the random seed at 17 and set the step tolerance to 5%. Start the run.
+
+With **Static optimization**, each candidate uses one dissolved oxygen setpoint for all 14 days. Influent conditions still change over time, and the controller adjusts aeration in response to the oxygen readings.
+
+## Read the trade-off plot
+
+When the run finishes, open **Calculation → Estimation** to see the NSGA-II report and chart.
+
+Open the first dropdown above the chart on the right, labelled **Optimum** in the screenshot. Select **Objective trade-off** just below **Variable**. This option requires at least two objectives and one feasible solution.
+
+![The Optimum menu above the chart with Objective trade-off highlighted in grey.](/img/blog/2026-12-14/tradeoff-menu-en.png)
+
+Set **X** to EQ and **Y** to AE. Each point represents a candidate. Points farther left have lower effluent pollution loads. Points lower down use less electricity for aeration.
+
+We ran case 04 with these settings. The plot shows the **24 non-dominated solutions** that **NSGA-II** found among the feasible candidates in the final generation. Reading from left to right, aeration energy falls as the effluent pollution load rises.
+
+![The EQ–AE trade-off in case 04. The 24 points slope down from left to right. The orange point marks candidate 133.](/img/blog/2026-12-14/eq-ae-en.png)
+
+Click a point to select the corresponding candidate under **Pareto solutions** in the report on the left. Click the **Result tables** icon at the bottom of the report and look under **Decision variable values** for its dissolved oxygen setpoint.
+
+Take **candidate 133**, the orange point. Lowering the dissolved oxygen setpoint from **2** to about **1.9704 g O₂/m³** reduced AE from 3698.35 to **3692.36 kWh/d**, saving about **5.99 kWh** per day. EQ rose from 6123.11 to **6124.66 kg pollution units/d**, an increase of about **1.55 kg pollution units** per day.
+
+Could we save electricity without increasing the effluent pollution load? None of the 24 candidates in this run met both conditions.
+
+## How ε-NSGA-II selects representative solutions
+
+If two candidates differ by only a few kilowatt-hours a day, do you need to keep both?
+
+To compare the two algorithms, export the NSGA-II results before running ε-NSGA-II. Each project keeps only the most recently saved Estimation result.
+
+With **ε-NSGA-II**, you can let SIMPO estimate the resolution of each objective or set it yourself. For example, an ε of **10 kWh/d** divides AE into bands of 10 kWh/d. The bands for EQ use their own resolution. Together they form a grid. The **ε archive** keeps one representative solution per non-dominated grid cell across the entire search.
+
+## Case studies on the home page
+
+The new [Case studies](/docs/category/case-study) section links to the [BSM1 benchmark](/docs/CaseStudy/BSM1#projects) and reproductions of published studies. In the [Xu et al. (2016) case](/docs/CaseStudy/Xu2016#fig5a), you can compare SIMPO curves with the published results to see when nitrite starts to accumulate.
+
+## Other improvements and fixes
+
+- SimpoHome and SimpoDash now support **dark mode**.
+- We improved the font and formatting of rate expressions in `BioModel.Matrix.Rate`.
+- If a cache error prevents a BioModel, DataSet, or Project from being saved, SIMPO rebuilds the affected cache from the original database tables and retries the save once.
+- We fixed an error when deleting a BioModel, DataSet, or Project from its list page.

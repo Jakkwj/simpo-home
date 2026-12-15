@@ -53,6 +53,11 @@
   color: #303846;
 }
 
+[data-theme='dark'] .feature {
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-font-color-base);
+}
+
 .feature:last-child {
   margin-bottom: 0;
 }

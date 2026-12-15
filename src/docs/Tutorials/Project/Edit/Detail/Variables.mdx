@@ -5,30 +5,47 @@ title: Solution variables
 import styles from '@site/src/components/Tutorials/Guide.module.css'
 import variablesDemo from '@site/static/img/tutorials/project/variables-en.gif'
 
-In **Detail → Solution**, use the tabs above the table to choose a variable type. The tabs appear for types present in the project.
+## Which value does this project use? {#value}
 
-| Tab | What the rows represent |
+:::warning[Check the project's Value column before running a calculation]
+**For a row in the project's variable table, the baseline simulation uses the Value saved in this Project (`Solution.Variable.Value`).** When the Solution is created, BioModel parameter defaults and DataSet inputs supply starting values for the corresponding rows. To change what this project uses, open **Project → Detail → Solution**, edit the row's **Value**, and click **Parse** to save.
+
+For example, if the BioModel's **DefaultValue** for `mu_H` is 6 d⁻¹ and the project's saved **Value** is 5.5 d⁻¹, the baseline simulation uses **5.5 d⁻¹**. If you later edit the linked model or data set, existing variable rows that still match keep their saved project **Value**.
+:::
+
+Use the tabs above the Solution's variable table to choose a type. The same component can occur in several rows. Check the tank or inlet, symbol and unit before editing.
+
+| Tab | What Value means in this project |
 | --- | --- |
-| **Parameter** | Kinetic or stoichiometric parameters from the BioModel. A value here applies to this project. |
-| **Component** | Initial concentrations of model components in a tank. Use the tank dropdown to narrow the list. |
-| **Inflow** | Baseline component concentrations of an inlet. Select the inlet to find its components. |
-| **Volume** | Tank volumes. Check the displayed volume unit before editing. |
-| **Flow** | Flow variables from the DataSet. The unit depends on the signal, including KLa where applicable. |
+| **Parameter** | The kinetic or stoichiometric parameter value used by this project, such as `mu_H`. |
+| **Component** | The starting concentration of a component in a particular tank. For example, to change the initial dissolved oxygen in T2, select T2 and edit **Value** for `S_O2`. |
+| **Inflow** | The baseline concentration of a component in a particular inlet. Select the inlet name before locating the component. |
+| **Volume** | The tank's starting volume in the unit shown for that row. |
+| **Flow** | The baseline for the named signal. Check the displayed unit for a water flow or KLa input. |
 
-## Change a baseline value {#value}
+### Check this project's Flow and Inflow offsets {#time-series}
 
-Select a type, find the row by name, and click its **Value** cell. Enter the new value and confirm the cell edit. Click **Parse** to validate and save the project. For example, in **Component** choose a tank and look up `S_O2` to change its starting concentration in that tank. Check the **Unit** beside the row. A measured time series and a starting concentration serve different purposes.
+:::warning[Changing a Flow or Inflow Value shifts the entire input series]
+Suppose `Qin` has no controller and the DataSet records **1000 → 1300 m³/d**. With **Flow → Value** set to **1200 m³/d** in the project, the offset is **Δ = 1200 − 1000 = +200 m³/d**. Adding 200 at every time gives **1200 → 1500 m³/d** for the run. If you change only the first DataSet record to 1100 and keep the project Value at 1200, Δ becomes +100 and the run uses **1200 → 1400 m³/d**.
+:::
 
-For a measured flow or a directly mapped inlet concentration, changing the baseline shifts the entire series. For example, if a flow starts at 1000 m³/d in the DataSet and you enter 1200 m³/d here, SIMPO adds 200 m³/d to each input value. Negative results are clipped to zero. See the [steady-state input example](../../Calculation/SteadyState.mdx#example-from-shift-to-steady-state-result).
+- **To use the recorded flow values**, find `Qin` under **Solution → Flow**, set **Value** to the first DataSet record, then click **Parse**. Matching values give a zero offset. To model a different baseline, enter the starting flow for that operating condition.
+- **To check an influent concentration**, select its inlet and component under **Solution → Inflow**. Apply the conversion coefficient to **Value** before comparing it with the first DataSet target record. For a composite target such as total COD, add the baseline contributions of all its components first. Any negative flow or component concentration after shifting is clipped to zero. [Worked influent and flow examples](../../../DataSet/Edit/Detail/Inputs.mdx#input-offset)
 
-The table also supports column filters and text search. If a variable is missing, clear the column conditions and check the type and tank or inlet filters. To change water temperature `T`, edit the linked [DataSet environment](../../../DataSet/Edit/Detail/Environment.mdx). Coefficients that use `T`, such as `theta_H`, remain ordinary BioModel parameters. See [water temperature in a rate](../../../BioModel/Edit/Detail/Processes.mdx#rate-temperature).
+The DataSet still supplies the tank observations used for comparison with predictions. If you enable a [concentration constraint](./ProcessControls.mdx#constraint), the constrained component follows the specified measurement series. [Steady-state input example](../../Calculation/SteadyState.mdx#example-from-shift-to-steady-state-result)
+
+Water temperature `T` is set in the linked [DataSet environment table](../../../DataSet/Edit/Detail/Environment.mdx). For a model parameter that governs temperature correction, such as `theta_H`, check **Value** in the project's Parameter tab. [Water temperature in a rate expression](../../../BioModel/Edit/Detail/Processes.mdx#rate-temperature)
+
+### Edit and save a variable
+
+Click the **Value** cell, enter the new value, confirm the edit, then click **Parse** to save. The recording changes the project's **Value** for `mu_H` to 5.5, then enables **Evaluation** for analysis tasks. A baseline Simulation uses the saved **Value** whether or not Evaluation is selected.
+
+<img className={styles.demo} src={variablesDemo} width={1488} height={930} loading="lazy" alt="Set the project's Value for mu_H to 5.5, enable Evaluation and check the variable bounds" />
 
 ## Select variables for analysis {#evaluation}
 
-- Enable **Evaluation** for the rows to include in sensitivity, uncertainty or estimation. To change several rows together, click **Select**, check the rows, then use the evaluation toggle in the toolbar.
-- Set **LowerBound** and **UpperBound** for sampled or estimated variables. Use the units shown and check that the proposed values are meaningful for that variable.
-- **InitialValue** supplies a candidate when the relevant estimation initialization option is enabled. **DecimalPoint** sets the precision used for chromosome encoding. **Value** is the project's baseline for a simulation.
+- To change a parameter or a tank's starting concentration for Simulation, edit **Value**. **InitialValue** supplies a candidate for Estimation when **Inject Initial Value** is enabled in the task settings. [Estimation setup](../../Calculation/Estimation.mdx#setup)
+- Enable **Evaluation** for the rows to include in an analysis. Sensitivity perturbs **Value**. Uncertainty and Estimation sample or search between **LowerBound** and **UpperBound**. Choose bounds in the unit shown for the variable. **DecimalPoint** sets the precision used for chromosome encoding.
+- To change several rows together, click **Select**, check the rows and use the evaluation toggle in the toolbar. If a variable is missing, clear the column filters or search text, then check the type and tank or inlet filter.
 
-<img className={styles.demo} src={variablesDemo} width={1488} height={930} loading="lazy" alt="Change the baseline value of mu_H to 5.5, enable Evaluation and inspect its bounds" />
-
-After saving, open the [calculation console](../../Calculation.mdx) and choose the task that uses those settings.
+After saving, open the [calculation console](../../Calculation.mdx) and select the task to run.

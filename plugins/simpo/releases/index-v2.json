@@ -75,6 +75,16 @@
           "sha256": "fd2fadf2d9c1a9ee41bbf7a000835f619351507bf285fb2b28d02f3bcf91a27a"
         }
       }
+    },
+    {
+      "version": "0.2.5",
+      "artifacts": {
+        "linux-amd64": {
+          "url": "https://gitee.com/Jakkwj/simpo-home/releases/download/package/SimpoCLI_0.2.5_amd64.deb",
+          "size": 27909024,
+          "sha256": "220bb58b022be8ec7a3a0c2e1d6f99f47faefb34b41a4d23b571ee66d02af9dd"
+        }
+      }
     }
   ],
   "client": [
@@ -249,6 +259,25 @@
           "url": "https://gitee.com/Jakkwj/simpo-home/releases/download/package/package.zip",
           "size": 42987836,
           "sha256": "9be63524adee4b91b3ccef64e8e7f4835c9153a2252659460fc6b1e5cdc5f182"
+        }
+      }
+    },
+    {
+      "version": "1.9.0",
+      "offline": false,
+      "artifacts": {
+        "linux-amd64": {
+          "url": "https://gitee.com/Jakkwj/simpo-home/releases/download/package/SimpoClient_1.9.0_amd64.deb",
+          "size": 41295840,
+          "sha256": "1094a69d053057c90cc2716b459340c363b966e6eee1cef5d479938b19ae9693"
+        }
+      },
+      "distribution": "split",
+      "packages": {
+        "linux-amd64": {
+          "url": "https://gitee.com/Jakkwj/simpo-home/releases/download/package/package.tar.xz",
+          "size": 13485980,
+          "sha256": "d22f671e068375199a2cf61065116032313c4f4573abcba2a78cf0added44d21"
         }
       }
     }

@@ -1,0 +1,21 @@
+a.link {
+  color: var(--ifm-link-color);
+  font-weight: 550;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+  text-decoration-thickness: 1px;
+  padding-block: .16rem;
+  margin-block: -.16rem;
+}
+.link span {
+  display: inline-block;
+  margin-inline-start: .18em;
+  font-weight: 650;
+  line-height: 1;
+}
+a.link:hover { text-decoration-thickness: 2px; }
+a.link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: .15rem;
+}

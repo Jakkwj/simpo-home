@@ -27,6 +27,10 @@
     "message": "资料库",
     "description": "Navbar item with label Resource"
   },
+  "item.label.Case": {
+    "message": "案例",
+    "description": "Navbar item with label Case"
+  },
   "item.label.Changelog": {
     "message": "更新日志",
     "description": "Navbar item with label Changelog"

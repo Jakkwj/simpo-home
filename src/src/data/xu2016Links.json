@@ -1,0 +1,16 @@
+{
+  "originalModel": "https://dash.simpowater.com/dashboard/biomodels/public/name/AD%20with%20sulphide/id/396/did/374",
+  "switchedModel": "https://dash.simpowater.com/dashboard/biomodels/public/name/AD%20with%20sulphide/id/395/did/374",
+  "originalData": "https://dash.simpowater.com/dashboard/datasets/public/name/AD%20with%20sulphide/id/497/did/476",
+  "switchedData": "https://dash.simpowater.com/dashboard/datasets/public/name/AD%20with%20sulphide/id/498/did/476",
+  "original": "https://dash.simpowater.com/dashboard/projects/public/name/AD%20with%20sulphide/id/454/did/415?result=estimation&figure=optimum&tank=Fig5&target=S_S0",
+  "switched": "https://dash.simpowater.com/dashboard/projects/public/name/AD%20with%20sulphide/id/437/did/415?result=simulation&tank=Fig5&target=S_S0",
+  "ga": "https://dash.simpowater.com/dashboard/projects/public/name/AD%20with%20sulphide/id/463/did/415?result=estimation&figure=optimum&tank=Fig5&target=S_NO2",
+  "lhs": "https://dash.simpowater.com/dashboard/projects/public/name/AD%20with%20sulphide/id/463/did/415?result=uncertainty&figure=optimum&tank=Fig5&target=S_NO2",
+  "sensitivity": "https://dash.simpowater.com/dashboard/projects/public/name/AD%20with%20sulphide/id/463/did/415?result=sensitivity&figure=rank",
+  "nitriteRank": "https://dash.simpowater.com/dashboard/projects/public/name/AD%20with%20sulphide/id/463/did/415?result=sensitivity&figure=rank&tank=Fig5&target=S_NO2",
+  "correlation": "https://dash.simpowater.com/dashboard/projects/public/name/AD%20with%20sulphide/id/463/did/415?result=sensitivity&figure=correlation",
+  "skeleton": "https://dash.simpowater.com/dashboard/projects/public/name/AD%20with%20sulphide/id/463/did/415?result=uncertainty&figure=skeleton&tank=Fig5",
+  "lhsV21": "https://dash.simpowater.com/dashboard/projects/public/name/AD%20with%20sulphide/id/1484/did/415?result=uncertainty&figure=optimum&tank=Fig5&target=S_NO2",
+  "gaV21": "https://dash.simpowater.com/dashboard/projects/public/name/AD%20with%20sulphide/id/1484/did/415?result=estimation&figure=optimum&tank=Fig5&target=S_NO2"
+}

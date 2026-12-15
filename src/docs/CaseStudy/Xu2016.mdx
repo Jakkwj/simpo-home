@@ -1,0 +1,213 @@
+---
+title: Sulfide-driven autotrophic denitrification
+sidebar_label: Sulfide-driven denitrification
+description: Compare five curves from Figure 5 of Xu et al. (2016) with three public SIMPO projects. See why elemental sulfur goes negative and how refitting affects nitrite.
+---
+
+import links from '@site/src/data/xu2016Links.json';
+import CurveComparison, {Nse, Sensitivity} from '@site/src/components/Xu2016';
+import styles from '@site/src/components/Xu2016/styles.module.css';
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment';
+
+<PreviewFragment />
+
+# Sulfide-driven autotrophic denitrification
+
+> Xu, G., Yin, F., Chen, S., Xu, Y., & Yu, H.-Q. (2016). [Mathematical modeling of autotrophic denitrification (AD) process with sulphide as electron donor](https://doi.org/10.1016/j.watres.2016.01.011). *Water Research, 91*, 225–234. DOI 10.1016/j.watres.2016.01.011
+
+In wastewater with little organic carbon, autotrophic denitrifiers can use electrons from sulfide to reduce nitrate. The bacteria first oxidize sulfide to elemental sulfur, which they can then oxidize to sulfate. Xu et al. (2016) described how these two oxidation steps couple to the two steps of denitrification in a model with four processes.
+
+:::info[SIMPO library · Xu et al. (2016)]
+
+- The [paper summary and BioModels](/resource/10.1016/j.watres.2016.01.011) let you compare <a href={links.originalModel}>the original equations in #396</a> with <a href={links.switchedModel}>the elemental sulfur switch in #395</a>.
+- Sections 3.4–3.7 of the [SIMPO paper by Wang et al. (2025)](https://doi.org/10.1016/j.wateco.2025.100021) reproduce Figure 5 of Xu et al. This case uses the [public Dash projects](#replay) behind Figures 8–13 and Table 2 of the SIMPO paper. The [library catalog](/resource/Catalog?doi=10.1016%2Fj.watres.2016.01.011) lists related resources.
+
+:::
+
+**Why inspect individual curves when the weighted NSE is nearly 0.99?** The original equations predict a negative concentration of elemental sulfur by the end of the reaction. Adding a switch to the two processes that consume elemental sulfur keeps its concentration near zero once it runs out. Predicted nitrite still falls as the observed concentration rises.
+
+<div className={styles.overview}>
+
+| SIMPO paper | Public result | Weighted NSE | Main finding |
+| --- | --- | ---: | --- |
+| [Figure 8](#fig5b) | Original equations, fitted initial biomass | 0.98738 | Elemental sulfur reaches −15.23 mg S/L at 18 h. |
+| [Figure 9](#switch) | Switch with published parameters | 0.98853 | Elemental sulfur stays near zero after depletion. Nitrite NSE remains at −0.38408. |
+| [Figures 11–13](#uncertainty) | Best Latin hypercube sample (LHS) | 0.99155 | None of the 880,510 valid runs from 1,000,000 samples reproduced the late accumulation of nitrite. |
+| [Table 2](#estimation) | Best large-scale genetic algorithm (GA) fit | 0.99161 | All four targets in the score improved. Nitrite NSE fell to −1.13742. |
+
+</div>
+
+[Runtime comparison](#runtime) · [Summary and analysis](#summary) · [Why the simulations differ](#reproduction-gaps) · [Public Dash projects and rerun instructions](#replay) · [Time series CSV](/files/xu-2016/curves.csv) · [Initial values and errors CSV](/files/xu-2016/metrics.csv)
+
+## What do the plots compare? {#comparison}
+
+Xu et al. calibrated their model with the batch test on day 102 and validated it with another on day 122. We examine the **18 h reaction period on day 122**, reported as Test 2, Data Set II and Figure 5. Figure 5A shows two nitrogen species and Figure 5B shows three sulfur species. SIMPO tracks a sixth component, the autotrophic denitrifier biomass `X_AD`.
+
+- **Open circles** mark the experimental readings that Wang et al. took from the symbols in Figure 5 and saved in `Fig5.Measured`. Each of the five targets has 19 readings, including time zero. Reading a plot introduces some uncertainty. For example, the public data set records zero elemental sulfur at both 16 h and 18 h.
+- **Solid lines** show predictions with the switch and the parameters from Table 1 of Xu et al. **Dashed lines** show the original equations by default. You can also select the best LHS or GA result. Move the pointer or drag the time cursor to compare panels at the same time. Select **Max. error with switch** to jump to the largest absolute error for that target.
+- The **root mean square error (RMSE)** compares predictions with observations at all 19 times, in the units of the vertical axis. Each **Nash–Sutcliffe efficiency (NSE)** comes from the corresponding public report. Values closer to 1 indicate a closer fit. A negative NSE means that predicting the observed mean at every time would give a smaller sum of squared errors.
+
+All three projects assign equal weights to nitrate, sulfide, elemental sulfur and sulfate. **Nitrite and biomass each have zero weight.** The weighted NSE therefore averages the scores of the four equally weighted targets. The nitrite observations allow us to calculate a separate score. Biomass has only an initial value, so it has no full-run NSE.
+
+## Figure 5A · When does nitrite start to accumulate? {#fig5a}
+
+The original plot puts both nitrogen species on one vertical axis. Nitrate starts at 135 mg N/L, while nitrite spans only about a dozen mg N/L. Separate scales make it easier to see when each prediction diverges from the observations.
+
+<CurveComparison figure="5A" />
+
+The project records zero nitrite for the first **10 h**. Both models predict about **4.27 mg N/L** at 5 h. The recorded value then rises from 2 mg N/L at 12 h to **12 mg N/L** at **18 h**. The original equations predict 1.39 mg N/L and the model with the switch predicts 1.75 mg N/L. At the same time, the latter predicts 25.96 mg N/L of nitrate, close to the observed 24 mg N/L.
+
+**The rate equations explain why nitrite appears early.** Processes A and C produce nitrite by reducing nitrate. Processes B and D consume nitrite, and both rates include the factor `S_NO2 / (K_NO2 + S_NO2)`. With zero nitrite initially, its consumption rate is zero. Process A already has sulfide and nitrate available, so the model starts producing nitrite immediately.
+
+The thin black simulation line in Figure 5A of Xu et al. reads about 4 mg N/L at 5 h and 2 mg N/L at 18 h. **The published simulation already shows an early rise followed by a decline.** Reproducing the authors’ curve and explaining the late accumulation in the experiment are separate tests.
+
+## Figure 5B · Why does sulfate keep rising after elemental sulfur runs out? {#fig5b}
+
+The observed elemental sulfur concentration peaks at **175 mg S/L** at 2 h. By 3 h, the sulfide reading is zero and 143 mg S/L of elemental sulfur remains. Its subsequent oxidation supplies electrons for denitrification and produces sulfate.
+
+<CurveComparison figure="5B" />
+
+Move the cursor to **18 h**. The batch started with 210 mg S/L of sulfide and 25 mg S/L of sulfate, a total of **235 mg S/L**. The original equations predict 250.23 mg S/L of sulfate, exceeding that total by 15.23 mg S/L. At the same time, elemental sulfur reaches **−15.23 mg S/L**. The three sulfur concentrations still add up to 235 mg S/L, so checking the total alone would miss the negative value.
+
+### What does the switch change in processes C and D? {#switch}
+
+| Process | Sulfur oxidation | Nitrogen reduction | Elemental sulfur |
+| --- | --- | --- | --- |
+| A | Sulfide → elemental sulfur | Nitrate → nitrite | Produced |
+| B | Sulfide → elemental sulfur | Nitrite → nitrogen gas | Produced |
+| C | Elemental sulfur → sulfate | Nitrate → nitrite | Consumed |
+| D | Elemental sulfur → sulfate | Nitrite → nitrogen gas | Consumed |
+
+Xu et al. compared two expressions for elemental sulfur kinetics in Figure 7 and chose a constant η(S) = 0.3322, called `n_S` in Dash. With this expression, processes C and D can keep consuming elemental sulfur after it runs out as long as biomass and the corresponding nitrogen oxides remain available.
+
+Wang et al. kept η(S) and multiplied the original rates of C and D by **`S_S0 / (S_S0 + 0.0001)`**. The switching constant has units of mg S/L. At 1 mg S/L of elemental sulfur, the factor is about 0.9999. At zero, the factor drops to zero and consumption stops.
+
+With the switch, elemental sulfur is close to zero at both 16 h and 18 h, and sulfate levels off at **235 mg S/L**. The published simulation lines in Figure 5B end near 0 and 234 mg S/L respectively, closer to the predictions with the switch. The plot alone cannot tell us how the original authors handled the zero concentration boundary in their solver.
+
+## Sensitivity analysis · Which parameters affect nitrite? {#sensitivity}
+
+Figure 10 of the SIMPO paper uses one-at-a-time (OAT) sensitivity analysis, varying one parameter at a time. The chart below divides the area under each sensitivity curve by the sum of all nine areas in the same ranking and sorts the shares in descending order. It starts with the project weights. Select **Nitrite only** to see the ranking for this target.
+
+<Sensitivity />
+
+With the project weights, the top five parameters account for about **93%** of the total, and the nitrite half-saturation constant `K_NO2` ranks last. For nitrite alone, `K_NO2` ranks **third** at 17.09%, behind the two electron distribution coefficients for elemental sulfur. Screening parameters by the weighted ranking can leave out an important influence on the target of interest.
+
+The <a href={links.correlation}>correlation plot for the weighted sensitivity curves</a> shows that the maximum specific growth rate `u_AD` has a correlation of 0.968 with `n_S` and −0.981 with `K_NO3`. Near the current parameter values, changes in one parameter can offset the effect of another. Several combinations may therefore give similar overall scores.
+
+## Which curves improve when we refit all nine parameters? {#estimation}
+
+### Did 1,000,000 samples capture the observed pattern? {#uncertainty}
+
+Project #463 holds `X_AD` at 929 mg/L. It uses the 95% confidence intervals from Table 1 of Xu et al. as bounds for the nine parameters and samples uniformly within each range. Wang et al. report **880,510** valid results from 1,000,000 LHS samples. The top 5% scored above 0.988 in weighted NSE.
+
+Even so, Wang et al. found no nitrite curve in [Figure 13D](https://doi.org/10.1016/j.wateco.2025.100021) that stayed near zero initially and then rose gradually late in the run. The <a href={links.skeleton}>public project’s skeleton plot</a> shows these trajectories. Selecting **Switch · LHS best** in Figure 5A displays only the sample with the highest overall score.
+
+### Why does the GA improve the overall score while worsening the nitrite fit? {#ga}
+
+Select **Switch · GA best** in [Figure 5A](#fig5a). The nitrite prediction at 18 h rises from 1.75 to 2.21 mg N/L, a little closer to the observed endpoint. At **1.2 h**, however, the observation is still zero and the prediction rises from 2.53 to **6.11 mg N/L**. Larger early errors raise the full-run RMSE from 4.43 to 5.51 mg N/L.
+
+### How much faster was SIMPO 1.3.0? {#runtime}
+
+The [May 9, 2026 release announcement](/blog/SIMPO-blog-2026-05-09) describes improvements to equation solving and parallel computation. For this case, **one million LHS samples took about 25 seconds, down from almost 78 minutes. The large GA run took about 5 seconds, down from nearly four and a half minutes.**
+
+<div className={styles.runtime}>
+
+| Method | Published weighted NSE | Paper runtime | 1.3.0 runtime | Time saved | Speedup |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Switch with published parameters | 0.98853 | — | — | — | — |
+| Small-scale GA | 0.99019 | 0.83 s | — | — | — |
+| AQUASIM simplex method | 0.99142 | Under 1 s | — | — | — |
+| LHS (1 million samples) | 0.99155 | 4,658 s | **≈25 s** | ≈99% | **≈186×** |
+| Large-scale GA | 0.99161 | 267 s | **≈5 s** | ≈98% | **≈53×** |
+
+</div>
+
+The published scores and runtimes come from Table 2 of Wang et al. We estimated each speedup by dividing the paper’s runtime by the whole seconds quoted in the release announcement. A dash marks a value the source did not report.
+
+The announcement links to Dash **project #1484 v21**, whose description identifies **v1.3.1**. Its saved results show <a href={links.lhsV21}>25.694 s for one million LHS samples</a> and <a href={links.gaV21}>4.783 s for the large GA run</a>. Both GA runs used 50 individuals. Between the paper’s project #463 and #1484, the generation limit fell from 1,000 to 500 and the stopping threshold rose from 500 to 1,000 generations without improvement. These time ratios compare reported runs. The settings differ, so the ratios cannot isolate the effect of the engine changes. The curves and scores on this page still use the public versions cited in the paper.
+
+<details>
+<summary>Published values, search bounds and large-scale GA estimates for all nine parameters</summary>
+
+| Dash variable | Meaning | Published | Search range | GA best |
+| --- | --- | ---: | ---: | ---: |
+| `u_AD` | Maximum specific growth rate (d⁻¹) | 0.5102 | 0.476–0.547 | 0.5099 |
+| `f_S2_1` | Electron distribution coefficient for A | 0.3703 | 0.330–0.417 | 0.3300 |
+| `f_S2_2` | Electron distribution coefficient for B | 0.1040 | 0.044–0.176 | 0.1430 |
+| `f_S0_1` | Electron distribution coefficient for C | 0.3628 | 0.335–0.390 | 0.3900 |
+| `f_S0_2` | Electron distribution coefficient for D | 0.2047 | 0.108–0.285 | 0.1803 |
+| `K_NO2` | Nitrite half-saturation constant (mg N/L) | 10.9227 | 1.2–22.5 | 16.5495 |
+| `K_NO3` | Nitrate half-saturation constant (mg N/L) | 109.7446 | 96.4–120 | 96.4058 |
+| `K_S2` | Sulfide half-saturation constant (mg S/L) | 58.0827 | 45.1–75 | 60.0390 |
+| `n_S` | Elemental sulfur kinetic constant η(S) | 0.3322 | 0.306–0.365 | 0.3189 |
+
+`f_S2_1` reaches its lower bound and `f_S0_1` reaches its upper bound. `K_NO3` is also close to its lower bound. These estimates depend on the search ranges and scoring weights.
+
+</details>
+
+## How to rerun the case in SIMPO {#replay}
+
+The links below open the public versions cited in the paper. All three projects share the name **AD with sulphide**. Use the project number and calculation type to distinguish them. Select a curve name in the plots above to open its individual result.
+
+| Project | Saved results | BioModel | DataSet |
+| --- | --- | --- | --- |
+| #454 v11 | <a href={links.original}>Original equations · initial biomass estimate</a> | <a href={links.originalModel}>#396 v6</a> | <a href={links.originalData}>#497 v4</a> |
+| #437 v2 | <a href={links.switched}>Switch · dynamic simulation</a> | <a href={links.switchedModel}>#395 v5</a> | <a href={links.switchedData}>#498 v5</a> |
+| #463 v18 | <a href={links.sensitivity}>Sensitivity</a> · <a href={links.lhs}>Uncertainty</a> · <a href={links.ga}>Estimation</a> | <a href={links.switchedModel}>#395 v5</a> | <a href={links.switchedData}>#498 v5</a> |
+
+1. Sign in to Dash and [clone a project to your personal library](../Tutorials/Project/Create.mdx). Start with a copy of #437. In `Fig5`, check that nitrate and nitrite start at 135 and 0 mg N/L. Sulfide, elemental sulfur and sulfate start at 210, 0 and 25 mg S/L. Initial biomass is 929 mg/L.
+2. Run a [dynamic simulation](../Tutorials/Project/Calculation/Simulation.mdx) with the settings from the public report. Use Forward Euler, 5% step tolerance and 100% output resolution. Compare the predictions over 0–18 h with the `switched` rows in the [time series CSV](/files/xu-2016/curves.csv).
+3. For the original equations, open **Estimation → Optimum** in #454. The baseline `X_AD` is 1,323 mg/L. Only this variable was fitted, over 900–1,323 mg/L. The best estimate was **928.9165 mg/L**, rounded to 929 mg/L in the SIMPO paper and #437. To simulate the original equations directly in your copy, first set the biomass in `Variable.Value` to the fitted estimate. The saved run allowed negative values, preserving the elemental sulfur predictions after the curve crossed zero.
+4. For parameter evaluation, open #463. Hold biomass fixed, enable evaluation for the nine parameters above and keep the weights for nitrite and biomass at zero. The large-scale GA uses a population of 50, a maximum of 1,000 generations and early stopping after 500 generations without improvement. Random sampling can give different estimates on a rerun.
+
+<details>
+<summary>How does the 10 L reactor in the paper compare with the 1 m³ tank in Dash?</summary>
+
+The experiment used a 10 L sequencing batch reactor. Dash models only the constant-volume reaction period in a 1 m³ completely mixed tank with no inflow or outflow. Since reaction rates are expressed per unit volume, changing the volume of this closed batch leaves the concentration curves unchanged. The comparison excludes settling, drainage and filling for the next cycle.
+
+Section 2.1 of Xu et al. reports 202 mg/L of sulfide and 145 mg/L of nitrate nitrogen for Test 2. The public projects start from the values read from Figure 5, 210 and 135 mg/L respectively. Use the project values when reproducing the saved results.
+
+</details>
+
+## Summary and analysis {#summary}
+
+All four runs use the same 95 experimental readings. The last column averages all five individual NSE values, giving nitrite one fifth of the total weight. We rescored the saved predictions without changing any parameters.
+
+<div className={styles.summary}>
+
+| Run | Dash weighted NSE | Nitrite NSE | Nitrite RMSE (mg N/L) | Five-target mean NSE |
+| --- | ---: | ---: | ---: | ---: |
+| Original equations | 0.98738 | −0.41343 | 4.48 | 0.70721 |
+| Switch | 0.98853 | −0.38408 | 4.43 | 0.71401 |
+| Switch · best LHS sample | 0.99155 | −1.01676 | 5.35 | 0.58989 |
+| Switch · best GA fit | 0.99161 | −1.13742 | 5.51 | 0.56580 |
+
+</div>
+
+**With equal weights for all five targets, the model with the switch and Xu et al.’s parameters scores highest.** The GA improved NSE for all four targets in the project score while increasing the full-run nitrite error. If the aim is to explain nitrite accumulation, check the timing of the predicted rise when selecting parameters.
+
+### Why the simulations differ {#reproduction-gaps}
+
+The table compares **project #437 with the switch and the published parameters** against the observations in Figure 5. Select any NSE to open the corresponding Dash result. Three targets have their largest errors at **3 h**, as sulfide runs out and elemental sulfur becomes the main electron donor.
+
+<div className={styles.gaps}>
+
+| Figure and target | NSE | Largest error | Explanation and evidence |
+| --- | ---: | --- | --- |
+| [5A · Nitrate](#fig5a) | <Nse run="switched" target="S_NO3"/> | 9.05 mg N/L high at 3 h | Process A slows as sulfide declines. Process C does not make up the shortfall in nitrate reduction. From 2 to 3 h, nitrate falls by 16 mg N/L in the observations and only 8.01 mg N/L in the model. |
+| [5A · Nitrite](#fig5a) | <Nse run="switched" target="S_NO2"/> | 10.25 mg N/L low at 18 h | Process A can produce nitrite immediately. With zero nitrite initially, B and D cannot consume it yet. By 16 h both sulfur donors are nearly exhausted. The prediction stays at 1.75 mg N/L while the observations rise from 11 to 12 mg N/L. |
+| [5B · Sulfide](#fig5b) | <Nse run="switched" target="S_S2"/> | 8.24 mg S/L high at 1.2 h | Uptake by A and B first lags and then overtakes the observed decline. From 0.8 to 1.2 h the model consumes 43.55 mg S/L while observations fall by 51 mg S/L. By 2 h the prediction is 5.73 mg S/L too low. |
+| [5B · Elemental sulfur](#fig5b) | <Nse run="switched" target="S_S0"/> | 22.66 mg S/L high at 3 h | Production by A and B offsets most of the consumption by C and D. From 2 to 3 h the net decrease is only 2.36 mg S/L in the model compared with 32 mg S/L in the observations. |
+| [5B · Sulfate](#fig5b) | <Nse run="switched" target="S_SO4"/> | 19.17 mg S/L low at 3 h | Only C and D oxidize elemental sulfur to sulfate. From 2 to 3 h sulfate rises by 15.13 mg S/L in the model and 44 mg S/L in the observations. This shortfall coincides with excess elemental sulfur. |
+
+</div>
+
+**Which discrepancies can the model explain?**
+
+- **Negative elemental sulfur in the original run.** Processes C and D originally had no condition to stop consumption at depletion. The [switch](#switch) brings the 18 h concentration from −15.23 mg S/L to near zero. The two predictions at 3 h are almost identical, so the switch has little effect on that earlier discrepancy.
+- **Low nitrite after refitting.** Nitrite has zero weight in the GA objective. Larger nitrite errors carry no penalty when the algorithm selects its best fit, which explains how the overall score can improve while this fit deteriorates.
+- **A remaining sulfate deficit of 5 mg S/L.** The three modeled sulfur species sum to 235 mg S/L throughout the run. At 18 h the observed sulfate alone is 240 mg S/L. Given the starting concentrations, the model cannot reach that value while keeping all three concentrations nonnegative.
+
+**What still needs experimental evidence?** Wang et al. note that in another experiment by An et al. (2010), also cited by Xu et al., nitrite began to rise as soon as nitrate began to fall. The original measurements and detection limits for the Figure 5 batch would help determine whether sampling conditions, low concentrations or missing intermediate processes explain the zero readings during the first 10 h.
+
+Xu et al. used Figure 5 for validation. The SIMPO study used that batch to estimate initial biomass and to compare different values of the nine parameters. The scores describe the fit to this batch. Testing predictive accuracy requires independent batches. For a related example, see how refitting biomass changes the errors in two nitrogen production pathways in the [thiosulfate case by Deng et al. (2021)](./Deng2021.mdx#summary).

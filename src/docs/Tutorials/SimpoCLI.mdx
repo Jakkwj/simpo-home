@@ -253,6 +253,27 @@ complete command directory.
 | [`me`](./SimpoCLI/me) | Verify the Token and show its identity and scopes | authenticated Token |
 | [`logout`](./SimpoCLI/logout) | Remove the locally saved Token file without revoking the server Token | none |
 
+### Dash groups
+
+Use `get-collections` to find a group's `id` and its `parentId`. Each group
+holds drafts of one type (`project`, `biomodel`, or `dataset`). In the examples,
+replace the IDs with your group and draft IDs.
+
+```text
+simpo get-collections --resource-type project
+simpo create-collection --resource-type project --name "Calibration" --parent-id PARENT_ID
+simpo move-to-collection GROUP_ID --resource-type project --resource-id DRAFT_ID_1 --resource-id DRAFT_ID_2
+simpo get-projects --collection-id GROUP_ID
+simpo remove-from-collection GROUP_ID --resource-type project --resource-id DRAFT_ID_1
+```
+
+Omit `--parent-id` to create a top-level group. Moving a draft automatically
+removes its previous membership. Removing it from a group keeps it in your
+personal list. Use `--collection-id` with `get-projects`, `get-biomodels`, or
+`get-datasets` to page through the direct members of a group. Listing groups
+and members requires `read`. Creating groups and changing membership require
+`write`.
+
 ### BioModel
 
 | Command | Purpose | Required scope |

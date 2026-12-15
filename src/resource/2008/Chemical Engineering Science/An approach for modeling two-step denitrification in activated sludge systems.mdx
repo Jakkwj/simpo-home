@@ -1,0 +1,381 @@
+---
+slug: /10.1016/j.ces.2007.12.003
+title: An approach for modeling two-step denitrification in activated sludge systems
+---
+
+import PaperCatalog from '@site/src/components/PaperCatalog';
+import Tabs from "@theme/Tabs";
+import TabItem from "@theme/TabItem";
+
+# [An approach for modeling two-step denitrification in activated sludge systems](https://doi.org/10.1016/j.ces.2007.12.003)
+
+[SIMPO reproduction case](/docs/CaseStudy/NiYu2008) · [Associated DataSets and Projects](/resource/Catalog?doi=10.1016%2Fj.ces.2007.12.003)
+
+
+
+<img style={{marginBottom: '0.8rem', marginRight: '0.8rem'}} alt="" src="https://img.shields.io/badge/approved-brightgreen?style=for-the-badge" />
+
+
+<img style={{marginBottom: '0.8rem', marginRight: '0.8rem'}} alt="" src="https://img.shields.io/badge/access-subscription-orange?style=for-the-badge" />
+
+<div class="theme-admonition theme-admonition-info admonition_node_modules-@docusaurus-theme-classic-lib-theme-Admonition-Layout-styles-module alert alert--info">
+  <div class="admonitionContent_node_modules-@docusaurus-theme-classic-lib-theme-Admonition-Layout-styles-module">
+    DOI: [10.1016/j.ces.2007.12.003](https://doi.org/10.1016/j.ces.2007.12.003)
+
+    Authors: Bing-Jie Ni, Han-Qing Yu
+  </div>
+</div>
+
+
+----
+
+
+[Open BioModel #914 v4 in Dash](https://dash.simpowater.com/dashboard/biomodels/public/name/10.1016-j.ces.2007.12.003/id/914/did/910)
+
+<PaperCatalog
+  doi="10.1016/j.ces.2007.12.003"
+  modelPreview="https://dash.simpowater.com/dashboard/biomodels/iframe/public/name/10.1016-j.ces.2007.12.003/id/914/did/910"
+/>
+
+
+
+{/* - `0.57` 替换为 `8/14`。 */}
+{/* - `1.71` 替换为 `24/14`。 */}
+{/* - `2.29` 替换为 `32/14`。 */}
+{/* - `3.43` 替换为 `48/14`。 */}
+{/* - `4.57` 替换为 `64/14`。 */}
+{/* - `6.85` 替换为 `96/14`。 */}
+
+{/* ThOD */}
+{/* S_NO3 -64/14 */}
+{/* S_NO2 -48/14 */}
+{/* S_NO -40/14 */}
+{/* S_N2O -32/14 */}
+{/* S_N2 -24/14 */}
+{/* S_NH2OH -16/14 */}
+
+{/* S_S0 -0.5 */}
+{/* S_SO4 -2.0 */}
+
+{/* S_CH4 1 */}
+
+This Public version's main revisions include:
+
+1. To accurately perform the `Balance` accounting, replace the following stoichiometric coefficients in the stoichiometry matrix:
+    - `1.14` with `16/14`.
+    - `1.71` with `24/14`.
+1.  The unit of parameter `K_NO3` is `gN/m3`, not the original `gCOD/m3`.
+1.  The unit of parameter `K_NO2` is `gN/m3`, not the original `gCOD/m3`.
+
+------
+
+<Tabs>
+
+<TabItem value="abstract" label="Abstract" >
+
+In the widely used Activated Sludge Models (ASMs) for biological wastewater treatment, denitrification is assumed as a single-step process, which is not true for some cases where a considerable amount of nitrite is build-up in system. This causes limitation to the application of ASMs. In this work, with a consideration of denitrification on both nitrite and nitrate, and an introduction of the simultaneous storage and growth concept, a two-step ASM3-based denitrification model is established. The sensitivity of the effluent chemical oxygen demand, NO2−–N and NO3−–N concentrations toward the stoichiometric and kinetic coefficients is analyzed. Model calibration is performed by comparing the measured and predicted values for model components. Thereafter, this model is evaluated with the experimental results of four different case studies on denitrification and compared with the original ASM3. The evaluation and comparison results demonstrate that the developed model is able to better and more mechanistically describe the denitrification process in the activated sludge systems.
+
+</TabItem>
+
+<TabItem value="objective" label="Objective" >
+
+**Q: What problem does this paper attempt to solve?**
+
+
+
+------
+
+**Claude Sonnet 4.6:**
+
+The paper addresses the following key problems:
+
+- **Limitation of single-step denitrification assumption in ASMs**: In the widely used Activated Sludge Models (ASM1, ASM3, etc.), denitrification is modeled as a single-step process (directly from $NO_3^-$ to $N_2$), completely neglecting nitrite ($NO_2^-$) as an intermediate product.
+- **Inability to describe nitrite accumulation**: In certain conditions (e.g., suppressed denitrifier activity, limited carbon source, specific COD/N ratios, pH, and temperature), a considerable amount of $NO_2^-$ can build up in the system. The original ASM3 cannot describe this phenomenon.
+- **Lack of storage-growth coupling under anoxic conditions**: The original ASM3 assumes all readily biodegradable substrate is first stored before being used for growth, which is inadequate for describing feast-famine behavior. The simultaneous storage and growth concept under anoxic conditions has been less studied compared to aerobic conditions.
+- **Inaccurate NUR (Nitrate Utilization Rate) interpretation**: When significant $NO_2^-$ accumulation occurs, measuring only $NO_x^-$-N or $NO_3^-$-N does not yield acceptable results, leading to errors in experimental data interpretation.
+
+
+
+
+------
+
+**Gemini 3.1 Pro:**
+
+- The widely used Activated Sludge Models (ASMs), such as ASM3, assume denitrification is a single-step process (directly from $NO_3^-$ to $N_2$).
+- This assumption is invalid when there is a considerable build-up of nitrite ($NO_2^-$) in the system, limiting the application of ASMs.
+- Existing models lack a mechanistic description of the simultaneous storage and growth phenomena of heterotrophic microorganisms under anoxic conditions.
+
+
+
+
+</TabItem >
+
+<TabItem value="solution" label="Solution" >
+
+**Q: How the paper solves this problem?**
+
+
+
+------
+
+**Claude Sonnet 4.6:**
+
+The paper solves the above problems through the following approaches:
+
+- **Two-step denitrification framework**: The model explicitly considers denitrification as a two-step sequential process:
+  - Step 1: $\frac{1}{2}NO_3^- \rightarrow \frac{1}{2}NO_2^-$ (nitrate reduction to nitrite)
+  - Step 2: $\frac{1}{3}NO_2^- \rightarrow \frac{1}{6}N_2$ (nitrite reduction to nitrogen gas)
+  Each denitrification process (storage, growth on $S_S$, growth on $X_{STO}$, endogenous respiration) is split into two parallel kinetic expressions — one using $S_{NO_3}$ and one using $S_{NO_2}$ as electron acceptors.
+
+- **Introduction of simultaneous storage and growth concept**: Based on the concept proposed by Karahan et al. (2006), the model allows heterotrophs to simultaneously store external substrate as internal polymers ($X_{STO}$, e.g., PHB/glycogen) and grow directly on external substrate. Three independent yield coefficients are used: $Y_{STO,D}$ (storage), $Y_{HD,S}$ (direct growth on $S_S$), and $Y_{HD,STO}$ (growth on $X_{STO}$).
+
+- **ASM3-based matrix model structure**: The model is structured with 8 state variables ($X_{HD}$, $X_{STO}$, $S_S$, $X_S$, $S_{N_2}$, $S_{NO_3}$, $S_{NO_2}$, $X_I$, $S_O$) and 9 microbial processes, presented in a standard stoichiometric matrix format (Tables 1 and 2) compatible with the ASM framework.
+
+- **Monod-type kinetics with switch functions**: Growth and storage are described by Monod-type expressions. An inverse switch function ($\frac{K_S}{K_S + S_S}$) is incorporated to activate $X_{STO}$ consumption only when external substrate $S_S$ is depleted (famine phase).
+
+- **Sensitivity analysis**: A one-variable-at-a-time sensitivity analysis is performed to identify the most influential parameters (e.g., $k_{STO,D}$, $\mu_{HD,STO}$, $\mu_{HD,S}$, $b_{HD}$, $K_S$, $K_{NO_2}$, $K_{NO_3}$) for model calibration.
+
+- **Model calibration using AQUASIM 2.0**: The model is calibrated by minimizing the sum of squared deviations between measured and predicted values using the AQUASIM 2.0 software platform.
+
+
+
+
+------
+
+**Gemini 3.1 Pro:**
+
+- Develops a two-step ASM3-based denitrification model that explicitly includes both nitrate ($NO_3^-$) and nitrite ($NO_2^-$) as electron acceptors.
+- Incorporates the concept of simultaneous microbial storage and growth under anoxic conditions, dividing the process into feast and famine phases.
+- Formulates a stoichiometric matrix and kinetic rate expressions for nine microbial processes, including anoxic storage and growth on both external substrates and internal storage polymers.
+- Utilizes AQUASIM 2.0 software for model simulation, sensitivity analysis, and parameter calibration.
+- Validates the proposed model by comparing its predictions with experimental data from four independent case studies and benchmarking it against the original ASM3.
+
+
+
+
+</TabItem >
+
+<TabItem value="experiment" label="Experiment" >
+
+**Q: What experiments were done for the paper?**
+
+
+
+------
+
+**Claude Sonnet 4.6:**
+
+The paper does not conduct new original experiments. Instead, it uses experimental data from **four published case studies** for model evaluation and comparison with the original ASM3:
+
+- **Case 1 — Cokgor et al. (1998)**:
+  - Anoxic respirometric analysis of municipal wastewater treatment.
+  - NUR (Nitrate Utilization Rate) measurements were carried out in anoxic batch reactors.
+  - The readily biodegradable COD fraction in wastewater was assessed.
+  - Significant $NO_2^-$-N accumulation was observed during the experiment, making $NO_x^-$-N or $NO_3^-$-N measurement alone inaccurate.
+  - The model was used to simulate $NO_3^-$-N profiles with and without $NO_2^-$-N correction.
+
+- **Case 2 — Beun et al. (2000)**:
+  - Storage and degradation of poly-β-hydroxybutyrate (PHB) under denitrifying conditions in activated sludge cultures.
+  - An SBR (Sequencing Batch Reactor) with 2 L working volume, operated in 4-h cycles with 8-h hydraulic retention time.
+  - Measured profiles: acetate, PHB, $NO_3^-$-N, and $NO_2^-$-N over one cycle.
+  - Nitrite accumulation during the feast phase and subsequent consumption during famine phase were observed.
+
+- **Case 3 — Oh and Silverstein (1999)**:
+  - Nitrite accumulation in denitrifying activated sludge in SBRs under carbon/electron source (acetate) limitation.
+  - Uniformly anoxic mixing, constant substrate and mineral addition, constant SRT and MLVSS.
+  - Initial nitrate: 50 mg N L$^{-1}$; C/N = 1:1 (acetate-limited).
+  - Measured profiles: $NO_3^-$-N, $NO_2^-$-N, and acetate (COD).
+
+- **Case 4 — Buys et al. (2000)**:
+  - Measurement of denitrifying activity of activated sludge by tracking $N_2$ gas production (pressure and gas composition in headspace of sealed bottles).
+  - Lab-scale reactor fed with synthetic influent: 1000 mg $NO_3^-$-N L$^{-1}$, 1300 mg acetate-C L$^{-1}$ (COD/N = 3.5 g COD g$^{-1}$ N).
+  - Two initial substrate concentrations tested: 100 mg N L$^{-1}$ and 1000 mg N L$^{-1}$.
+  - $N_2$ production profiles were simulated and compared with the developed model and plain ASM3.
+
+In addition, **sensitivity analysis** was performed computationally (not experimentally) using AQUASIM 2.0, varying all kinetic and stoichiometric parameters ±50% from their nominal values to evaluate their influence on effluent COD, $NO_3^-$-N, and $NO_2^-$-N concentrations.
+
+
+
+
+------
+
+**Gemini 3.1 Pro:**
+
+- The paper primarily conducts computational modeling and simulation experiments rather than new wet-lab experiments.
+- **Sensitivity Analysis**: Evaluated the impact of stoichiometric and kinetic parameters (e.g., hydrolysis rate, yield coefficients, affinity constants) on model outputs (effluent COD, $NO_3^-$-N, $NO_2^-$-N).
+- **Model Calibration and Evaluation**: Used four sets of experimental data from previous literature to verify the model:
+  1. Anoxic respirometric analysis on municipal wastewater (Cokgor et al., 1998).
+  2. Storage and degradation of PHB under denitrifying conditions in a Sequencing Batch Reactor (SBR) (Beun et al., 2000).
+  3. Nitrite accumulation in denitrifying activated sludge in an acetate-limited SBR (Oh and Silverstein, 1999).
+  4. Denitrifying activity measurement via gas production tracking (Buys et al., 2000).
+
+
+
+
+</TabItem >
+
+<TabItem value="exploration" label="Exploration" >
+
+**Q: What are the points that can be explored further?**
+
+
+
+------
+
+**Claude Sonnet 4.6:**
+
+Based on the paper's content and limitations, the following points can be explored further:
+
+- **Extension to full biological nitrogen removal (BNR) systems**: The current model focuses only on denitrification under anoxic conditions. Integration with nitrification (two-step: ammonia oxidation to nitrite, then nitrite oxidation to nitrate) would enable a complete two-step nitrogen cycle model applicable to systems like SHARON-Anammox or partial nitritation processes.
+
+- **Incorporation of aerobic conditions**: The simultaneous storage and growth concept is well-studied under aerobic conditions, but the current model is limited to anoxic denitrification. A unified model covering both aerobic and anoxic phases (e.g., for SBR systems with alternating aerobic/anoxic cycles) would be more comprehensive.
+
+- **Modeling of intermediate nitrogen species (NO, $N_2O$)**: The denitrification pathway includes NO and $N_2O$ as intermediates ($NO_3^- \Rightarrow NO_2^- \Rightarrow NO \Rightarrow 0.5N_2O \Rightarrow 0.5N_2$). The current model only considers two steps ($NO_3^-$ to $NO_2^-$, and $NO_2^-$ to $N_2$). Modeling $N_2O$ emissions is increasingly important for greenhouse gas accounting in wastewater treatment.
+
+- **Microbial community differentiation**: The model uses a single group of denitrifiers ($X_{HD}$) capable of reducing both nitrate and nitrite. In reality, different microbial populations may preferentially reduce nitrate or nitrite. Incorporating distinct microbial groups could improve mechanistic accuracy.
+
+- **Dynamic parameter estimation under varying environmental conditions**: The model parameters (e.g., $k_{STO,D}$, $\mu_{HD,S}$, $b_{HD}$) vary significantly across the four case studies (Table 4), suggesting strong dependence on wastewater characteristics, temperature, pH, and sludge type. Developing temperature- and pH-correction functions for these parameters would improve model generalizability.
+
+- **Application to continuous flow systems**: The model evaluation is primarily based on SBR batch data. Validation in continuous flow systems (e.g., plug-flow reactors, CSTRs) under steady-state and dynamic conditions would broaden its applicability.
+
+- **Integration with phosphorus removal models (ASM2d)**: Combining the two-step denitrification concept with biological phosphorus removal (EBPR) processes, as in ASM2d, would be valuable for modeling systems with simultaneous N and P removal.
+
+- **Uncertainty and identifiability analysis**: While sensitivity analysis is performed, a formal uncertainty analysis and parameter identifiability study (e.g., using Monte Carlo methods or Fisher Information Matrix) would provide more rigorous confidence intervals for the calibrated parameters.
+
+- **Real-time control applications**: The model could be used as a basis for developing model-based control strategies for denitrification processes, particularly for systems prone to nitrite accumulation.
+
+
+
+
+------
+
+**Gemini 3.1 Pro:**
+
+- Application and validation of the two-step denitrification model in full-scale municipal and industrial wastewater treatment plants.
+- Integration of the proposed model with other biological nutrient removal (BNR) processes, such as enhanced biological phosphorus removal (EBPR).
+- Further investigation into the microbial community dynamics and how different species contribute to nitrite accumulation and polymer storage.
+- Refinement of the calibration for affinity constants (e.g., $K_S$), which showed wide variation depending on wastewater characteristics and reactor operating conditions.
+
+
+
+
+</TabItem >
+
+<TabItem value="summary" label="Summary" >
+
+**Q: Summarize the main points of the paper.**
+
+
+
+------
+
+**Claude Sonnet 4.6:**
+
+This paper presents the development, calibration, and evaluation of a **two-step ASM3-based denitrification model** for activated sludge systems. The main points are:
+
+1. **Motivation**: The standard ASMs (particularly ASM3) model denitrification as a single-step process ($NO_3^- \rightarrow N_2$), ignoring $NO_2^-$ as an intermediate. This is inadequate when significant nitrite accumulation occurs in the system.
+
+2. **Model structure**: The proposed model includes:
+   - **8 state variables**: $X_{HD}$, $X_{STO}$, $S_S$, $X_S$, $S_{N_2}$, $S_{NO_3}$, $S_{NO_2}$, $X_I$ (and $S_O$)
+   - **9 microbial processes**: hydrolysis of $X_S$; anoxic storage of $S_S$ on $S_{NO_3}$ and $S_{NO_2}$; anoxic growth on $S_S$ with $S_{NO_3}$ and $S_{NO_2}$; anoxic growth on $X_{STO}$ with $S_{NO_3}$ and $S_{NO_2}$; anoxic endogenous respiration on $S_{NO_3}$ and $S_{NO_2}$
+   - Presented in standard ASM stoichiometric matrix format (Tables 1 & 2)
+
+3. **Simultaneous storage and growth**: The model incorporates the concept of simultaneous substrate storage and growth under anoxic conditions, using three independent yield coefficients: $Y_{STO,D}$, $Y_{HD,S}$, and $Y_{HD,STO}$.
+
+4. **Sensitivity analysis**: A one-variable-at-a-time sensitivity analysis reveals that:
+   - Parameters related to anoxic storage ($k_{STO,D}$), endogenous decay ($b_{HD}$), and growth ($\mu_{HD,S}$, $\mu_{HD,STO}$) significantly affect $NO_3^-$-N and $NO_2^-$-N outputs.
+   - Effluent COD is mainly sensitive to hydrolysis parameters ($k_{HD}$, $K_X$).
+   - $K_{NO_2}$ and $K_{NO_3}$ have opposing effects on $NO_2^-$-N and $NO_3^-$-N outputs.
+
+5. **Model calibration**: Five key parameters ($k_{STO,D}$, $\mu_{HD,STO}$, $\mu_{HD,S}$, $b_{HD}$, $K_S$) are calibrated using AQUASIM 2.0 by minimizing the sum of squared deviations between measured and predicted values.
+
+6. **Model evaluation with four case studies**:
+   - **Case 1 (Cokgor et al., 1998)**: The model correctly simulates NUR data with $NO_2^-$-N correction; ASM3 overestimates nitrate.
+   - **Case 2 (Beun et al., 2000)**: The model accurately simulates acetate, PHB, $NO_3^-$-N, and $NO_2^-$-N profiles in an SBR cycle, including nitrite accumulation during feast and consumption during famine; ASM3 fails.
+   - **Case 3 (Oh and Silverstein, 1999)**: The model simulates nitrite accumulation under acetate-limited conditions; ASM3 overestimates nitrate and acetate.
+   - **Case 4 (Buys et al., 2000)**: The model accurately predicts $N_2$ gas production at two initial substrate concentrations; ASM3 underestimates $N_2$ production.
+
+7. **Conclusion**: The developed two-step denitrification model outperforms the original ASM3 in describing nitrite accumulation, storage dynamics, and overall denitrification behavior in activated sludge systems.
+
+
+
+
+------
+
+**Gemini 3.1 Pro:**
+
+- A novel two-step denitrification model based on ASM3 was successfully developed to address the limitations of single-step denitrification assumptions.
+- The model mechanistically incorporates simultaneous storage and growth concepts under anoxic conditions, utilizing both nitrate and nitrite as electron acceptors.
+- Sensitivity analysis indicated that parameters related to anoxic storage, endogenous decay, and growth on storage polymers significantly influence the effluent nitrogen concentrations.
+- Model evaluation using four different experimental case studies demonstrated that the developed model accurately predicts nitrite accumulation and storage processes, outperforming the original ASM3.
+
+
+
+
+</TabItem>
+
+<TabItem value="related" label="Related" >
+
+
+**Q: What are the relevant studies?**
+
+
+
+------
+
+**Claude Sonnet 4.6:**
+
+The following relevant studies are cited in the paper's reference list:
+
+- Henze et al. (2000) — *Activated Sludge Models ASM1, ASM2, ASM2d, and ASM3. IWA Scientific and Technical Report No. 9*
+- Gujer et al. (1999) — *Activated sludge model No. 3. Water Science and Technology 39, 183–193*
+- Gernaey et al. (2004) — *Activated sludge wastewater treatment plant modelling and simulation: state of the art. Environmental Modelling & Software 19, 763–783*
+- Krishna and van Loosdrecht (1999) — *Substrate flux into storage and growth in relation to activated sludge modelling. Water Research 33, 3149–3161*
+- Karahan et al. (2006) — *Modeling the utilization of starch by activated sludge for simultaneous substrate storage and microbial growth. Biotechnology and Bioengineering 94, 43–53*
+- Beun et al. (2000) — *Stoichiometry and kinetics of poly-hydroxybutyrate metabolism under denitrifying conditions in activated sludge culture. Biotechnology and Bioengineering 68, 496–507*
+- Carucci et al. (2001) — *Aerobic storage by activated sludge on real wastewater. Water Research 35, 3833–3844*
+- Dircks et al. (2001) — *Storage and degradation of poly-ß-hydroxybutyrate in activated sludge under aerobic conditions. Water Research 35, 2277–2285*
+- Dionisi et al. (2001) — *The storage of acetate under anoxic conditions. Water Research 35, 2661–2668*
+- Sin (2004) — *Systematic calibration of activated sludge model. Ph.D. Thesis, The University of Ghent, Ghent, Belgium*
+- Sozen and Orhon (1999) — *The effect of nitrite correction on the evaluation of the rate of nitrate utilization under anoxic conditions. Journal of Chemical Technology and Biotechnology 74, 790–800*
+- Oh and Silverstein (1999) — *Acetate limitation and nitrite accumulation during denitrification. Journal of Environmental Engineering 125, 234–242*
+- Thomsen et al. (1994) — *Mass spectrometric studies of the effect of pH on the accumulation of intermediates in denitrification by Paracoccus denitrificans. Applied and Environmental Microbiology 60, 536–541*
+- Almeida et al. (1995) — *Competition between nitrate and nitrite reduction in denitrification by Pseudomonas Fluorescens. Biotechnology and Bioengineering 46, 476–484*
+- Hellinga et al. (1999) — *Model based design of a novel process for nitrogen removal from concentrated flows. Mathematical and Computer Modelling of Dynamical Systems 5, 351–371*
+- Orhon and Artan (1994) — *Modelling of Activated Sludge Systems. Technomics Publishing Co. Inc., Basel*
+- Marsili-Libelli et al. (2001) — *Implementation, study and calibration of a modified ASM2d for the simulation of SBR processes. Water Science and Technology 43, 69–76*
+- Cokgor et al. (1998) — *Respirometric analysis of activated sludge behaviour—I. Assessment of the readily biodegradable substrate. Water Research 32, 461–475*
+- Buys et al. (2000) — *Development and application of a denitrification test based on gas production. Water Science and Technology 41, 113–120*
+- van Loosdrecht et al. (1997) — *Importance of bacterial storage polymers in bioprocesses. Water Science and Technology 35, 41–47*
+- van Loosdrecht and Henze (1999) — *Maintenance, endogeneous respiration, lysis decay and predation. Water Science and Technology 39, 107–117*
+- Pratt et al. (2004) — *Modelling aerobic carbon oxidation and storage by integrating respirometric, titrimetric, and off-gas CO2 measurements. Biotechnology and Bioengineering 88, 135–147*
+- Gujer and Larsen (1995) — *The implementation of biokinetics and conservation principles in ASIM. Water Science and Technology 31, 257–266*
+- Reichert (1998) — *AQUASIM 2.0—User Manual, Computer Program for the Identification and Simulation of Aquatic Systems. Swiss Federal Institute for Environmental Science and Technology (EAWAG)*
+- Xu and Hultman (1996) — *Experiences in wastewater characterization and model calibration for the activated sludge process. Water Science and Technology 33, 89–98*
+- Shahalam et al. (1996) — *Parametric sensitivity of comprehensive model of aerobic fluidized-bed biofilm process. Journal of Environmental Engineering—ASCE 122, 1085–1093*
+- Abasaeed (1997) — *Sensitivity analysis on a sequencing batch reactor model. I. Effect of kinetic parameters. Journal of Chemical Technology and Biotechnology 70, 379–383*
+
+
+
+
+------
+
+**Gemini 3.1 Pro:**
+
+- Henze et al. (2000) Activated Sludge Models ASM1, ASM2, ASM2d, and ASM3.
+- Gujer et al. (1999) Activated sludge model No. 3.
+- Krishna et al. (1999) Substrate flux into storage and growth in relation to activated sludge modelling.
+- Beun et al. (2000) Stoichiometry and kinetics of poly-$\beta$-hydroxybutyrate metabolism under denitrifying conditions in activated sludge culture.
+- Karahan et al. (2006) Modeling the utilization of starch by activated sludge for simultaneous substrate storage and microbial growth.
+- Cokgor et al. (1998) Respirometric analysis of activated sludge behaviour—I. Assessment of the readily biodegradable substrate.
+- Oh et al. (1999) Acetate limitation and nitrite accumulation during denitrification.
+- Buys et al. (2000) Development and application of a denitrification test based on gas production.
+- Sin (2004) Systematic calibration of activated sludge model.
+
+
+
+
+</TabItem >
+
+</Tabs>
+

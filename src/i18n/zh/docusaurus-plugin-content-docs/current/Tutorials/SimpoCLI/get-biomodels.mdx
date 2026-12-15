@@ -12,7 +12,7 @@ sidebar_label: get-biomodels
 ## 使用条件
 
 - Token scope：`read`
-- 只返回当前 Token 用户拥有的 BioModel。
+- 默认使用 `--scope owned` 查询自己的模型，使用 `--scope public` 可查询公开发布的模型。
 
 ## 命令格式
 
@@ -27,6 +27,7 @@ simpo get-biomodels [OPTIONS]
 | 选项 | 默认值 | 作用 |
 | --- | --- | --- |
 | `--page INTEGER` | `1` | 从 1 开始的页码 |
+| `--collection-id INTEGER` | 未指定 | 只列出指定分组的直属草稿，适用于 owned 查询 |
 | `--page-size INTEGER` | `50` | 每页数量，必须在 `1` 到 `100` 之间 |
 | `--timeout SECONDS` | `10.0` | HTTP 请求的最长等待时间 |
 | `--api-token TOKEN` | 已配置 Token | 临时覆盖完整 Token |

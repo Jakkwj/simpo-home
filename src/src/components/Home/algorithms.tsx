@@ -171,7 +171,9 @@ export default function Algorithms() {
                 marginTop: "0.5rem",
               }}
             >
-              <AiFillTablet style={{ fontSize: "16px", color: "#5e72e4" }} />
+              <AiFillTablet
+                style={{ fontSize: "16px", color: "var(--ifm-color-primary)" }}
+              />
               <Link> &nbsp;&nbsp; </Link>
               <h3
                 className="hero__title fade-in-up"
@@ -205,7 +207,9 @@ export default function Algorithms() {
                 marginTop: "0.5rem",
               }}
             >
-              <AiFillSliders style={{ fontSize: "16px", color: "#087ce8" }} />
+              <AiFillSliders
+                style={{ fontSize: "16px", color: "var(--simpo-algorithm-blue)" }}
+              />
               <Link> &nbsp;&nbsp; </Link>
               <h3
                 className="hero__title_blue fade-in-up"
@@ -239,7 +243,9 @@ export default function Algorithms() {
                 marginTop: "0.5rem",
               }}
             >
-              <AiFillFund style={{ fontSize: "16px", color: "#62aa57" }} />
+              <AiFillFund
+                style={{ fontSize: "16px", color: "var(--simpo-algorithm-green)" }}
+              />
               <Link> &nbsp;&nbsp; </Link>
               <h3
                 className="hero__title_green fade-in-up"
@@ -272,7 +278,9 @@ export default function Algorithms() {
                 marginTop: "0.5rem",
               }}
             >
-              <AiFillDatabase style={{ fontSize: "16px", color: "#aa5757" }} />
+              <AiFillDatabase
+                style={{ fontSize: "16px", color: "var(--simpo-algorithm-red)" }}
+              />
               <Link> &nbsp;&nbsp; </Link>
               <h3
                 className="hero__title_red fade-in-up"

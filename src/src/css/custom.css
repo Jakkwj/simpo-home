@@ -41,9 +41,13 @@
   /* --ifm-color-hero-title: linear-gradient(135deg, #1e293b 0%, #3b82f6 50%, #06b6d4 100%); */
   /* --ifm-color-hero-title: linear-gradient(135deg,#7687e4 0%,#5e72e4 65%, #3b3b62 100%); */
   --ifm-color-hero-title: linear-gradient(135deg, #5757aa 0%, #5e72e4 35%, #8997e4 100%);
+  --simpo-algorithm-blue: #087ce8;
+  --simpo-algorithm-green: #62aa57;
+  --simpo-algorithm-red: #aa5757;
 
   /* --refine-card-bg: linear-gradient(135deg, rgba(30, 41, 59, 0.9) 0%, rgba(51, 65, 85, 0.9) 100%); */
   --refine-card-bg: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 50%, #e2e8f0 100%);
+  --refine-card-border: rgba(226, 232, 240, 0.6);
 
   --refine-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.3), 0 1px 2px 0 rgba(0, 0, 0, 0.2);
   --refine-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
@@ -52,20 +56,60 @@
 
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
-[data-theme='dark'] {
-  /* --ifm-background-color: #eee; */
-  /* --ifm-footer-background-color: #eee; */
-  --ifm-color-primary: #3b3b62;
-  --ifm-color-primary-dark: #21af90;
-  --ifm-color-primary-darker: #1fa588;
-  --ifm-color-primary-darkest: #1a8870;
-  --ifm-color-primary-light: #29d5b0;
-  --ifm-color-primary-lighter: #32d8b4;
-  --ifm-color-primary-lightest: #4fddbf;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
-  --hero-border-color: rgba(0, 0, 0, 0.1);
-  --ifm-color-hero-title: linear-gradient(135deg, #f9f9f9 0%, #b3cb3e 50%, #b2caa7 100%);
+html[data-theme='dark'] {
+  --ifm-background-color: #161922;
+  --ifm-background-surface-color: #222737;
+  --ifm-heading-color: #e1e6ef;
+  --ifm-color-content: #cbd2de;
+  --ifm-color-content-secondary: #a2adc1;
+  --ifm-hr-background-color: #363d4c;
+  --ifm-color-primary: #aab7ff;
+  --ifm-color-primary-dark: #8f9fff;
+  --ifm-color-primary-darker: #8193fa;
+  --ifm-color-primary-darkest: #7486ec;
+  --ifm-color-primary-light: #bdc7ff;
+  --ifm-color-primary-lighter: #cbd3ff;
+  --ifm-color-primary-lightest: #e2e7ff;
+  --ifm-color-primary-contrast-background: #2a355b;
+  --ifm-color-primary-contrast-foreground: #e2e7ff;
+  --docusaurus-highlighted-code-line-bg: rgba(170, 183, 255, 0.16);
+  --hero-border-color: #353e53;
+  --ifm-color-hero-title: linear-gradient(135deg, #edf0ff 0%, #aab7ff 55%, #9aabff 100%);
+  --simpo-algorithm-blue: #81c3ff;
+  --simpo-algorithm-green: #91db97;
+  --simpo-algorithm-red: #ffa990;
+  --refine-gradient-bg: linear-gradient(135deg, #191e2d 0%, #202638 55%, #242c40 100%);
+  --refine-card-bg: linear-gradient(135deg, #252c40 0%, #1d2333 100%);
+  --refine-card-border: #39425a;
+  --simpo-announcement-background: var(--ifm-background-surface-color);
+}
+
+html[data-theme='dark'].blog-wrapper article > header > h2 > a:not(:hover, :focus-visible) {
+  color: inherit;
+}
+
+html[data-theme='dark'].blog-wrapper article > header > .margin-vert--md,
+html[data-theme='dark'].blog-wrapper aside > nav .clean-list a:not(:hover, :focus-visible) {
+  color: var(--ifm-color-content-secondary);
+}
+
+html[data-theme='dark'] .theme-admonition-info {
+  --ifm-alert-background-color: #202939;
+  --ifm-alert-foreground-color: var(--ifm-color-content);
+  --ifm-alert-border-color: #809ae0;
+  --ifm-alert-border-left-width: 3px;
+  --ifm-link-color: var(--ifm-color-primary);
+  --ifm-link-hover-color: var(--ifm-color-primary-light);
+}
+
+html[data-theme='dark'] .theme-announcement-bar .close {
+  color: var(--ifm-font-color-base);
+}
+
+/* Mermaid draws completed tasks with pale labels on pale bars in its dark theme. */
+html[data-theme='dark'] .hero .docusaurus-mermaid-container rect.task[class*='done'] {
+  fill: #354675 !important;
+  stroke: var(--ifm-color-primary) !important;
 }
 
 .hero {
@@ -94,6 +138,34 @@
   }
 }
 
+/* Leave room for the theme switch and the full brand above the mobile breakpoint. */
+@media (min-width: 997px) and (max-width: 1170px) {
+  .navbar {
+    --ifm-navbar-item-padding-horizontal: 0.375rem;
+  }
+}
+
+@media (min-width: 997px) and (max-width: 1050px) {
+  html[lang='en'] .navbar .DocSearch-Button-Keys {
+    display: none;
+  }
+}
+
+/* Keep the headings and paper summaries readable on the case index pages. */
+.plugin-id-default .theme-doc-breadcrumbs + header h1 {
+  font-size: min(3rem, 9vw);
+}
+
+.plugin-id-default .theme-doc-breadcrumbs + header + article .card .text--truncate {
+  white-space: normal;
+}
+
+/* Show the full textbook title even when it takes more than two lines. */
+.case-textbook .menu__link--sublist > span {
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+}
+
 /* https://github.com/facebook/jest/blob/main/website/src/css/docusaurusTheme.css */
 .header-github-link:hover {
   opacity: 0.6;
@@ -103,13 +175,6 @@
 /* html[data-theme='light'] {
   --ifm-background-surface-color: #3b3b62;
 } */
-
-html[data-theme='dark'] {
-  /* --ifm-background-surface-color: #303846; */
-  --ifm-background-surface-color: #303846;
-  /* --ifm-background-surface-color: linear-gradient(to right, #303846, #eee); */
-}
-
 
 /* .footer--dark {
   --ifm-footer-background-color: linear-gradient(
@@ -124,7 +189,20 @@ html[data-theme='dark'] {
 .footer {
   --ifm-footer-background-color: #3b3b62;
   /* --ifm-footer-background-color: #F5F6F7; */
+}
 
+.footer__copyright,
+.footer__copyright a {
+  color: grey;
+}
+
+html[data-theme='dark'] .footer {
+  --ifm-footer-background-color: var(--ifm-background-color);
+}
+
+html[data-theme='dark'] .footer__copyright,
+html[data-theme='dark'] .footer__copyright a {
+  color: var(--ifm-color-emphasis-700);
 }
 
 .header-github-link:before {
@@ -231,10 +309,9 @@ html[data-theme='dark'] .cncf-logo {
 }
 
 /* The container <div> - needed to position the dropdown content */
-.dropdown {
+.dropdown:not(.navbar__item) {
   position: relative;
   display: inline-block;
-
 }
 
 /* Dropdown Content (Hidden by Default) */
@@ -335,9 +412,8 @@ html[data-theme='dark'] .cncf-logo {
 
 .custom-tabs-container {
   --tab-background-active: #cbd5e1;
+  --tab-background-hover: rgba(209, 213, 219, 0.3);
   --tab-text-color: #64748b;
-  /* --tab-text-color: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); */
-  --tab-text-color-active: #475569;
   --transition-duration: 0.3s;
   --transition-easing: cubic-bezier(0.4, 0, 0.2, 1);
   margin-top: 2rem;
@@ -348,6 +424,11 @@ html[data-theme='dark'] .cncf-logo {
 
 }
 
+html[data-theme='dark'] .custom-tabs-container {
+  --tab-background-active: var(--ifm-color-primary-light);
+  --tab-background-hover: var(--ifm-hover-overlay);
+  --tab-text-color: var(--ifm-color-emphasis-700);
+}
 
 
 .custom-tabs .tabs__item {
@@ -374,7 +455,7 @@ html[data-theme='dark'] .cncf-logo {
 }
 
 .custom-tabs .tabs__item:hover {
-  background: rgba(209, 213, 219, 0.3);
+  background: var(--tab-background-hover);
   color: var(--tab-text-color);
   /* transform: scale(1.02); */
 }
@@ -382,8 +463,7 @@ html[data-theme='dark'] .cncf-logo {
 .custom-tabs .tabs__item--active {
   /* background: #3b82f6; */
   background: var(--ifm-color-primary);
-  /* color: var(--tab-text-color-active); */
-  color: white;
+  color: var(--ifm-font-color-base-inverse);
   border: none;
   /* transform: scale(1.05); */
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -392,6 +472,10 @@ html[data-theme='dark'] .cncf-logo {
 .custom-tabs .tabs__item--active:hover {
   background: var(--tab-background-active);
   /* transform: scale(1.05); */
+}
+
+html[data-theme='dark'] .custom-tabs .tabs__item--active:hover {
+  color: var(--ifm-font-color-base-inverse);
 }
 
 /* 移除默认的下划线 */
@@ -598,7 +682,7 @@ html[data-theme='dark'] .cncf-logo {
   font-size: 3.5rem;
   font-weight: 800;
   /* background: linear-gradient(135deg, #e85708 0%, #c55f16 50%, #cc851c 100%); */
-  background: linear-gradient(135deg, #aa5757 0%, #e4965e 35%, #e4a989 100%);
+  background: linear-gradient(135deg, var(--simpo-algorithm-red) 0%, #e4965e 35%, #e4a989 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -608,7 +692,7 @@ html[data-theme='dark'] .cncf-logo {
 .hero__title_green {
   font-size: 3.5rem;
   font-weight: 800;
-  background: linear-gradient(135deg, #62aa57 0%, #70e45e 35%, #9ae489 100%);
+  background: linear-gradient(135deg, var(--simpo-algorithm-green) 0%, #70e45e 35%, #9ae489 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -618,11 +702,19 @@ html[data-theme='dark'] .cncf-logo {
 .hero__title_blue {
   font-size: 3.5rem;
   font-weight: 800;
-  background: linear-gradient(135deg, #087ce8 0%, #169fc5 50%, #1cb7cc 100%);
+  background: linear-gradient(135deg, var(--simpo-algorithm-blue) 0%, #169fc5 50%, #1cb7cc 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
   margin-bottom: 1.5rem;
+}
+
+html[data-theme='dark'] .hero__title_blue {
+  background-image: linear-gradient(135deg, var(--simpo-algorithm-blue), #61e0f0);
+}
+
+html[data-theme='dark'] .hero__title_red {
+  background-image: linear-gradient(135deg, var(--simpo-algorithm-red), #ffc491);
 }
 
 .hero__subtitle {
@@ -652,7 +744,7 @@ html[data-theme='dark'] .cncf-logo {
   /* background: var(--gradient-bg-banner); */
 
   background: var(--ifm-color-primary);
-  color: white;
+  color: var(--ifm-font-color-base-inverse);
   border: none;
   /* border-radius: 12px; */
   /* padding: 0.75rem 1.5rem; */
@@ -678,7 +770,7 @@ html[data-theme='dark'] .cncf-logo {
 .refine-button:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 15px -3px rgba(59, 130, 246, 0.4);
-  color: white;
+  color: var(--ifm-font-color-base-inverse);
   text-decoration: none;
 }
 
@@ -765,8 +857,8 @@ html[data-theme='dark'] .cncf-logo {
 
 /* 统一的卡片样式 - Refine.dev 风格 */
 .refine-card {
-  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 50%, #e2e8f0 100%);
-  border: 1px solid rgba(226, 232, 240, 0.6);;
+  background: var(--refine-card-bg);
+  border: 1px solid var(--refine-card-border);
   border-radius: 16px;
   padding: 2rem;
   box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1),

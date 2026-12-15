@@ -97,30 +97,26 @@ DataSet 的公开 Flow 单位是 `m³/d`。SIMPO 在内部先把 Flow 转成 `m�
 
 ### Inflow/Flow 的偏移顺序 {#inflowflow-的偏移顺序}
 
-如果 `Solution.Variable` 中的 Inflow 或 Flow 初始值与 DataSet 首值不同，SIMPO
-会把差值加到整个对应时间序列（并将结果限制为非负）。然后才进行稳态平均：
+稳态平均使用项目实际采用的 Flow 和 Inflow。SIMPO 先将 DataSet 记录与项目保存的 **Value** 对齐，并将平移后的流量或组分序列限制为非负，再按所选方式平均。对流量和转换系数为 1 的一对一进水指标：
 
 ```text
-实际输入序列 = DataSet 序列 + (Solution 初始值 - DataSet 首值)
-稳态输入值 = 实际输入序列的平均值
+偏移量 = 项目 Value − DataSet 首行值
+各时刻的实际输入 = max(0, 该时刻的 DataSet 数值 + 偏移量)
 ```
 
-因此，稳态结果中的 Inflow 和 Flow 反映的是偏移后的边界输入，而不是偏移前的
-DataSet 平均值。
+如果进水指标使用其他转换系数或包含多个组分，则先按指标单位计算项目基准，再分配到组分。[核对 DataSet 输入偏移](../../DataSet/Edit/Detail/Inputs.mdx#input-offset)
 
 ### 从偏移到稳态结果的例子 {#从偏移到稳态结果的例子}
 
 假设一个进水 `In1` 有三个事件，时间单位为小时：
 
-| 时间 | DataSet Flow (`m³/d`) | 拆分后的 `S_U` (`mg/L`) |
+| 时间 | DataSet Flow (`m³/d`) | DataSet 中的 `S_U` (`mg/L`) |
 | ---: | ---: | ---: |
 | 0 | 1000 | 40 |
 | 1 | 2000 | 60 |
 | 3 | 3000 | 80 |
 
-`Solution.Variable` 将 `Flow_In1` 的初始值设为 `1500 m³/d`，将 COD 对应的
-`S_U` 初始值设为 `50 mg/L`。这里的 `S_U` 是 Conversion 根据 COD 等综合指标
-拆分后的实际进水组分；如果 DataSet 直接提供 `S_U`，计算过程相同。因此先计算偏移量：
+本例假设 DataSet 直接提供 `S_U`，转换系数为 1。在项目变量表中，把该流量的 **Value** 设为 `1500 m³/d`，该股进水中 `S_U` 的 **Value** 设为 `50 mg/L`。因此偏移量为：
 
 ```text
 Flow 偏移量 = 1500 - 1000 = 500 m³/d
@@ -245,9 +241,9 @@ SIMPO 将 `Steady-State` 和 `Dynamic` 视为两种不同的计算阶段：
 | 阶段 | `Solution.Constraint` | 输入边界 | 结束方式 |
 | --- | --- | --- | --- |
 | Steady-State | 配置后应用。约束值按所选稳态输入方法平均，不做流量加权。 | 使用压缩后的恒定 Inflow/Flow。 | 通过真实时间窗口判据后结束。 |
-| Dynamic | 应用。每个接受的计算步将约束组分写回指定值。 | 使用原始时间序列。 | 运行到 Measured 的最后时间。 |
+| Dynamic | 应用。每个接受的计算步将约束组分写回指定值。 | 使用按项目基准对齐后的流量和进水时间序列。 | 运行到 Measured 的最后时间。 |
 | `steady_state_then_dynamic` 的第一段 | 使用稳态平均后的约束值。 | 使用稳态平均输入。 | 通过稳态判据后保存状态。 |
-| `steady_state_then_dynamic` 的第二段 | 应用。 | 恢复原始动态输入。 | 从保存的稳态状态继续运行。 |
+| `steady_state_then_dynamic` 的第二段 | 应用。 | 使用随时间变化的流量和进水序列，偏移量与稳态阶段相同。 | 从保存的稳态状态继续运行。 |
 
 保存的 `Component` 是反应、水力输运及已配置 Constraint 共同作用后实际接受的
 状态；达到判据后不会把 `BioReaction` 置零。维持约束浓度可能需要补偿，应结合

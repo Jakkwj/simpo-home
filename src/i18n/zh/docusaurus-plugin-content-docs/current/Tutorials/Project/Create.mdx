@@ -9,7 +9,7 @@ import createDemo from '@site/static/img/tutorials/project/create-zh.gif'
 import importWorkbookDemo from '@site/static/img/tutorials/project/import-zh.gif'
 import clonePublicDemo from '@site/static/img/tutorials/project/clone-public-zh.gif'
 
-一个项目关联一个生化模型和一个数据集。项目的**求解配置 / Solution** 保存本项目的变量初值，以及如何将模型组分换算为可与实测数据比较的指标。新建项目为个人私有草稿（版本 0）。
+一个项目关联一个生化模型和一个数据集。项目的**求解配置 / Solution** 保存本项目的变量基准值，以及将模型组分换算为实测指标的关系。新建项目为个人私有草稿（版本 0）。
 
 ## 从项目列表新建 {#从-project-列表新建}
 
@@ -33,4 +33,6 @@ import clonePublicDemo from '@site/static/img/tutorials/project/clone-public-zh.
 
 ## 第一次计算前 {#第一次计算前}
 
-在[详情 → 求解配置](./Edit/Detail/Variables.mdx)中核对变量初值，再到[转换关系](./Edit/Detail/Conversions.mdx)检查实测指标如何由模型组分算出。相同符号可以使用初始的一一对应关系，名称或测量含义不同的指标需要核对单位和换算系数。检查数据集的流量、池间连接和实测序列，点击**解析保存**，然后打开[计算控制台](./Calculation.mdx)。
+**计算实际采用的变量基准值，以项目中保存的「值 / Value」列为准。** 打开[详情 → 求解配置，核对「值」列](./Edit/Detail/Variables.mdx#value)。新建项目时，如果没有导入求解配置工作簿，生化模型提供参数默认值，数据集提供池体容积等起始数据。例如，生化模型中 `mu_H` 的默认值为 6 d⁻¹，在项目的「值」列填入 5.5 d⁻¹ 并保存后，该项目的基准模拟就使用 5.5 d⁻¹。
+
+在[转换关系](./Edit/Detail/Conversions.mdx)检查实测指标如何由模型组分算出。相同符号可以使用初始的一一对应关系，名称或测量含义不同的指标需要核对单位和换算系数。检查数据集的流量、池间连接和实测序列，点击**解析保存**，然后打开[计算控制台](./Calculation.mdx)。

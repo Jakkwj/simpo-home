@@ -125,6 +125,12 @@
   height: 256px;
 }
 
+:global(html[data-theme='dark']) .feature,
+:global(html[data-theme='dark']) .featureMobile,
+:global(html[data-theme='dark']) .featureReverse {
+  background: var(--refine-card-bg);
+}
+
 @media screen and (max-width: 768px) {
   .featureImage {
     height: 192px;

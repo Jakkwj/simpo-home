@@ -150,11 +150,11 @@
     "description": "The label of the link targeting the tag list page"
   },
   "theme.colorToggle.ariaLabel": {
-    "message": "切换浅色/暗黑模式（当前为{mode}）",
+    "message": "切换浅色和深色模式（当前为{mode}）",
     "description": "The ARIA label for the navbar color mode toggle"
   },
   "theme.colorToggle.ariaLabel.mode.dark": {
-    "message": "暗黑模式",
+    "message": "深色模式",
     "description": "The name for the dark color mode"
   },
   "theme.colorToggle.ariaLabel.mode.light": {
@@ -335,6 +335,24 @@
   "theme.tags.tagsPageTitle": {
     "message": "标签",
     "description": "The title of the tag list page"
+  },
+  "home.cases.title": {
+    "message": "案例研究"
+  },
+  "home.cases.all": {
+    "message": "全部案例"
+  },
+  "home.cases.bsm1": {
+    "message": "BSM1 基准测试"
+  },
+  "home.cases.bsm1.text": {
+    "message": "比较开环与闭环控制下的出水水质"
+  },
+  "home.cases.papers": {
+    "message": "论文复现"
+  },
+  "home.cases.papers.text": {
+    "message": "将模拟曲线与论文结果逐一对照"
   },
   "Quick Start": {
     "message": "快速入门"

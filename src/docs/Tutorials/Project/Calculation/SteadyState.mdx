@@ -110,35 +110,26 @@ time series.
 
 ### Inflow/Flow Shift Order {#inflowflow-shift-order}
 
-When a `Solution.Variable` Inflow or Flow initial value differs from the first
-DataSet value, SIMPO adds that difference to the complete corresponding time
-series and clips the result at zero. Steady-state averaging then runs on this
-shifted series:
+Steady-state averaging uses the project's effective Flow and Inflow. SIMPO first aligns the DataSet records to the project's saved **Value**, applies the nonnegative limit to the resulting flow or component series, and then calculates the selected average. For Flow and a directly mapped influent target with coefficient 1:
 
 ```text
-effective input series = DataSet series + (Solution initial - DataSet first value)
-steady-state input = average(effective input series)
+offset = project Value − first DataSet value
+effective input at each time = max(0, DataSet value at that time + offset)
 ```
 
-Consequently, the Inflow and Flow values in the steady-state result describe
-the shifted boundary inputs actually supplied to the solver, not the average
-of the unshifted DataSet.
+For other conversion coefficients or a composite influent target, SIMPO works out the baseline in target units before distributing the input. [Check a DataSet input offset](../../DataSet/Edit/Detail/Inputs.mdx#input-offset)
 
 ### Example: From Shift to Steady-State Result {#example-from-shift-to-steady-state-result}
 
 Suppose an influent named `In1` has three events, with time measured in hours:
 
-| Time | DataSet Flow (`m³/d`) | Split `S_U` (`mg/L`) |
+| Time | DataSet Flow (`m³/d`) | DataSet `S_U` (`mg/L`) |
 | ---: | ---: | ---: |
 | 0 | 1000 | 40 |
 | 1 | 2000 | 60 |
 | 3 | 3000 | 80 |
 
-Set the `Solution.Variable` initial value of `Flow_In1` to `1500 m³/d` and the
-initial value of the COD-related `S_U` to `50 mg/L`. Here `S_U` is the actual
-influent component obtained when Conversion splits COD and other aggregate
-targets. If the DataSet directly provides `S_U`, the same calculation applies.
-The offsets are:
+Assume the DataSet supplies `S_U` directly and its conversion coefficient is 1. In the project's variable table, set **Value** to `1500 m³/d` for the flow and `50 mg/L` for `S_U` at this inlet. The offsets are:
 
 ```text
 Flow offset = 1500 - 1000 = 500 m³/d
@@ -277,9 +268,9 @@ SIMPO treats `Steady-State` and `Dynamic` as different calculation phases:
 | Phase | `Solution.Constraint` | Boundary input | Stop condition |
 | --- | --- | --- | --- |
 | Steady-State | Enabled when configured, using constraint values averaged with the selected steady-state input method, without flow weighting. | Compressed constant Inflow/Flow. | Ends after the real-time window test passes. |
-| Dynamic | Enabled. Constrained components are written back after every accepted step. | Original time series. | Runs to the final Measured time. |
+| Dynamic | Enabled. Constrained components are written back after every accepted step. | Time-varying Flow and Inflow aligned to the project baseline. | Runs to the final Measured time. |
 | First phase of `steady_state_then_dynamic` | Uses the steady-state averaged constraint values. | Steady-state averaged inputs. | Saves the state after convergence. |
-| Second phase of `steady_state_then_dynamic` | Enabled. | Original dynamic inputs. | Continues from the saved steady state. |
+| Second phase of `steady_state_then_dynamic` | Enabled. | Time-varying Flow and Inflow with the same project offsets as in the first phase. | Continues from the saved steady state. |
 
 The exported `Component` sheet contains the accepted state after reactions,
 hydraulic transport, and any configured Constraints. Reactions are not set to

@@ -236,6 +236,20 @@ Draft Project，并将已有结果标记为需要重算。不要只提交温度�
 | [`me`](./SimpoCLI/me) | 验证 Token，并显示身份和 scope | 有效 Token |
 | [`logout`](./SimpoCLI/logout) | 删除本地保存的 Token 文件，但不会撤销服务器 Token | 无 |
 
+### Dash 分组
+
+用 `get-collections` 查看分组的 `id` 和父组的 `parentId`。Project、BioModel 和 DataSet 各有自己的分组，`--resource-type` 分别取 `project`、`biomodel`、`dataset`。下面以 Project 为例，请将占位符替换为自己的分组 ID 和草稿 ID。
+
+```text
+simpo get-collections --resource-type project
+simpo create-collection --resource-type project --name "校准方案" --parent-id PARENT_ID
+simpo move-to-collection GROUP_ID --resource-type project --resource-id DRAFT_ID_1 --resource-id DRAFT_ID_2
+simpo get-projects --collection-id GROUP_ID
+simpo remove-from-collection GROUP_ID --resource-type project --resource-id DRAFT_ID_1
+```
+
+省略 `--parent-id` 可创建顶层分组。草稿移入新组会自动离开原组，移出后仍可在个人资源列表中找到。用 `get-projects`、`get-biomodels` 或 `get-datasets` 的 `--collection-id` 参数可分页查看组内的直接成员。查询分组和成员需要 `read` 权限，创建分组和移入移出需要 `write` 权限。
+
 ### BioModel
 
 | 命令 | 功能 | 所需 scope |

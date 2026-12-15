@@ -1,0 +1,209 @@
+---
+title: Thiosulfate-driven denitrification and anammox
+sidebar_label: TDDA
+description: Compare 26 simulated curves in Figures 2 and 3 with four SIMPO batch runs. See how the initial biomass affects early thiosulfate uptake and later nitrogen production.
+---
+
+import links from '@site/src/data/deng2021Links.json';
+import CurveComparison from '@site/src/components/Deng2021';
+import styles from '@site/src/components/CurveMetrics/styles.module.css';
+import Nse from '@site/src/components/CurveMetrics/ReportedNse';
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment';
+
+<PreviewFragment />
+
+# Thiosulfate-driven denitrification and anammox
+
+> Deng, Y.-F., Tang, W.-T., Huang, H., Qian, J., Wu, D., & Chen, G.-H. (2021). [Development of a kinetic model to evaluate thiosulfate-driven denitrification and anammox (TDDA) process](https://doi.org/10.1016/j.watres.2021.117155). *Water Research, 198*, Article 117155. DOI 10.1016/j.watres.2021.117155
+
+Sulfur-oxidizing bacteria can supply nitrite to anammox bacteria by reducing nitrate. They can also compete with anammox bacteria for that same nitrite. Deng et al. (2021) studied both interactions in a model of thiosulfate-driven denitrification and anammox (TDDA).
+
+**Can the published parameters reproduce the authors’ curves if we estimate the missing initial biomass?** We get a close match for anammox alone and for the mixed culture supplied with nitrite. When the bottles start with nitrate, SIMPO consumes thiosulfate too slowly in the first few minutes. Increasing the initial biomass then makes the later reactions too fast.
+
+| Figure | Batch | Weighted NSE | Main finding |
+| --- | --- | ---: | --- |
+| [2a–b](#fig2ab) | A1 · Denitrification | 0.91947 | Thiosulfate is 44.35 mg S/L above the published curve at 8 min. |
+| [2c](#fig2c) | A2 · Anammox | 0.99978 | All four nitrogen curves agree within 0.36 mg N/L. |
+| [3a–b](#fig3ab) | B1 · Nitrate and ammonium | 0.94058 | The early thiosulfate gap persists when both populations are present. |
+| [3c–d](#fig3cd) | B2 · Nitrite and ammonium | 0.99237 | Nitrogen curves agree closely. Thiosulfate uptake lags near 0.6 h. |
+
+[Paper summary](/resource/10.1016/j.watres.2021.117155) · [Related BioModels, DataSets and Projects](/resource/Catalog?doi=10.1016%2Fj.watres.2021.117155) · [Public projects and rerun instructions](#replay)
+
+[Summary and analysis](#summary) · [Why the simulations differ](#reproduction-gaps) · [Time series CSV](/files/deng-2021/curves.csv) · [Biomass estimates and errors CSV](/files/deng-2021/metrics.csv)
+
+## What do the plots compare? {#comparison}
+
+Figures 2 and 3 show **four batch tests**. The authors used A1 and A2 for calibration, then B1 and B2 for validation. Our comparison uses the authors’ AQUASIM and MATLAB simulation curves on pages 5–6. We excluded all experimental markers. This tests how well we can reconstruct published model output. It cannot establish accuracy against independent measurements.
+
+We read the centers of visible line segments in the raster images embedded in the PDF. After calibrating the axes, we rounded times to the nearest second and retained **816 readings across 26 curves**. Where symbols obscured a curve, we left a gap. We reconstructed the 26 starting values separately from the visible intercepts, nominal doses and mass balances.
+
+- **Open circles** mark the published simulation readings. Move the pointer or drag the time cursor to compare outputs across a batch. A dash means there is no reference reading for that variable at the selected time.
+- **Max. error** jumps to the largest absolute difference on that curve. The root mean square error (RMSE) uses all paired readings after time zero, even when the plot is zoomed in.
+- Each panel shows the **Nash–Sutcliffe efficiency (NSE)** for that target in the SIMPO report, including the reconstructed start. Values closer to 1 indicate closer agreement. Selecting the refit shows both scores together. The **weighted NSE** at the top averages the scores within each batch, with equal weights except for [B2 nitrate](#fig3cd).
+
+We kept all 19 parameters fixed and estimated the initial concentrations of active sulfur-oxidizing bacteria (`X_SOB`) in A1 and anammox bacteria (`X_AMX`) in A2. The main B1 and B2 simulations carry over both estimates unchanged. Select **Refit biomass per batch** to see the effect of fitting both biomass concentrations to that batch’s own curves.
+
+## Figure 2a–b · How fast does thiosulfate disappear in A1? {#fig2ab}
+
+In A1, nitrate accepts electrons as bacteria oxidize thiosulfate. Sulfate and elemental sulfur appear together. The bacteria can then use the accumulated elemental sulfur to continue denitrification after thiosulfate runs out.
+
+<CurveComparison batch="A1" />
+
+Select **Zoom to first 18 min** and choose **Max. error** for thiosulfate. At 8 min the paper shows about **13.07 mg S/L** remaining. SIMPO gives **57.42 mg S/L** with an initial `X_SOB` of 299.06 mg COD/L. The error is easy to miss on a 17 h axis. By 16.61 h the sulfate curves are close, at 175.37 mg S/L in the paper and 174.95 mg S/L in SIMPO.
+
+<details>
+<summary>Why does the A1 project include 1 mg N/L of ammonium?</summary>
+
+Table 2 lists no ammonium dose for A1. In Table S1, processes P1–P4 consume ammonium for growth, but the rates in Table 3 have no ammonium limitation. Starting at zero drives the calculated concentration negative and stops the solver.
+
+With 134.1 mg S/L of thiosulfate and no initial elemental sulfur, an upper bound on assimilation is 134.1 × (0.0905 + 0.0276/2) × 0.07 ≈ 0.98 mg N/L. We assumed a background of **1 mg N/L** to cover that demand. With `X_AMX` set to zero, ammonium has no effect on the active rates in A1. A second run at 2 mg N/L gave identical values for all six targets at all 183 saved times.
+
+</details>
+
+## Figure 2c · Which starting nitrite concentration explains A2? {#fig2c}
+
+Table 2 gives a nominal nitrite dose of 40 mg N/L. The simulated N₂ curve levels off near 76.3 mg N/L. In the anammox reaction in Table S1, each unit of nitrite nitrogen consumed produces `2 / (1 + Y_AMX / 1.14)` units of N₂ nitrogen. With `Y_AMX` = 0.159, consuming 40 mg N/L of nitrite could produce only about 70.2 mg N/L of N₂.
+
+<CurveComparison batch="A2" />
+
+The reconstructed nitrite intercept of **43.4 mg N/L** gives a final N₂ concentration of 76.18 mg N/L. We set initial ammonium and nitrate to 46.0 and 4.8 mg N/L, respectively, and fitted only `X_AMX`, obtaining 304.94 mg COD/L. Across the four curves, the largest difference is 0.36 mg N/L for ammonium at 5.45 h. Figure 2 reports total N₂, so the project adds the two production pathways.
+
+## Figure 3a–b · Does anammox change the early discrepancy in B1? {#fig3ab}
+
+B1 starts with nitrate, ammonium and thiosulfate. Reduction of nitrate supplies nitrite to both populations. Figure 3 separates nitrogen gas produced by denitrification (`S_N2D`, DEN) from that produced by anammox (`S_N2A`, AMX).
+
+<CurveComparison batch="B1" />
+
+At 5 min 40 s the published thiosulfate curve is at **12.30 mg S/L**. SIMPO gives **38.84 mg S/L**. Zoom in and switch on the batch fit. The two SIMPO traces nearly overlap during the rapid decline.
+
+Refitting brings the thiosulfate RMSE down from 11.49 to 11.28 mg S/L. At the same time, the RMSE for cumulative N₂ rises from 0.57 to 0.88 mg N/L for denitrification and from 1.34 to 2.16 mg N/L for anammox. The overall score improves slightly while both gas curves move farther from the reference.
+
+## Figure 3c–d · How well do the A estimates transfer to B2? {#fig3cd}
+
+B2 starts with nitrite in place of nitrate. Both populations can consume nitrite immediately. The two gas curves show how the model allocates nitrogen between the pathways.
+
+<CurveComparison batch="B2" />
+
+With the A estimates, the five nitrogen curves stay within 0.84 mg N/L of the reference readings. The largest sulfur discrepancy occurs at 0.596 h, when SIMPO gives 28.81 mg S/L of thiosulfate and the paper shows 23.47 mg S/L. Refitting reduces its RMSE from 3.28 to 2.46 mg S/L, but the nitrite RMSE rises from 0.25 to 0.52 mg N/L.
+
+**Why is nitrate excluded from the B2 score?** Its published curve lies almost on the zero axis. Its variation is smaller than the line width, so the variance in the NSE denominator is tiny. The individual NSE is −5.91 even though the maximum absolute difference is just 0.074 mg N/L. We set its weight to zero and kept all 19 readings in the plot and CSV.
+
+## Can one biomass concentration explain both phases? {#kinetics}
+
+The first two sulfur reactions consume thiosulfate. The next two consume elemental sulfur. **All four rates scale with the same active biomass.** We checked the effect of changing only initial `X_SOB` in a separate LSODA calculation using the published equations. For this check we held `X_AMX` at zero in A1 and 310 mg COD/L in B1. The two trial values below are in mg COD/L.
+
+| Quantity and time | Published curve | `X_SOB` = 300 | `X_SOB` = 550 |
+| --- | ---: | ---: | ---: |
+| A1 · Thiosulfate at 0.166 h (mg S/L) | 5.37 | 42.37 | 6.85 |
+| A1 · N₂ at 4.294 h (mg N/L) | 13.08 | 14.46 | 24.23 |
+| B1 · Thiosulfate at 0.123 h (mg S/L) | 4.41 | 28.35 | 6.68 |
+| B1 · Sulfate at 2.682 h (mg S/L) | 110.02 | 110.15 | 125.77 |
+
+At the higher biomass concentration, the early thiosulfate readings come much closer. By 4.294 h, however, A1 has produced nearly twice as much N₂ as the published curve shows. The same change overshoots B1 sulfate by about 16 mg S/L.
+
+<details>
+<summary>How tightly do the two phases constrain the initial biomass?</summary>
+
+For the early phase, set both electron acceptor saturation factors to their maximum of 1. Integrating the thiosulfate term gives a lower bound on the average biomass over the first `t` hours. With `S` denoting thiosulfate in mg S/L, the bound is `24 Y_SOB1 [S(0) − S(t) + K_S2O3 ln(S(0)/S(t))] / [(mu_SOB1 + mu_SOB2) t]`. Subtracting the maximum possible growth, `(Y_SOB1 + Y_SOB2/2) S(0)`, gives a conservative lower bound on the starting concentration.
+
+For the later phase, A1 produces N₂ at about 2.65 mg N/(L·h) between 4.294 and 11.408 h. B1 produces sulfate at about 8.96 mg S/(L·h) between 0.623 and 2.682 h. Assuming the relevant substrates decrease monotonically across those intervals, their later concentrations bound the minimum rates per unit biomass. Dividing the observed production rates by these minima and allowing for decay gives upper bounds on the starting biomass.
+
+| Batch | Early lower bound (mg COD/L) | Later upper bound (mg COD/L) |
+| --- | ---: | ---: |
+| A1 | 548 | 325 |
+| B1 | 583 | 325 |
+
+The first 10 min of A1 span only about eight pixels. Allowing roughly three pixels in each direction and varying initial thiosulfate by ±2 mg S/L in A1 and ±3.7 mg S/L in B1 still gives disjoint bounds, about 374 versus 346 for A1 and 452 versus 361 for B1. These bounds depend on the assumed substrate histories. The authors’ original simulation files would help distinguish differences in initial states, model implementation and plotting.
+
+</details>
+
+## How to rerun the four batches in SIMPO {#replay}
+
+You can view the <a href={links.model}>TDDA BioModel v1</a>, DataSets and saved public project results without signing in. Each project opens its main Simulation result. In Dash, **Measured** contains the digitized simulation reference and **Predicted** contains the SIMPO output. Choose a target under `Batch` to inspect another curve.
+
+| Figure | Simulation | Estimation | Reference DataSet |
+| --- | --- | --- | --- |
+| 2a–b | <a href={links.A1.project}>A1 · Thiosulfate-driven denitrification</a> | <a href={links.A1.estimation}>SOB biomass</a> | <a href={links.A1.dataset}>A1 · 6 curves</a> |
+| 2c | <a href={links.A2.project}>A2 · Anammox</a> | <a href={links.A2.estimation}>Anammox biomass</a> | <a href={links.A2.dataset}>A2 · 4 curves</a> |
+| 3a–b | <a href={links.B1.project}>B1 · Nitrate and ammonium</a> | <a href={links.B1.estimation}>Both populations</a> | <a href={links.B1.dataset}>B1 · 8 curves</a> |
+| 3c–d | <a href={links.B2.project}>B2 · Nitrite and ammonium</a> | <a href={links.B2.estimation}>Both populations</a> | <a href={links.B2.dataset}>B2 · 8 curves</a> |
+
+The NSE in the Dash simulation report follows the selected target. For example, A1 opens with a thiosulfate NSE of 0.86970. The 0.91947 in the summary combines all six targets.
+
+1. Sign in and [clone a public project to your personal library](../Tutorials/Project/Create.mdx). Check the initial values in `Variable.Value` against the table below. Keep the saved precision for the calculations.
+2. Run **dynamic simulation (SIM)** with Forward Euler, a relative step tolerance of **0.01%**, **100%** output resolution and no concentration constraints. Keep the single mixed tank at 0.0002 m³ and 30 °C with no flow or aeration.
+3. Compare the output in elapsed hours with the [time series CSV](/files/deng-2021/curves.csv). For the A1 and B1 zoom views, multiply hours by 60 to obtain minutes.
+4. To test the effect of biomass, run **Estimation** on the copy with the settings below. Keep the original A estimates in the B projects for the main comparison.
+
+### Initial states, parameters and fitting assumptions {#parameters}
+
+Section 2.2 describes 200 mL of liquid in each 250 mL bottle, with initial pH 8.0. We approximate each batch as constant volume and neglect the volume removed by sampling. The published rates contain no pH or temperature correction. The following starting concentrations combine the nominal conditions in Table 2 with the reconstructed curve intercepts and fitted biomass.
+
+| Initial state | Unit | A1 | A2 | B1 | B2 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Nitrate | mg N/L | 40.5 | 4.8 | 40.9 | 0 |
+| Nitrite | mg N/L | 0 | 43.4 | 0 | 40.65 |
+| Ammonium | mg N/L | 1 | 46 | 40.65 | 40.45 |
+| Thiosulfate | mg S/L | 134.1 | 0 | 83.7 | 80.8 |
+| Sulfate | mg S/L | 44 | 0 | 44 | 42.4 |
+| `X_SOB` | mg COD/L | 299.058 | 0 | 299.058 | 299.058 |
+| `X_AMX` | mg COD/L | 0 | 304.944 | 304.944 | 304.944 |
+
+Initial elemental sulfur, both cumulative N₂ states, inert material (`X_I`) and slowly biodegradable substrate (`X_S`) start at zero. The latter two states have no feedback on these rates.
+
+**Biomass estimation.** We used SCE-UA with three complexes of five samples, a maximum of 240 evaluations, initial value injection and seed 117155. Each fitted biomass concentration had an assumed range of 80–800 mg COD/L. We started A1 and A2 at 300 mg COD/L for the active population, holding the other at zero. A repeat with seed 117156 changed both estimates by less than 0.001 mg COD/L. These effective concentrations depend on the reconstructed starting conditions.
+
+For the optional B fits, we started from the two A estimates. The [metrics CSV](/files/deng-2021/metrics.csv) includes both sets of results. Only the first score in each row below uses the A estimates unchanged.
+
+| Batch | Weighted NSE with A estimates | Weighted NSE after refit | Refitted `X_SOB` (mg COD/L) | Refitted `X_AMX` (mg COD/L) |
+| --- | ---: | ---: | ---: | ---: |
+| B1 | 0.94058 | 0.94558 | 302.933 | 294.493 |
+| B2 | 0.99237 | 0.99370 | 310.042 | 309.293 |
+
+**Model version.** The <a href={links.model}>reproduction model</a> uses 12 components and seven processes from Table 3 and [supplementary Tables S1 and S2](https://ars.els-cdn.com/content/image/1-s2.0-S0043135421003535-mmc1.docx). We fixed all 19 parameters at the Table S2 values, including `mu_SOB1` = 5.4679 d⁻¹. For the ammonium released by decay in P6 and P7, we read the doubled hyphen in Table S1 as a single subtraction, `i_NXB − i_NXI × f_xi`, to account for the nitrogen retained in inert material.
+
+[Earlier public BioModel #748 v3](https://dash.simpowater.com/dashboard/biomodels/public/name/10.1016-j.watres.2021.117155/id/748/did/737) uses 16/14, 24/14, 64/14 and 96/14 for the electron equivalents. This reproduction keeps the printed values 1.14, 1.71, 4.57 and 6.85. The rounding leaves residuals in the theoretical oxygen demand balance. The charge balance also remains open because the model omits protons and buffer species.
+
+## Summary and analysis {#summary}
+
+**A2 and B2 have the closest agreement by weighted NSE.** We estimated the anammox biomass from A2 itself. B2 used the A1 and A2 estimates unchanged. Its largest RMSE among the four nitrogen curves included in the score was just 0.33 mg N/L. With the reconstructed substrate concentrations, the A estimates capture both N₂ pathways in B2 well.
+
+The table shows the largest full-curve RMSE for nitrogen and sulfur separately in each batch. It covers [all 26 simulated curves](/files/deng-2021/metrics.csv) and 816 readings after time zero. B1 and B2 use the A estimates. A2 has no sulfur curves.
+
+The two **target NSE** columns refer to the nitrogen and sulfur curves listed. **Weighted NSE** combines all scored curves in the batch. SIMPO includes the reconstructed starting point in NSE. RMSE uses only readings after time zero. We assess NSE alongside the absolute errors, their timing and the assumptions about initial states, without a fixed cutoff.
+
+| Batch | Weighted NSE | Nitrogen target and RMSE<br/>(mg N/L) | N target NSE | Sulfur target and RMSE<br/>(mg S/L) | S target NSE |
+| --- | ---: | --- | ---: | --- | ---: |
+| [A1 · Figure 2a–b](#fig2ab) | 0.91947 | Nitrite 3.13 | 0.90133 | Thiosulfate 14.67 | 0.86970 |
+| [A2 · Figure 2c](#fig2c) | 0.99978 | Total N₂ production 0.22 | 0.99993 | — | — |
+| [B1 · Figure 3a–b](#fig3ab) | 0.94058 | Nitrate 1.43 | 0.98973 | Thiosulfate 11.49 | 0.85686 |
+| [B2 · Figure 3c–d](#fig3cd) | 0.99237 | Anammox N₂ production 0.33 | 0.99960 | Thiosulfate 3.28 | 0.98344 |
+
+### Why the simulations differ {#reproduction-gaps}
+
+**The largest discrepancies in A1 and B1 occur in the first few minutes after nitrate addition.** With the biomass estimates from A1 and A2, both thiosulfate consumption and the accumulation of sulfur oxidation products lag behind the published curves. The negative nitrate score in B2 reflects the very small variation in the reference. Select a figure to compare the curves or an individual NSE to open the corresponding public SIMPO result.
+
+<div className={styles.gaps}>
+
+| Batch and target | Target NSE | Difference from the paper | Explanation and evidence |
+| --- | ---: | --- | --- |
+| [A1 · Figure 2a](#fig2ab)<br/>Thiosulfate | <Nse project="A1" target="S_S2O3"/> | 44.35 mg S/L higher at 8 min, or 33.1% of the starting concentration. | Under the assumed initial conditions, the [rate equations](#kinetics) imply at least about 374 mg COD/L of initial sulfur oxidizers for the early phase and at most about 346 mg COD/L for the later phase. No single value fits both. |
+| [A1 · Figure 2a](#fig2ab)<br/>Elemental sulfur | <Nse project="A1" target="S_S0"/> | 21.29 mg S/L lower at 7 min 21 s. | Slower thiosulfate uptake may delay elemental sulfur formation. Further oxidation also consumes elemental sulfur, so its concentration alone cannot separate the two rates. |
+| [A1 · Figure 2a](#fig2ab)<br/>Sulfate | <Nse project="A1" target="S_SO4"/> | 22.15 mg S/L lower at 7 min 21 s. | Together, sulfate and elemental sulfur fall short by about 43.4 mg S/L at this time. This suggests slower overall sulfur oxidation. A shift in the split between the two products alone cannot explain the deficit. |
+| [A1 · Figure 2b](#fig2ab)<br/>Nitrite | <Nse project="A1" target="S_NO2"/> | Lower at all 44 readable times after the start, by 6.93 mg N/L at 7 min 21 s. | At 6 min 3 s, nitrate is still 6.87 mg N/L above the published curve. Slower nitrate reduction may limit nitrite production. Further reduction also affects net nitrite accumulation. |
+| [B1 · Figure 3a](#fig3ab)<br/>Nitrite | <Nse project="B1" target="S_NO2"/> | At 102 s, the paper gives 3.43 mg N/L and SIMPO gives 1.54 mg N/L. | Nitrate reduction produces nitrite. Both sulfur oxidizers and anammox bacteria consume it. This curve alone cannot distinguish slower production from faster uptake. Refitting improves nitrite but increases errors in both N₂ curves. |
+| [B1 · Figure 3b](#fig3ab)<br/>Thiosulfate | <Nse project="B1" target="S_S2O3"/> | 26.54 mg S/L higher at 5 min 40 s, or 31.7% of the starting concentration. | The [rate check](#kinetics) implies at least about 452 mg COD/L of initial sulfur oxidizers for the early phase and at most about 361 mg COD/L for the later phase. Raising biomass overpredicts sulfate later on. |
+| [B1 · Figure 3b](#fig3ab)<br/>Elemental sulfur | <Nse project="B1" target="S_S0"/> | At 3 min 39 s, the paper gives 27.01 mg S/L and SIMPO gives 14.76 mg S/L. | At 2 min 53 s, SIMPO still has 19.11 mg S/L more thiosulfate than the published curve. Slower oxidation may delay elemental sulfur formation. Its subsequent oxidation also affects the gap. |
+| [B2 · Figure 3c](#fig3cd)<br/>Nitrate | <Nse project="B2" target="S_NO3"/> | The maximum absolute error is 0.074 mg N/L. This target has zero weight. | The reference stays near zero and spans just 0.0458 mg N/L. With so little variation, the NSE denominator is small enough for an error of this size to drive the score down to −5.91. |
+
+</div>
+
+**Why does more biomass improve only one phase?** In the [fixed-parameter rate check](#kinetics), raising the initial sulfur-oxidizing biomass from 300 to 550 mg COD/L improves the early thiosulfate match in A1. At 4.294 h, however, cumulative N₂ reaches 24.23 mg N/L against 13.08 mg N/L in the paper. Late sulfate is also too high in B1. With these starting conditions and rate equations, adjusting biomass alone cannot reconcile both phases.
+
+**Which curves get worse as weighted NSE improves?** Refitting raises weighted NSE by 0.00500 in B1 and 0.00133 in B2. RMSE falls for all six sulfur curves and rises for seven of the ten nitrogen curves, including all four pathway-specific N₂ curves. Select “Refit biomass per batch” in [Figure 3a](#fig3ab) to see B1 nitrite NSE rise to 0.90422 while denitrification N₂ NSE falls from 0.96765 to 0.92226. For the contribution of each pathway to N₂ production, the original A estimates give a closer match in both batches.
+
+**Why is B2 nitrate NSE negative?** The denominator of NSE is the sum of squared deviations of the reference from its mean. The less the curve varies, the more a given absolute error reduces NSE. The only nitrogen curve that improves after refitting B2 is nitrate, which has zero weight. Even with a weighted NSE of 0.99237, the original B2 run shows a local thiosulfate excess of 5.35 mg S/L near 0.60 h in [Figure 3d](#fig3cd), or 6.6% of the initial concentration.
+
+**What evidence would resolve the remaining uncertainty?** The first 10 minutes in A1 span about eight pixels. The original output for those minutes, actual substrate concentrations at time zero and the implemented rate equations would help distinguish digitization uncertainty from rate differences. Even [A2](#fig2c), with weighted NSE of 0.99978, relies on an initial nitrite concentration of 43.4 mg N/L inferred from N₂ production. The nominal dose was 40 mg N/L.
+
+In [Figure 9 of Ni and Yu (2008)](./NiYu2008.mdx#summary), separate biomass estimates substantially reduce the error in cumulative gas production. Figure 3 of the TDDA study reports each pathway separately, allowing us to check whether the same estimates explain both contributions. These comparisons establish agreement with published simulations. Predictive accuracy would require independent experimental data.

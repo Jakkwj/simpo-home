@@ -1,0 +1,547 @@
+---
+slug: /10.1016/j.watres.2016.01.011
+title: Mathematical modeling of autotrophic denitriﬁcation (AD) process with sulphide as electron donor
+---
+
+import PaperCatalog from '@site/src/components/PaperCatalog';
+import Tabs from "@theme/Tabs";
+import TabItem from "@theme/TabItem";
+
+# [Mathematical modeling of autotrophic denitriﬁcation (AD) process with sulphide as electron donor](https://doi.org/10.1016/j.watres.2016.01.011)
+
+[SIMPO reproduction of Figure 5](/docs/CaseStudy/Xu2016) · [Associated DataSets and Projects](/resource/Catalog?doi=10.1016%2Fj.watres.2016.01.011)
+
+<img style={{marginBottom: '0.8rem', marginRight: '0.8rem'}} alt="" src="https://img.shields.io/badge/approved-brightgreen?style=for-the-badge" />
+
+<img style={{marginBottom: '0.8rem', marginRight: '0.8rem'}} alt="" src="https://img.shields.io/badge/access-subscription-orange?style=for-the-badge" />
+
+
+{/* <img style={{marginBottom: '0.8rem', marginRight: '0.8rem'}} alt="" src="https://img.shields.io/badge/unapproved-red?style=for-the-badge" /> */}
+
+{/* <img style={{marginBottom: '0.8rem', marginRight: '0.8rem'}} alt="" src="https://img.shields.io/badge/access-open-42A5F5?style=for-the-badge" /> */}
+
+
+<div class="theme-admonition theme-admonition-info admonition_node_modules-@docusaurus-theme-classic-lib-theme-Admonition-Layout-styles-module alert alert--info">
+  <div class="admonitionContent_node_modules-@docusaurus-theme-classic-lib-theme-Admonition-Layout-styles-module">
+    DOI: [10.1016/j.watres.2016.01.011](https://doi.org/10.1016/j.watres.2016.01.011)
+
+    Authors:
+    Guihua Xu,
+    Feng Jun Yin,
+    Shaohua Chen,
+    Yuanjian Xu,
+    Han-Qing Yu
+  </div>
+</div>
+
+----
+
+The [Figure 5 case study](/docs/CaseStudy/Xu2016#switch) compares the [original equations in BioModel #396 v6](https://dash.simpowater.com/dashboard/biomodels/public/name/AD%20with%20sulphide/id/396/did/374) with [BioModel #395 v5](https://dash.simpowater.com/dashboard/biomodels/public/name/AD%20with%20sulphide/id/395/did/374). The latter keeps the sulfur kinetic constant and multiplies the rates of processes C and D by `S_S0/(S_S0+0.0001)` so both stop when elemental sulfur runs out.
+
+<PaperCatalog
+  doi="10.1016/j.watres.2016.01.011"
+  modelPreview="https://dash.simpowater.com/dashboard/biomodels/iframe/public/name/AD%20with%20sulphide/id/395/did/374"
+/>
+
+----
+
+<Tabs>
+
+<TabItem value="abstract" label="Abstract" >
+
+Autotrophic denitrification (AD) plays a critical role in nitrate removal from organic carbon-deficient wastewaters with a high level of nitrogen oxides. However, the AD process is not included in the current denitrification models, which limits the application of AD technology for wastewater treatment. In this work, a kinetic model for AD process involved 4 processes and 5 components with 9 parameters is established to describe the sulphide biooxidation and nitrite removal process. In this model, 4 oxidation–reduction reactions using sulphide as electronic donor in the AD process are taken into account. The model parameters are optimized by fitting data from the experiments with different combinations of sulphide, sulphur, sulphate, nitrate and nitrite at various concentrations. Model calibration and validation results demonstrate that the developed model is able to reasonably describe the removal rates of nitrate, nitrite, sulphide and sulphur in the AD process. The model simulation results also show that the sulphur term (η(S)) in the kinetic equations of nitrate, nitrite, sulphur and sulphate remains constant, rather than being controlled by its own concentration. Furthermore, with this model the products of sulphide biooxidation in the AD process, sulphur and sulphate, and their concentrations can be accurately predicted. Therefore, this model provides a strategy to control the sulphate concentration below the discharge limits or recover sulphur as the main end product from sulphide biooxidation.
+
+</TabItem>
+
+<TabItem value="objective" label="Objective" >
+
+**Q: What problem does this paper attempt to solve?**
+
+
+
+------
+
+**Claude Sonnet 4.6:**
+
+## What Problem Does This Paper Attempt to Solve?
+
+The paper addresses the following key problems:
+
+- **Lack of mathematical model for autotrophic denitrification (AD) with sulphide as electron donor**: Existing denitrification models (e.g., ASM series from IWA) are designed for heterotrophic denitrification (HDN) and cannot adequately describe the AD process, which has fundamentally different metabolic pathways and microbial communities.
+
+- **Inability to predict and control sulphide biooxidation end products**: In the AD process using sulphide ($S^{2-}$), the oxidation products include elemental sulphur ($S^0$) and sulphate ($SO_4^{2-}$). The $SO_4^{2-}$ concentration in effluent often exceeds discharge limits, and there is no reliable quantitative tool to predict or control the ratio of $S^0$ to $SO_4^{2-}$ produced.
+
+- **Oversimplified kinetics in previous studies**: Prior kinetic studies of AD used zero-, half-, or first-order reaction models without considering microbial growth, which failed to simulate the complex AD process accurately. Additionally, the kinetics of elemental sulphur ($S^0$) oxidation were not well characterized or validated.
+
+- **Unclear expression of the sulphur term $\eta(S)$**: Whether the kinetic role of elemental sulphur ($S^0$) in the AD process follows a Monod-type concentration-dependent expression or a constant-type expression was unresolved, limiting accurate modeling of nitrate, nitrite, sulphur, and sulphate dynamics.
+
+- **Absence of a two-step AD model considering nitrite as an intermediate**: Previous simplified models only considered single-step nitrate reduction ($NO_3^- \rightarrow N_2$) without accounting for nitrite ($NO_2^-$) as an important intermediate, reducing their applicability to real AD systems.
+
+
+
+
+------
+
+**Gemini 3.1 Pro:**
+
+- Current denitrification models (such as the Activated Sludge Models, ASMs) do not include the Autotrophic Denitrification (AD) process, limiting the application of AD technology.
+- Existing simplified models for AD often only consider single-step nitrate reduction (ignoring nitrite as an intermediate) and fail to accurately predict the production of intermediates like elemental sulphur ($S^0$) and sulphate ($SO_4^{2-}$).
+- It is difficult to control the end products of sulphide biooxidation (ensuring sulphate is below discharge limits or recovering sulphur) without a comprehensive mathematical model.
+
+
+
+------
+
+
+**Kimi:**
+
+This paper primarily aims to address how to improve the understanding and application of the autotrophic denitrification (AD) process through mathematical modeling. Autotrophic denitrification is an important wastewater treatment technology that can convert nitrates in wastewater into nitrogen gas by using inorganic substances such as sulfide as electron donors, thereby removing nitrogen oxides, especially in conditions lacking organic carbon.
+
+The main objectives of the paper include:
+
+1. **Establishing a Kinetic Model**: Developing a kinetic model that includes multiple redox reactions and components to describe the biooxidation of sulfide and the removal process of nitrites.
+
+2. **Parameter Optimization**: Optimizing the parameters within the model using experimental data to enhance the model's predictive accuracy.
+
+3. **Model Validation**: Validating the model's predictive capabilities and accuracy by comparing it with experimental data from other researchers.
+
+4. **Controlling Sulfate Concentration**: Using the model to control the generation of sulfate during the AD process, ensuring its concentration is below discharge standards, or recovering sulfur from the biooxidation of sulfide.
+
+5. **Predicting Oxidation Products of Sulfide**: Accurately predicting the concentrations of sulfide oxidation products (such as sulfur and sulfate) in the AD process to provide a basis for process control.
+
+Through this research, the paper aims to provide environmental engineers with a powerful tool to more effectively design, operate, and optimize the autotrophic denitrification process, reduce the emission of nitrogen oxides during wastewater treatment, and achieve the recovery and reuse of resources. This has significant practical implications for environmental protection and sustainable development.
+
+
+</TabItem >
+
+<TabItem value="solution" label="Solution" >
+
+**Q: How the paper solves this problem?**
+
+
+
+------
+
+**Claude Sonnet 4.6:**
+
+
+The paper develops a novel two-step kinetic mathematical model for the AD process using sulphide as electron donor, structured as follows:
+
+### 1. Biochemical Reaction Framework
+The AD process is represented by **4 oxidation-reduction reactions** (Processes A, B, C, D):
+- **Oxidation (two-step)**: $S^{2-} \rightarrow S^0 + 2e^-$ and $S^0 + 4H_2O \rightarrow SO_4^{2-} + 8H^+ + 6e^-$
+- **Reduction (two-step)**: $NO_3^- \rightarrow NO_2^-$ and $NO_2^- \rightarrow 0.5N_2$
+- **Cell synthesis**: described by the half-reaction for $C_5H_7O_2N$ formation
+
+### 2. Stoichiometry via Electron Partitioning Framework
+Stoichiometric coefficients are derived from the **electron equivalents partitioning framework**, dividing electrons from $S^{2-}/S^0$ oxidation into:
+- $f_e$: fraction transferred to electron acceptors ($NO_3^-$, $NO_2^-$) for energy
+- $f_s$: fraction used for cell synthesis
+
+Four electron distribution coefficients are defined: $f_{S^{2-}}^1$, $f_{S^{2-}}^2$, $f_{S^0}^1$, $f_{S^0}^2$
+
+### 3. Double Monod-Type Kinetic Equations
+A **double Monod-type kinetic model** is used to describe the growth of autotrophic denitrification bacteria (ADB), incorporating both electron donor and electron acceptor concentrations. The model includes **5 components** ($S^{2-}$, $S^0$, $SO_4^{2-}$, $NO_3^-$, $NO_2^-$) and **9 parameters** ($\mu_{AD}$, $f_{S^{2-}}^1$, $f_{S^{2-}}^2$, $f_{S^0}^1$, $f_{S^0}^2$, $K_{NO_3}$, $K_{NO_2}$, $K_{S^{2-}}$, $\eta(S)$).
+
+### 4. Determination of the Sulphur Term $\eta(S)$
+Both **Monod-type** ($S/(K+S)$) and **constant-type** expressions for $\eta(S)$ were tested. Simulation results showed that the constant-type $\eta(S)$ better fits experimental data, especially at low $S^0$ concentrations, indicating that $S^0$ oxidation kinetics are governed by particle transfer rate (morphology, size, enzymes) rather than concentration.
+
+### 5. Parameter Estimation and Uncertainty Analysis
+- **Weighted nonlinear least-squares analysis** was used to construct the objective function $F(P)$
+- **Monte Carlo method** was used to optimize parameters
+- **95% confidence intervals** were calculated for all 9 parameters
+- **Sensitivity analysis** was performed to evaluate parameter identifiability
+
+### 6. Model Calibration and Validation
+- Calibrated using experimental Data sets I and III (from the authors' SBR reactor and An et al. (2010))
+- Validated against Data sets II and IV (independent datasets at different S/N ratios)
+- The stoichiometric matrix (Table S1) was constructed to systematically organize all process kinetics
+
+
+
+
+------
+
+**Gemini 3.1 Pro:**
+
+- Developed a new two-step AD kinetic model involving 4 processes and 5 components with 9 parameters to describe sulphide biooxidation and nitrite removal.
+- Used a partitioning framework in terms of electron equivalents between energy generation and synthesis to determine the stoichiometry relationship.
+- Formulated the integrated form of Monod-based equations for substrate utilization to construct the objective function.
+- Optimized model parameters by fitting experimental data from a bench-scale sequencing batch reactor (SBR) and validated the model using data from previous studies.
+- Compared Monod-type and constant-type expressions for the sulphur term ($\eta(S)$) to accurately describe the kinetics of solid-state sulphur.
+
+
+------
+
+**Kimi:**
+
+The paper addresses the mathematical modeling issue of the autotrophic denitrification (AD) process through the following methods:
+
+1. **Establishing a Kinetic Model**: The researchers developed a kinetic model that includes 4 processes and 5 components, covering the biooxidation of sulfide and the removal of nitrates and nitrites in the AD process. The model incorporates redox reactions using sulfide as an electron donor.
+
+2. **Parameter Optimization**: Through experimental data, the researchers optimized the 9 parameters within the model. These parameters include the maximum specific growth rate, electron distribution coefficients, half-saturation constants, etc., and their optimal values were determined by fitting the experimental data.
+
+3. **Model Calibration and Validation**: The researchers calibrated and validated the model using different experimental datasets, which included various concentrations of sulfide, sulfur, sulfate, nitrates, and nitrites. The model's predictions matched the experimental data, proving the model's effectiveness.
+
+4. **Analysis of the Sulfur Term (η(S))**: The researchers discussed the representation of the sulfur term (η(S)) in the kinetic equations. By comparing the model's predictive results, they determined that the sulfur term is better expressed as a constant rather than the traditional Monod type during the AD process.
+
+5. **Prediction and Control of Products**: Using the established model, the researchers were able to accurately predict the concentrations of sulfide oxidation products (sulfur and sulfate) in the AD process, thus providing strategies for controlling sulfate concentration and recovering sulfur.
+
+Through these methods, the paper not only enhances the understanding of the AD process but also provides a powerful tool for engineering applications, enabling more effective design, operation, and optimization of the autotrophic denitrification process. This reduces the emission of nitrogen oxides during wastewater treatment and achieves the recovery and reuse of resources, which has significant practical implications for environmental protection and sustainable development.
+
+</TabItem >
+
+<TabItem value="experiment" label="Experiment" >
+
+**Q: What experiments were done for the paper?**
+
+
+
+------
+
+**Claude Sonnet 4.6:**
+
+
+### 1. AD Reactor Setup and Long-term Operation
+- A **bench-scale sequencing batch reactor (SBR)** with 10 L working volume was constructed and operated for **one year**
+- Operating conditions:
+  - Hydraulic retention time (HRT): 18 h
+  - Settling time: 2.0 h; drainage time: 0.20 h; influent time: 0.40 h; idle time: 3.0 h
+  - Temperature: $30 \pm 0.5°C$
+  - Mixing: electric hand blender at 200 rpm
+  - Solids retention time (SRT): 30 days (to enrich autotrophic sludge)
+- Synthetic wastewater composition: $Na_2S \cdot 9H_2O$ (2 g/L), $KNO_3$ (1.1 g/L), $NH_4Cl$ (0.5 g/L), $KH_2PO_4$ (0.4 g/L), $NaHCO_3$ (1.0 g/L), $CaCl_2$ (24 mg/L), $MgCl_2 \cdot 6H_2O$ (24 mg/L), trace elements
+- Seeding sludge: collected from Shiweitou Municipal Wastewater Treatment Plant, Xiamen, China (SS = $3214 \pm 212$ mg/L)
+- Steady-state SS concentration: $1480 \pm 157$ mg/L
+
+### 2. Two Batch Tests at Different S/N Molar Ratios
+- **Test 1 (Data set I, Day 102)**: $S^{2-}$ = 321 mg/L, $NO_3^-$-N = 194 mg/L — used for **model calibration**
+- **Test 2 (Data set II, Day 122)**: $S^{2-}$ = 202 mg/L, $NO_3^-$-N = 145 mg/L — used for **model validation**
+- Stable conditions were confirmed when effluent concentrations varied less than 8% over 7 days; sludge was allowed to adapt for one week before each test
+
+### 3. External Data Sets from An et al. (2010)
+- **Data set III**: Initial $NO_3^-$-N = 251.1 mg/L, $S^{2-}$ = 201.6 mg/L, $S^{2-}/NO_3^-$-N molar ratio = 0.21 — used for **parameter determination**
+- **Data set IV**: Initial $NO_3^-$-N = 140 mg/L, $S^{2-}/NO_3^-$-N molar ratio = 0.63 — used for **model validation**
+
+### 4. Chemical Analysis
+- pH, SS, and temperature: Standard Methods (APHA, 1998)
+- $NO_2^-$, $NO_3^-$, $SO_4^{2-}$: Ion chromatography (ICS3000, DIONEX, with Ion Pac column As15A 4×250 mm, AG15; injection volume 10 μL)
+- $S^{2-}$: Method by Cord-Ruwisch (1985)
+- $S^0$: CNS Element Analyzer (Vario MAX, Elementar, Germany)
+
+### 5. Model Comparison Experiment
+- Both **Monod-type** and **constant-type** $\eta(S)$ expressions were applied to Test 2 (Data set II) to determine the appropriate kinetic expression for elemental sulphur in the AD process
+
+### 6. Sensitivity and Uncertainty Analysis
+- 95% confidence regions were computed for all 9 parameter combinations
+- Sensitivity curves were generated by varying each parameter in a given range using Eq. (22)
+
+
+
+
+------
+
+**Gemini 3.1 Pro:**
+
+- Operated a bench-scale sequencing batch reactor (SBR) with a working volume of 10 L in batch mode for over a year to enrich autotrophic sludge.
+- Conducted experiments at two different S/N (sulphide/nitrate) molar ratios to collect data on the concentrations of $S^{2-}$, $S^0$, $SO_4^{2-}$, $NO_3^-$, and $NO_2^-$.
+- Measured pH, suspended solids (SS), temperature, and concentrations of nitrogen and sulfur compounds using ion chromatography and a CNS Element Analyzer.
+- Performed parameter estimation, sensitivity analysis, and uncertainty analysis using MatLab and the Monte Carlo method.
+
+
+------
+
+**Kimi:**
+
+Based on the content provided from the paper, the authors conducted the following experiments to support their research and model development:
+
+1. **Experimental Setup**: A bench-scale Sequencing Batch Reactor (SBR) with a working volume of 10 liters was constructed to serve as the AD reactor. This reactor was operated in a batch mode with a hydraulic retention time of 18 hours, settling time of 2.0 hours, drainage time of 0.20 hours, influent time of 0.40 hours, and idle time of 3.0 hours.
+
+2. **Synthetic Wastewater Composition**: The components of synthetic wastewater included Na2S·9H2O, KNO3, NH4Cl, KH2PO4, NaHCO3, CaCl2, MgCl2·6H2O, and trace elements. HCl was used to adjust the wastewater pH to approximately 7.2. Background concentrations of S2-, SO42-, NO3-, and NO2- in the water were also recorded.
+
+3. **Inoculated Sludge**: Inoculated sludge was collected from the Shiweitou Municipal Wastewater Treatment Plant in Xiamen, China, with a suspended solid (SS) concentration of 3214 ± 212 mg L-1.
+
+4. **Reactor Operation Conditions**: The reactor temperature was set at 30 ± 0.5°C, as this temperature range is optimal for the growth of autotrophic denitrifying bacteria. An electric hand blender at 200 rpm was used to achieve uniform mixing. After the reactor reached a steady state, the SS concentration varied slightly and remained at 1480 ± 157 mg L-1.
+
+5. **Solids Retention Time**: Considering the slow growth of autotrophic denitrifying bacteria (ADB), the solids retention time was set at a relatively long period of 30 days by discharging excess sludge to enrich autotrophic sludge.
+
+6. **Experimental Operations**: After reaching a steady state, experiments on the AD reactor were conducted at two S/N (sulfide/nitrogen) molar ratios. Sufficient time was given to ensure the sludge adapted to the changes in substrate before moving on to the next test.
+
+7. **Data Collection**: Data on the concentrations of S2-, SO42-, NO3-, and NO2- were collected, as well as performance changes of the reactor over the course of one year.
+
+These experiments aimed to simulate and study the AD process, providing experimental data for the establishment and validation of the mathematical model. Through these experiments, the researchers were able to optimize the model parameters and verify the model's accuracy in predicting the chemical transformations and removal efficiencies in the AD process.
+
+</TabItem >
+
+<TabItem value="exploration" label="Exploration" >
+
+**Q: What are the points that can be explored further?**
+
+
+------
+
+**Claude Sonnet 4.6:**
+
+
+- **Incorporation of inhibition effects**: This study excluded inhibition of $NO_2^-$ and $S^{2-}$ on sulphide oxidation because concentrations were below inhibitory thresholds (>800 mg/L for $NO_2^-$, >500 mg/L for $S^{2-}$). Future models should incorporate inhibition kinetics for systems operating at higher concentrations, enabling broader applicability.
+
+- **Mechanistic understanding of $\eta(S)$**: The paper found that $\eta(S)$ is best described as a constant rather than a Monod-type function, suggesting it is controlled by $S^0$ particle morphology, size, and related enzymes rather than concentration. Further research is needed to mechanistically quantify how particle characteristics and enzymatic activity govern $\eta(S)$.
+
+- **Extension to continuous flow reactors**: The model was developed and validated using SBR batch data. Its applicability to continuous flow systems (e.g., CSTR, fixed-bed, biofilm reactors) should be tested and potentially adapted.
+
+- **Integration with ASM framework**: The current model is standalone. Integrating it into the broader ASM (Activated Sludge Model) framework would allow simultaneous simulation of heterotrophic and autotrophic denitrification in mixed systems, which is common in real wastewater treatment plants.
+
+- **Temperature and pH effects on kinetic parameters**: The model was developed at a fixed temperature ($30°C$) and pH (~7.2). Temperature and pH correction factors (e.g., Arrhenius-type) should be incorporated to extend the model's applicability to varying environmental conditions, as cross-effects of temperature, pH, and free ammonia on AD have been reported.
+
+- **Microbial community dynamics**: The model uses a lumped ADB biomass ($X_{AD}$) without distinguishing between different sulphur-oxidizing denitrifying species. Incorporating microbial community structure and population dynamics could improve model accuracy and mechanistic insight.
+
+- **Real-time monitoring and control strategy**: The paper suggests using the model to control $SO_4^{2-}$ below discharge limits or recover $S^0$. A practical real-time control algorithm based on model predictions needs to be developed and tested, especially since in-situ $S^0$ measurement remains challenging.
+
+- **Thiosulphate ($S_2O_3^{2-}$) and other sulphur intermediates**: This study excluded thiosulphate and sulphite as they were identified as chemical oxidation intermediates rather than biodenitrification intermediates. However, in other AD systems (e.g., using $S_2O_3^{2-}$ as electron donor), these compounds play central roles and should be modeled.
+
+- **Decay coefficient inclusion**: The decay term was excluded because its value was very small ($10^{-5}$ to $10^{-6}$ h$^{-1}$) in batch tests. For long-term continuous operation modeling, including decay and endogenous respiration may improve accuracy.
+
+- **Sulphur recovery optimization**: The model's ability to predict $S^0$ production opens opportunities for optimizing sulphur recovery as a valuable by-product. Process optimization studies combining the model with economic analysis could be explored.
+
+
+
+
+------
+
+**Gemini 3.1 Pro:**
+
+- The model could be expanded to include the inhibitory effects of high concentrations of nitrite and sulphide on the AD process, which were excluded in this study due to the low concentrations used.
+- Further investigation into the specific physical and biological factors (e.g., sulphur particle morphology, size, and related enzymes) that determine the constant sulphur term ($\eta(S)$).
+- Applying the model to full-scale wastewater treatment plants with different microbial communities to further validate and calibrate the kinetic parameters.
+
+------
+
+**Kimi:**
+
+Although the paper provides an in-depth study and mathematical modeling of the autotrophic denitrification (AD) process, there are still several areas that can be further explored:
+
+1. **Further Validation of the Model**: While the model has been validated with experimental data, its applicability and accuracy under different operating conditions, types of wastewater, or microbial communities still require further research and validation.
+
+2. **Role of Microbial Communities**: The dynamic changes of microbial communities during the AD process, the interactions between different microbial populations, and their impact on the efficiency of AD are areas worthy of further investigation.
+
+3. **Process Optimization**: Exploring different operational strategies, such as altering the ratio of sulfide to nitrate input, adjusting pH levels, and optimizing reactor design, to further improve the efficiency and stability of the AD process.
+
+4. **Influence of Environmental Factors**: Investigating the effects of environmental factors like temperature, pH, and dissolved oxygen on the AD process, and how to control these factors in practical applications to achieve the best treatment outcomes.
+
+5. **Economic and Feasibility Analysis**: Assessing the economic viability of AD technology, including cost-benefit analysis, energy consumption evaluation, and the feasibility of large-scale application.
+
+6. **Application of New Materials and Technologies**: Researching the application of new bioreactor materials, biofilm technologies, or nanotechnology in the AD process to enhance treatment efficiency and reduce costs.
+
+7. **Stability in Long-Term Operation**: Studying the stability and sustainability of AD systems during long-term operation, including solutions for issues like sludge aging, system clogging, and corrosion.
+
+8. **Integration with Other Treatment Technologies**: Exploring the integration of AD technology with other wastewater treatment methods (such as aerobic treatment, anaerobic digestion, etc.) to achieve more efficient wastewater treatment and resource recovery.
+
+By pursuing these further research points, a more comprehensive understanding and optimization of the AD process can be achieved, promoting its application in wastewater treatment and environmental protection.
+
+</TabItem >
+
+<TabItem value="summary" label="Summary" >
+
+
+**Q: Summarize the main points of the paper.**
+
+
+------
+
+**Claude Sonnet 4.6:**
+
+
+This paper presents the development, calibration, and validation of a **kinetic mathematical model for the autotrophic denitrification (AD) process using sulphide ($S^{2-}$) as electron donor**, published in *Water Research* (2016). The key contributions and findings are:
+
+### 1. Novel Two-Step AD Kinetic Model
+- A model comprising **4 processes** (A: $S^{2-}$ oxidation to $S^0$ coupled with $NO_3^- \rightarrow NO_2^-$; B: $S^{2-}$ oxidation coupled with $NO_2^- \rightarrow N_2$; C: $S^0$ oxidation coupled with $NO_3^- \rightarrow NO_2^-$; D: $S^0$ oxidation coupled with $NO_2^- \rightarrow N_2$), **5 components** ($S^{2-}$, $S^0$, $SO_4^{2-}$, $NO_3^-$, $NO_2^-$), and **9 parameters** was developed
+- Stoichiometric coefficients were derived from the **electron equivalents partitioning framework** ($f_e + f_s = 1$)
+- **Double Monod-type kinetics** were used to describe ADB growth as a function of both electron donor and electron acceptor concentrations
+
+### 2. Constant-Type $\eta(S)$ for Elemental Sulphur Kinetics
+- Comparison between Monod-type and constant-type expressions for the sulphur term $\eta(S)$ showed that the **constant-type $\eta(S)$ better describes the AD process**
+- This indicates that $S^0$ oxidation rate is not governed by $S^0$ concentration but rather by particle transfer rate, morphology, size, and enzymatic activity
+
+### 3. Model Calibration and Validation
+- The model was calibrated using two independent datasets (from the authors' SBR reactor and An et al. (2010))
+- Validated against two additional independent datasets at different S/N molar ratios
+- Good agreement between model predictions and experimental data for $S^{2-}$, $S^0$, $SO_4^{2-}$, $NO_3^-$-N, and $NO_2^-$-N profiles was demonstrated
+
+### 4. Parameter Identifiability
+- Sensitivity and uncertainty analysis showed that $\mu_{AD}$, $f_{S^{2-}}^1$, $f_{S^0}^1$, $K_{NO_3}$, and $\eta(S)$ are the most sensitive and identifiable parameters
+- $K_{NO_2}$ had the largest confidence interval (206.8%), indicating lower identifiability
+- Optimum values: $\mu_{AD}$ = 0.5102 d$^{-1}$, $K_{NO_3}$ = 109.7 mg $NO_3^-$-N/L, $\eta(S)$ = 0.3322
+
+### 5. Practical Application for Effluent Control
+- The model enables **accurate prediction of $S^0$ and $SO_4^{2-}$ concentrations** in real time, providing a strategy to:
+  - Control $SO_4^{2-}$ concentration below discharge limits
+  - Recover $S^0$ as the main end product from sulphide biooxidation by terminating the AD process at the appropriate time
+
+### 6. Long-term Reactor Performance
+- The SBR AD reactor achieved stable operation after 50 days, with nitrate removal efficiency of $82 \pm 5.7\%$ and $S^{2-}$ concentration in effluent below detection limit over one year of operation
+
+
+
+
+------
+
+**Gemini 3.1 Pro:**
+
+- A novel mathematical model for the AD process using sulphide as an electron donor was successfully developed and validated.
+- The model accurately describes the two-step reduction of nitrate to nitrogen gas and the two-step oxidation of sulphide to sulphate, including intermediates like nitrite and elemental sulphur.
+- The sulphur term ($\eta(S)$) in the kinetic equations is better represented as a constant rather than a Monod-type expression dependent on its own concentration.
+- The model provides a practical tool to predict and control the end products of sulphide biooxidation, enabling the optimization of sulphate discharge levels or sulphur recovery.
+
+
+------
+
+**Kimi:**
+
+The main content of the paper "Mathematical modeling of autotrophic denitriﬁcation (AD) process with sulphide as electron donor" can be summarized as follows:
+
+1. **Research Background**: Autotrophic denitrification (AD) is an important technology for removing nitrates from wastewater under conditions lacking organic carbon, using inorganic electron donors such as sulfide. Existing denitrification models do not include the AD process, which limits its application in wastewater treatment.
+
+2. **Research Objective**: To develop a mathematical model to describe and optimize the AD process using sulfide as an electron donor, improving the understanding and control of the AD process for more effective removal of nitrates and nitrites from wastewater.
+
+3. **Methodology**:
+  - A kinetic model including 4 processes and 5 components was established, covering the biooxidation of sulfide and the removal of nitrates and nitrites.
+  - Model parameters were optimized using experimental data, including maximum specific growth rate, electron distribution coefficients, and half-saturation constants.
+  - The model was calibrated and validated to ensure its ability to accurately predict the transformation and removal efficiency of chemicals in the AD process.
+
+4. **Experimental Design**:
+  - A bench-scale Sequencing Batch Reactor (SBR) was used for the experiments.
+  - Synthetic wastewater contained components such as sulfide, nitrates, ammonium chloride, phosphates, and bicarbonate.
+  - Inoculated sludge was collected from a municipal wastewater treatment plant, and a one-year stable operation experiment was conducted in the reactor.
+
+5. **Key Findings**:
+  - The model could reasonably describe the removal rates of nitrates, nitrites, sulfides, and sulfur in the AD process.
+  - Control strategies for sulfate generation could be achieved through model predictions to meet discharge standards or recover sulfur from sulfide biooxidation.
+  - The model predictions matched the experimental data, proving the model's effectiveness and applicability.
+
+6. **Conclusion**: The paper successfully developed a mathematical model that provides a powerful tool for the design, operation, and optimization of the AD process, helping to improve wastewater treatment efficiency, reduce nitrogen oxide emissions, and achieve sustainable resource utilization.
+
+This paper offers new perspectives and tools for the development and application of autotrophic denitrification technology, providing valuable references for researchers and engineers in the field of environmental engineering.
+
+</TabItem>
+
+<TabItem value="related" label="Related" >
+
+**Q: What are the relevant studies?**
+
+
+------
+
+**Claude Sonnet 4.6:**
+
+## Relevant Studies
+
+- An et al. (2010) — *Simultaneous biodesulphurization and denitrification using an oil reservoir microbial culture: effects of sulphide loading rate and sulphide to nitrate loading ratio*
+
+- An et al. (2012) — *Evaluation of heterotrophic nitrite removal by a sulphide and acetate oxidizing mixed culture originated from an oil reservoir*
+
+- Mora et al. (2015a) — *Investigating the kinetics of autotrophic denitrification with thiosulfate: modeling the denitritation mechanisms and the effect of the acclimation of SO-NR cultures to nitrite*
+
+- Mora et al. (2015b) — *Kinetic and stoichiometric characterization of anoxic sulfide oxidation by SO-NR mixed cultures from anoxic biotrickling filters*
+
+- Gadekar et al. (2006) — *Batch and continuous biooxidation of sulphide by Thiomicrospira sp. CVO: reaction kinetics and stoichiometry*
+
+- Henze et al. (2000) — *Activated Sludge Models ASM1, ASM2, ASM2d and ASM3*
+
+- Ni et al. (2009a) — *Modeling microbial products in activated sludge under feast-famine conditions*
+
+- Ni et al. (2009b) — *A novel approach to evaluate the production kinetics of extracellular polymeric substances (EPS) by activated sludge using weighted nonlinear least-squares analysis*
+
+- Pan et al. (2013) — *Modeling electron competition among nitrogen oxides reduction and $N_2O$ accumulation in denitrification*
+
+- Campos et al. (2008) — *Kinetics of denitrification using sulphur compounds: effects of S/N ratio, endogenous and exogenous compounds*
+
+- Koenig et al. (2001) — *Kinetic model of autotrophic denitrification in sulphur packed-bed reactors*
+
+- Moraes et al. (2012a) — *Determination of the intrinsic kinetic parameters of sulfide-oxidizing autotrophic denitrification in differential reactors containing immobilized biomass*
+
+- Moraes et al. (2012b) — *Effect of sulfide concentration on autotrophic denitrification from nitrate and nitrite in vertical fixed-bed reactors*
+
+- Fajardo et al. (2012) — *Autotrophic denitrification with sulphide in a sequencing batch reactor*
+
+- Fajardo et al. (2014a/b) — *Cross effect of temperature, pH and free ammonia on autotrophic denitrification process with sulphide as electron donor*
+
+- Shao et al. (2010) — *Sulfur-driven autotrophic denitrification: diversity, biochemistry, and engineering applications*
+
+- Rittmann et al. (2001) — *Environmental Biotechnology: Principles and Applications*
+
+- Batstone et al. (2003) — *Kinetics of thermophilic, anaerobic oxidation of straight and branched chain butyrate and valerate*
+
+- Chung et al. (2014) — *Autotrophic denitrification of nitrate and nitrite using thiosulfate as an electron donor*
+
+- Sahinkaya et al. (2014) — *Pilot and full scale applications of sulfur-based autotrophic denitrification process for nitrate removal from activated sludge process effluent*
+
+- Sun et al. (2012) — *Evaluation of sulfur-based autotrophic denitrification and denitritation for biological removal of nitrate and nitrite from contaminated waters*
+
+- Beristain et al. (2006) — *Sulfide oxidation under chemolithoautotrophic denitrifying conditions*
+
+- Krishnakumar et al. (1999) — *Bacterial oxidation of sulphide under denitrifying conditions*
+
+- Mahmood et al. (2007) — *Anoxic sulfide biooxidation using nitrite as electron acceptor*
+
+- Mahmood et al. (2008) — *Effect of pH on anoxic sulfide oxidizing reactor performance*
+
+- Tang et al. (2010) — *Evaluation of autotrophic and heterotrophic processes in biofilm reactors used for removal of sulphide, nitrate and COD*
+
+- Xu et al. (2015) — *Evaluation of simultaneous autotrophic and heterotrophic denitrification processes and bacterial community structure analysis*
+
+- Qian et al. (2015a) — *System evaluation and microbial analysis of a sulfur cycle-based wastewater treatment process for co-treatment of simple wet flue gas desulfurization wastes with freshwater sewage*
+
+- Qian et al. (2015b) — *Investigation on thiosulfate-involved organics and nitrogen removal by a sulfur cycle-based biological wastewater treatment process*
+
+- Sierra-Alvarez et al. (2007) — *Chemolithotrophic denitrification with elemental sulfur for groundwater treatment*
+
+- van Hulle et al. (2010) — *Engineering aspects and practical application of autotrophic nitrogen removal from nitrogen rich streams*
+
+- Dey (2010) — *Modeling simultaneous nitrification-denitrification process in an activated sludge continuous flow stirred-tank reactor: system optimization and sensitivity analysis*
+
+- Hellinga et al. (1999) — *Model based design of a novel process for nitrogen removal from concentrated flows*
+
+
+
+
+------
+
+**Gemini 3.1 Pro:**
+
+- An et al. (2010) Simultaneous biodesulphurization and denitrification using an oil reservoir microbial culture: effects of sulphide loading rate and sulphide to nitrate loading ratio.
+- Mora et al. (2015a) Investigating the kinetics of autotrophic denitrification with thiosulfate: modeling the denitritation mechanisms and the effect of the acclimation of SO-NR cultures to nitrite.
+- Mora et al. (2015b) Kinetic and stoichiometric characterization of anoxic sulfide oxidation by SO-NR mixed cultures from anoxic biotrickling filters.
+- Henze et al. (2000) Activated Sludge Models ASM1, ASM2, ASM2d and ASM3.
+- Campos et al. (2008) Kinetics of denitrification using sulphur compounds: effects of S/N ratio, endogenous and exogenous compounds.
+- Gadekar et al. (2006) Batch and continuous biooxidation of sulphide by Thiomicrospira sp. CVO: reaction kinetics and stoichiometry.
+
+------
+
+
+**Kimi:**
+
+The related research mentioned in this paper mainly focuses on the kinetics of the autotrophic denitrification (AD) process, the reaction mechanisms, and the application of sulfide as an electron donor in the AD process. Here are some research areas and specific works related to the paper:
+
+1. **Kinetic Studies of Autotrophic Denitrification**: Research on the reaction kinetics in the AD process, including the rates of biooxidation reduction reactions of sulfide and nitrates, half-saturation constants, and microbial growth rates.
+
+2. **Application of Sulfide as an Electron Donor**: Exploring the efficiency and mechanism of sulfide as an electron donor in the AD process for the removal of nitrates and nitrites.
+
+3. **Control of Sulfate Concentration**: Studying how to adjust operational parameters to control the generation of sulfate to meet discharge standards or achieve sulfur recovery.
+
+4. **Mathematical Modeling of the AD Process**: Developing and validating mathematical models that describe the AD process to predict and optimize process performance.
+
+5. **Microbial Community Analysis**: Investigating the microbial community structure involved in the AD process and the roles of different microorganisms in sulfide oxidation and nitrate reduction.
+
+6. **Application of AD Technology in Environmental Engineering**: Applying AD technology in actual wastewater treatment projects to evaluate its treatment effects and cost-effectiveness under different conditions.
+
+Specifically, the paper cites some related research works, such as:
+
+- The study by An, S., Tang, K., Nemati, M. (2010) focused on the effects of oil reservoir microbial cultures in simultaneous biodesulfurization and denitrification processes.
+- Mora, M., Dorado, A.D., Gamisans, X., Gabriel, D. (2015a) investigated the kinetics of autotrophic denitrification with thiosulfate.
+- Xu, G., Peng, J., Feng, C., et al. (2015) evaluated the performance of simultaneous autotrophic and heterotrophic denitrification processes and bacterial community structure.
+
+These studies provide important scientific foundations for understanding the AD process and serve as a reference for further technological development and optimization.
+
+</TabItem >
+
+</Tabs>

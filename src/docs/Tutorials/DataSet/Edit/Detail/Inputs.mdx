@@ -10,6 +10,25 @@ import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment'
 
 A feed pipe uses three entries in a DataSet. **Inflow** holds the target concentrations, **Flow** holds the amount transported, and **Connection** ties the source, flow and destination together. For example, an inflow called `Influent` can enter `Tank1` through the flow `Qin`.
 
+## Check input offsets before running a project {#input-offset}
+
+:::warning[A difference between the first DataSet record and the project Value shifts the entire input series]
+**The DataSet holds the recorded values. The Project sets the baseline for the run.** For a named Flow, the offset is **Δ = the project's Value for that flow − the first DataSet value**. SIMPO adds the same Δ to every record and clips any negative result to zero. The timestamps and original DataSet records stay as entered. Two projects using the same DataSet can therefore run with different inputs.
+:::
+
+Consider an inlet flow called `Qin` with no controller. Its **Value in the project stays at 1200 m³/d** in both runs.
+
+| Run | DataSet records (m³/d) | Offset Δ (m³/d) | Project calculation input (m³/d) |
+| --- | --- | ---: | --- |
+| First run | 1000 → 1300 | +200 | **1200 → 1500** |
+| Change only the first DataSet record to 1100 | 1100 → 1300 | +100 | **1200 → 1400** |
+
+**Editing only the first record keeps the calculation's starting flow at 1200 and changes the second calculated value as well.** To run with the new records **1100 → 1300** exactly as entered, open **Project → Detail → Solution → Flow**, change the **Value** for `Qin` to **1100**, and click **Parse**. The offset is then zero. [Edit the project Value](../../../Project/Edit/Detail/Variables.mdx#value)
+
+**Influent concentrations (Inflow) also shift.** Suppose `NH4` maps directly to `S_NH4` with coefficient 1. The DataSet records **8 → 3 → 12 mg N/L** and this component's **Value** for that inlet is **4 mg N/L**. The offset is −4, giving an input of **4 → 0 → 8 mg N/L**. When the coefficient differs from 1, first multiply the component Value by the coefficient to compare it with the first target record in the same units. For a composite target such as total COD, SIMPO sums the baseline contributions of its components, aligns the total to that baseline, then distributes it across the components. [How a composite influent target is distributed](../../../Project/Edit/Detail/Conversions.mdx#inflow)
+
+If **Time Series Shifts** appears after you click **Parse**, find the project and input name to see the first DataSet value, the project baseline and Δ. Dynamic runs use the shifted series. Steady-state runs apply the offset before averaging. Tank **Measured** observations and **Environment** water temperatures are unaffected by this baseline adjustment. [Worked steady-state example](../../../Project/Calculation/SteadyState.mdx#example-from-shift-to-steady-state-result)
+
 ## Inflows and measured data {#inflows-and-measured-data}
 
 An inflow time series starts with `Time`; subsequent columns contain target

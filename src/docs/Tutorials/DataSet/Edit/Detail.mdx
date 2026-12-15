@@ -3,3 +3,5 @@ title: Detail
 ---
 
 The flowsheet is the starting point for editing a DataSet draft. **Add** creates equipment and connections. **List** opens their tables. For a first continuous-flow example, place an inflow and a CSTR, define the water quality and flow rate, and connect the effluent. Check the arrows on the diagram before clicking **Parse**.
+
+When replacing flow or influent data in an existing project, check **Value** in the project variable table. SIMPO uses this baseline to shift the input series. Editing the first DataSet record alone can therefore leave the calculation starting at its previous value. [How flow and influent offsets work](./Detail/Inputs.mdx#input-offset)

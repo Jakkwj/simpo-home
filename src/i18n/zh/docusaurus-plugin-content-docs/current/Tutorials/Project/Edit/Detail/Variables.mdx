@@ -5,30 +5,47 @@ title: 求解变量
 import styles from '@site/src/components/Tutorials/Guide.module.css'
 import variablesDemo from '@site/static/img/tutorials/project/variables-zh.gif'
 
-在**详情 → 求解配置 / Solution** 中，用表格上方的标签切换变量类型。只有项目实际包含的类型会显示。
+## 本项目计算用哪个值？ {#value}
 
-| 类型 | 各行表示什么 |
+:::warning[运行前，请核对项目变量表的「值 / Value」列]
+**对于项目变量表中已有的行，基准模拟实际使用的是当前 Project 保存的 `Value`（`Solution.Variable.Value`）。** 创建求解配置时，BioModel 的参数默认值和 DataSet 的数据用于初始化相应变量。要改变这个项目的计算取值，请到**项目 → 详情 → 求解配置**中修改对应行的 **Value**，然后**解析保存**。
+
+例如，BioModel 中 `mu_H` 的 **DefaultValue** 为 6 d⁻¹，而本项目的 **Value** 已保存为 5.5 d⁻¹，本项目的基准模拟就按 **5.5 d⁻¹** 计算。以后修改关联的模型或数据集时，仍能匹配到的已有变量行会保留项目保存的 **Value**。
+:::
+
+在求解配置的变量表上方选择类型。同一个组分可以出现多次，修改前请核对所在的池或进水、变量符号和单位。
+
+| 类型 | Value 在本项目中的含义 |
 | --- | --- |
-| **参数 / Parameter** | 生化模型中的动力学或计量参数。在此填写的是本项目使用的值。 |
-| **组分 / Component** | 某个池中组分的初始浓度。可以按池筛选。 |
-| **进水 / Inflow** | 某股进水的组分基准浓度。选择进水名称后再查找组分。 |
-| **体积 / Volume** | 各池体积。修改前核对显示的体积单位。 |
-| **流量 / Flow** | 数据集中的流量变量。单位随信号而定，使用 KLa 的信号会显示相应单位。 |
+| **参数 / Parameter** | 本项目采用的动力学或计量参数值，例如 `mu_H`。 |
+| **组分 / Component** | 指定池内某组分的起始浓度。例如，要改 T2 的初始溶解氧，选择 T2，再改 `S_O2` 行的 **Value**。 |
+| **进水 / Inflow** | 指定进水中某组分的基准浓度。先选择进水名称，再找对应组分。 |
+| **体积 / Volume** | 池体的起始容积，按行中显示的体积单位填写。 |
+| **流量 / Flow** | 该命名信号的基准值。水流量和 KLa 信号各用其显示的单位。 |
 
-## 修改基准值 {#value}
+### 进水与流量：核对本项目的输入偏移 {#time-series}
 
-选择类型，找到相应行，点击**值 / Value** 单元格，输入新值并确认，再点击**解析保存 / Parse**。例如，在「组分」中选中某个池，查找 `S_O2`，即可设置该池溶解氧的初始浓度。先核对行内的**单位 / Unit**，并区分模拟起点的浓度与各时刻的实测序列。
+:::warning[改动 Flow 或 Inflow 的 Value，会平移整条输入序列]
+以没有控制器接管的流量 `Qin` 为例。DataSet 记录为 **1000 → 1300 m³/d**，项目的 **Flow → Value** 为 **1200 m³/d**。偏移量 **Δ = 1200 − 1000 = +200 m³/d**，每个时刻都加 200，实际计算输入是 **1200 → 1500 m³/d**。若只把 DataSet 首行改成 1100，保留项目 Value 为 1200，Δ 就变为 +100，实际输入随之变为 **1200 → 1400 m³/d**。
+:::
 
-对于实测流量或直接映射的进水浓度，修改基准值会平移整条序列。例如，数据集中的某条流量序列从 1000 m³/d 开始，这里填入 1200 m³/d，系统就会把每个时刻的流量加上 200 m³/d。平移后低于零的值按零处理。[稳态输入的计算示例](../../Calculation/SteadyState.mdx#从偏移到稳态结果的例子)
+- **要采用现场记录的绝对流量**，在**求解配置 → 流量**找到 `Qin`，把 **Value** 设为 DataSet 首行值，再**解析保存**。两者相等时 Δ 为零。要保留另一个工况下的基准，则填写该工况的起始流量。
+- **要核对进水浓度**，在**求解配置 → 进水**选中对应进水和组分，用转换系数把 **Value** 换算成指标浓度，再与 DataSet 首行比较。对总 COD 等综合指标，应先合计各组分的基准贡献。平移后低于零的组分或流量值取零。[查看进水和流量的偏移算例](../../../DataSet/Edit/Detail/Inputs.mdx#input-offset)
 
-表格支持按列筛选和文本搜索。找不到某项时，清除列筛选，并检查当前类型、池或进水的筛选条件。水温 `T` 在关联[数据集的环境表](../../../DataSet/Edit/Detail/Environment.mdx)中设置，`theta_H` 等用于温度修正的系数仍作为普通参数填写。[在速率表达式中使用水温](../../../BioModel/Edit/Detail/Processes.mdx#rate-temperature)
+池中的实测序列仍由 DataSet 提供，用于和预测值对照。若启用了[浓度约束](./ProcessControls.mdx#constraint)，受约束组分会按指定的实测轨迹变化。[稳态输入的计算示例](../../Calculation/SteadyState.mdx#从偏移到稳态结果的例子)
+
+水温 `T` 在关联[数据集的环境表](../../../DataSet/Edit/Detail/Environment.mdx)中设置。模型中的温度修正参数（如 `theta_H`）则在本项目的参数行核对 **Value**。[在速率表达式中使用水温](../../../BioModel/Edit/Detail/Processes.mdx#rate-temperature)
+
+### 编辑并保存变量
+
+点击 **Value** 单元格，输入新值并确认，然后点击**解析保存 / Parse**。下面的演示将项目中 `mu_H` 的 **Value** 改为 5.5，随后打开**评价**，供分析任务使用。普通模拟直接读取已保存的 **Value**，无需勾选评价。
+
+<img className={styles.demo} src={variablesDemo} width={1488} height={930} loading="lazy" alt="在项目变量表中将 mu_H 的 Value 改为 5.5，打开评价并核对变量上下界" />
 
 ## 选择参与分析的变量 {#evaluation}
 
-- 打开**评价 / Evaluation**，让对应变量参与灵敏度分析、不确定性分析或参数估计。需要批量设置时，点击**选择**，勾选目标行，再使用工具栏的评价开关。
-- 对需要采样或估计的变量，设置**下界 / LowerBound** 和**上界 / UpperBound**。上下界使用行内显示的单位，范围应符合该变量的物理意义。
-- **初始值 / InitialValue** 在启用相应的参数估计初始化选项时作为候选初值；**小数位数 / DecimalPoint** 用于染色体编码精度。**值 / Value** 是项目模拟使用的基准值。
+- **Value 与 InitialValue**：要改模拟使用的参数或池内起始浓度，改 **Value**。**初始值 / InitialValue** 是参数估计的候选起点，在任务设置中启用「注入初始值」时使用。[参数估计设置](../../Calculation/Estimation.mdx#setup)
+- 打开**评价 / Evaluation**，让对应变量参与分析。灵敏度分析围绕 **Value** 扰动；不确定性分析和参数估计在**下界 / LowerBound** 与**上界 / UpperBound** 之间采样或搜索。按变量单位设置合理范围。**小数位数 / DecimalPoint** 用于染色体编码精度。
+- 需要批量设置时，点击**选择**，勾选目标行，再使用工具栏的评价开关。找不到变量时，清除列筛选或搜索条件，核对变量类型、池或进水名称。
 
-<img className={styles.demo} src={variablesDemo} width={1488} height={930} loading="lazy" alt="将 mu_H 的基准值改为 5.5，打开评价并核对变量上下界" />
-
-保存后打开[计算控制台](../../Calculation.mdx)，选择要使用这些设置的任务。
+保存后打开[计算控制台](../../Calculation.mdx)，选择要运行的任务。

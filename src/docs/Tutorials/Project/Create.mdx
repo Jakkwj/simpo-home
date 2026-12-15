@@ -9,7 +9,7 @@ import createDemo from '@site/static/img/tutorials/project/create-en.gif'
 import importWorkbookDemo from '@site/static/img/tutorials/project/import-en.gif'
 import clonePublicDemo from '@site/static/img/tutorials/project/clone-public-en.gif'
 
-A Project links one BioModel with one DataSet. Its **Solution** defines how to use those inputs for this project, including the starting values and how to compare predicted components with measured targets. A new project is a private draft (version 0).
+A Project links one BioModel with one DataSet. Its **Solution** defines how to use those inputs for this project, including the project’s variable values and the mapping from predicted components to measured targets. A new project is a private draft (version 0).
 
 ## Create from the Project list {#create-from-the-project-list}
 
@@ -33,4 +33,6 @@ Open **Projects → Public** and click **Clone to Personals** on the required ro
 
 ## Before the first calculation {#before-the-first-calculation}
 
-Open [Detail → Solution](./Edit/Detail/Variables.mdx) and check the starting values. In [Conversions](./Edit/Detail/Conversions.mdx), review how each measured target is calculated from model components. Identical symbols can use the initial identity mapping. Check units and coefficients where the names or measured quantities differ. Check the DataSet's flows, tank connections and measured series, then click **Parse** and open the [calculation console](./Calculation.mdx).
+**The baseline used for a calculation comes from the project’s saved Value column.** Open [Detail → Solution and check Value](./Edit/Detail/Variables.mdx#value). When creating a project without a Solution workbook, the BioModel supplies parameter defaults and the DataSet supplies starting values such as tank volumes. For example, if the BioModel default for `mu_H` is 6 d⁻¹ and you save 5.5 d⁻¹ in the project’s **Value** cell, the baseline simulation uses 5.5 d⁻¹.
+
+In [Conversions](./Edit/Detail/Conversions.mdx), review how each measured target is calculated from model components. Identical symbols can use the initial identity mapping. Check units and coefficients where the names or measured quantities differ. Check the DataSet's flows, tank connections and measured series, then click **Parse** and open the [calculation console](./Calculation.mdx).

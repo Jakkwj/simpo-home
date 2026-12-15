@@ -25,11 +25,15 @@ Open a personal Project draft and select **Calculation → Console**. The task s
 
 ## Before starting
 
-1. After editing the Solution, linked BioModel or DataSet, save your changes with [Detail → Parse](./Edit/Detail/Actions.mdx#joint-save).
+1. **Check the project’s saved Value column.** Under [Detail → Solution](./Edit/Detail/Variables.mdx#value), verify the variable baselines for this run, especially after changing a BioModel default or a DataSet value. Save edits to the Solution and linked inputs with [Detail → Parse](./Edit/Detail/Actions.mdx#joint-save).
 2. For Sensitivity, Uncertainty and Estimation, [enable Evaluation for the variables](./Edit/Detail/Variables.mdx#evaluation) that should participate. For Uncertainty and Estimation, check the lower and upper bounds.
 3. To compare against observations, verify the measured series, tank, [target conversion](./Edit/Detail/Conversions.mdx) and weights. A baseline Simulation lets you inspect the setup before launching a larger run.
 
 ## Run a task {#console-settings}
+
+:::warning[Check input offsets before clicking Start]
+If **Time Series Shifts** appears after **Parse**, review the first DataSet value, project baseline and **Δ** for each listed Flow or Inflow in this project. The dynamic phase uses the shifted inputs. A steady-state phase shifts them before averaging. If an offset is unexpected, return to **Detail → Solution** to check the corresponding **Value** and any influent conversion, then click **Parse** again before starting. [Check offsets in the project](./Edit/Detail/Variables.mdx#time-series)
+:::
 
 1. Select the task, then open **General → Execution Mode**. **Dynamic** follows the input time series. **Steady-State** uses averaged inputs until convergence. **Steady-State Dynamic** uses the steady-state result to initialize the dynamic phase.
 2. For a steady-state phase, choose the [input averaging method](./Calculation/SteadyState.mdx). For a dynamic phase, choose the [input interpolation method](./Calculation/Dynamic.mdx). A two-stage run uses both settings.

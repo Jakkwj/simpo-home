@@ -262,7 +262,7 @@ is tank-specific.
 Without `--json`, it generates the default Solution tables. With `--json`, it
 parses the supplied Solution detail during creation. Use the same
 detail shape returned by `get-project`: `Variable`, `Target`, `Conversion`, and
-`Weight` are required; `Activator`, `Constraint`, and legacy `Retention` may be omitted.
+`Weight` are required. `Activator`, `Constraint`, `Optimization` and legacy `Retention` may be omitted.
 Activator will be generated when needed. Use `update-project` to replace the detail of an existing Draft.
 Updating Project detail rebuilds the Solution cache and removes results that no
 longer match it.
@@ -283,6 +283,47 @@ This command needs a supporting CLI and backend. If either is too old, keep the
 report locally and identify the required update. Never fall back to a complete
 `update-project` request solely to save the description, because that operation
 rebuilds the Solution and invalidates results.
+
+### Project optimization
+
+Use `get-project PROJECT_ID` and `get-project-variables PROJECT_ID` first.
+For NSGA-II or ε-NSGA-II include `Optimization` in the complete Solution
+detail. Here is a fragment using an existing Assessment and an illustrative
+endpoint limit. Use the actual names, units and limits from this Project.
+
+```json
+{
+  "Optimization": [
+    {"0":"Name","1":"Formula","2":"Operator","3":"Limit","4":"StartDay","5":"EndDay"},
+    {"0":"Quality","1":"Metric(\"EQ\")","2":"Minimize","3":null,"4":null,"5":null},
+    {"0":"NH_end","1":"Last(Tank6_10.S_NH)","2":"<=","3":4,"4":7,"5":14}
+  ]
+}
+```
+
+- Give each row a unique name and a scalar Assessment formula. Use one or
+  more `Minimize` or `Maximize` objectives with a null limit. Optional
+  constraints use `<`, `<=`, `>` or `>=` and a finite limit. Without any
+  objective, leave NSGA-II disabled.
+- Both day columns may be omitted. With no override, a referenced Assessment
+  keeps its reporting period. Raw signals alone use the full run. Raw signals
+  mixed with metrics require a common metric window. Explicit day bounds
+  re-evaluate the formula for that interval. Check the resulting units.
+- `Mean(Tank6_10.S_NH)` is a time-weighted mean, `Max(Tank6_10.S_NH)` a peak,
+  and `Last(Tank6_10.S_NH)` the endpoint. The endpoint alone cannot prove
+  convergence. `Integral(If(Tank6_10.S_NH > 4, 1, 0))` returns days above 4
+  in the window. An illustrative limit of `0.25` days allows six hours.
+- Use `Evaluation=true` on the intended decision rows. Check finite bounds,
+  units, `Value` and any `InitialValue`. For rolling control every evaluated row
+  must be a `SetPoint`. The `Tank` cell identifies the controller by its
+  stable ID. Copy that exact value from the returned Variable row for
+  `--tank`, e.g. `simpo set-project-variable PROJECT_ID SetPoint true --tank CONTROLLER_ID --field Evaluation`.
+  Check the sensor range. Preserve unrelated rows and tables on approved writes.
+
+See [NSGA-II and rolling control](calculation.md#nsga-ii-and-rolling-control)
+for engine settings and saved outputs.
+
+### Measured component constraints
 
 `Constraint` is an optional list of named records with exactly `Tank`,
 `Component`, `Target`, and `Interpolation`. It forces the selected Component in

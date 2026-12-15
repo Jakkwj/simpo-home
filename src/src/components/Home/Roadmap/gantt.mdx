@@ -1,4 +1,4 @@
-import { Mermaid } from "mdx-mermaid/Mermaid";
+import Mermaid from "@theme/Mermaid";
 // section SIMPO Client
 // Core Function Development           :done, d1, 2019-01-01, 2023-01-01
 // Core Function Stable                :milestone, md1, after d1, 0d
@@ -15,7 +15,7 @@ import { Mermaid } from "mdx-mermaid/Mermaid";
 // Automatic Evaluation                    :c4a04, after BioFilm, 60d
 
 <Mermaid
-  chart={`gantt
+  value={`gantt
     dateFormat  YYYY-MM-DD
     axisFormat  %Y-%m
     tickInterval 6month
@@ -39,7 +39,7 @@ import { Mermaid } from "mdx-mermaid/Mermaid";
     CLI                                     :done, LI, after c4StedayState, 2026-10-05
     SCE-UA                                  :done, SCE-UA, after c4StedayState, 2026-10-05
     BSM1                                    :done, BMS1, after SCE-UA, 2026-11-25
-    ε-NSGA-II                               :NSGA-II, after BMS1, 30d
+    ε-NSGA-II                               :done, NSGA-II, after BMS1, 2026-12-14
     BSM2                                    :BMS2, after NSGA-II, 30d
     BioFilm Reactor                         :BioFilm, after BMS2, 30d
 

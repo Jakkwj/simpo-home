@@ -1,0 +1,10 @@
+{
+  "6": "https://dash.simpowater.com/dashboard/projects/public/name/NiYu2008_Fig6_TwoStep/id/4850/did/4843?result=simulation&tank=Batch&target=Nitrate",
+  "7": "https://dash.simpowater.com/dashboard/projects/public/name/NiYu2008_Fig7_TwoStep/id/4851/did/4844?result=simulation&tank=Batch&target=Nitrate",
+  "7_ASM3": "https://dash.simpowater.com/dashboard/projects/public/name/NiYu2008_Fig7_ASM3/id/4849/did/4841?result=simulation&tank=Batch&target=NOx_proxy",
+  "8": "https://dash.simpowater.com/dashboard/projects/public/name/NiYu2008_Fig8_TwoStep/id/4852/did/4842?result=simulation&tank=Batch&target=Nitrite",
+  "9A": "https://dash.simpowater.com/dashboard/projects/public/name/NiYu2008_Fig9A_TwoStep/id/4853/did/4845?result=simulation&tank=Batch&target=GasN2",
+  "9B": "https://dash.simpowater.com/dashboard/projects/public/name/NiYu2008_Fig9B_TwoStep/id/4854/did/4846?result=simulation&tank=Batch&target=GasN2",
+  "9A_shared": "https://dash.simpowater.com/dashboard/projects/public/name/NiYu2008_Fig9A_shared_TwoStep/id/4855/did/4847?result=simulation&tank=Batch&target=GasN2",
+  "9B_shared": "https://dash.simpowater.com/dashboard/projects/public/name/NiYu2008_Fig9B_shared_TwoStep/id/4856/did/4848?result=simulation&tank=Batch&target=GasN2"
+}

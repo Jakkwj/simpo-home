@@ -1,0 +1,104 @@
+.metrics, table.compare {
+  margin: auto 0 0;
+  font-size: .73rem;
+  color: var(--muted);
+}
+
+.metrics {
+  container-type: inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: .6rem;
+}
+
+.metrics span, .compare span { white-space: nowrap; }
+.metrics abbr, .compare abbr { text-decoration: none; }
+.metrics strong, .compare td { color: var(--ifm-font-color-base); font-weight: 650; }
+
+/* Stack both labels together when a panel is too narrow for longer units. */
+@container (max-width: 15rem) {
+  .metrics span { flex-basis: 100%; }
+  .metrics abbr { display: inline-block; min-width: 3em; }
+}
+
+table.compare {
+  display: table;
+  width: 100%;
+  line-height: 1.5;
+}
+
+.compare thead, .compare tr, .compare th, .compare td {
+  border: 0;
+  background: transparent;
+}
+
+.compare th, .compare td { text-align: right; padding: .08rem 0 .08rem .55rem; }
+.compare th { font-weight: 450; }
+.compare th:first-child { text-align: left; padding-left: 0; }
+.compare thead th { vertical-align: bottom; }
+
+/* Keep each score tied to its case when narrow screens need horizontal scrolling. */
+:global(article):has(.metrics) :global(h2#summary ~ table) {
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  --ifm-table-cell-padding: .65rem;
+}
+:global(article):has(.metrics) :global(h2#summary ~ table tr > :first-child) {
+  position: sticky;
+  inset-inline-start: 0;
+  min-width: 6.5rem;
+  background: var(--ifm-background-surface-color);
+  box-shadow: 1px 0 var(--ifm-table-border-color);
+}
+:global(article):has(.metrics) :global(h2#summary ~ table tr > :not(:first-child)) {
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  :global(article):has(.metrics) :global(h2#summary ~ table) {
+    font-size: .875rem;
+    --ifm-table-cell-padding: .5rem;
+  }
+}
+
+.reportedNse { white-space: nowrap; font-variant-numeric: tabular-nums; }
+table:has(.reportedNse) td:first-child { min-width: 10rem; }
+
+/* The sidebars can leave less room for the table on a laptop than on a tablet. */
+.gaps { container-type: inline-size; }
+.gaps table { font-variant-numeric: tabular-nums; }
+.gaps td { vertical-align: top; }
+@container (min-width: 42rem) {
+  .gaps :is(th, td):nth-child(3) { width: 24%; }
+}
+@container (max-width: 42rem) {
+  .gaps thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .gaps tbody { display: block; }
+  .gaps tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: .4rem .65rem;
+    padding: .8rem 0;
+    background: transparent;
+  }
+  .gaps td { border: 0; padding: 0; font-size: .92rem; }
+  .gaps table td:first-child { min-width: 0; }
+  .gaps td:nth-child(2)::before { content: 'NSE'; display: block; }
+  .gaps td:nth-child(n+3) { grid-column: 1 / -1; }
+  .gaps td:nth-child(3) { font-weight: 600; }
+  .gaps td:nth-child(4)::before {
+    content: 'Explanation and evidence';
+    display: block;
+    color: var(--ifm-color-emphasis-700);
+    font-size: .82rem;
+    font-weight: 600;
+  }
+  .gaps:lang(zh) td:nth-child(4)::before { content: '原因与依据'; }
+}

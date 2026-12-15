@@ -14,7 +14,7 @@ Simulation runs the project with the values already in **Solution**. Use it to a
 
 1. In **Detail → Solution**, check the [variable values](../Edit/Detail/Variables.mdx#value), including tank starting concentrations and inlet or flow values. Simulation uses **Value** and requires no selection in **Evaluation**.
 2. Check the linked DataSet's flow directions, time units and input series. To compare with a measured concentration, identify the tank and target, then verify that the [conversion](../Edit/Detail/Conversions.mdx#conversions) expresses the prediction in the same units.
-3. Click **Parse** to validate and save edits. Open **Calculation → Console**, select **Simulation**, then open **General**.
+3. Click **Parse** to validate and save edits. If **Time Series Shifts** appears, check the offset (Δ) for each flow or influent before starting. If the shift is unintended, [review the project Value and the first DataSet record](../Edit/Detail/Variables.mdx#time-series), correct the input and click **Parse** again. Then open **Calculation → Console → Simulation → General**.
 
 ## Select the execution mode and start {#run}
 
@@ -22,7 +22,7 @@ Simulation runs the project with the values already in **Solution**. Use it to a
 | --- | --- | --- |
 | **Dynamic** | Follow a change in influent, temperature or operation over time. | Select the [dynamic input interpolation](./Dynamic.mdx). Previous holds a value until the next record. Linear connects two consecutive values. |
 | **Steady-State** | Find the operating point under constant representative inputs. | Select the [steady-state input average method](./SteadyState.mdx). Review the convergence status before using the final concentrations. |
-| **Steady-State Dynamic** | Start a dynamic run from an equilibrated plant. | Set both methods. The first phase solves for the starting state, and the second uses the original time series. |
+| **Steady-State Dynamic** | Start a dynamic run from an equilibrated plant. | Set both methods. The steady-state phase averages the project-adjusted Flow and Inflow series. The dynamic phase uses those series at their recorded times. |
 
 Check the solver, step tolerance and output resolution. Click **Start** and allow the browser to open **SimpoClient** if prompted. When the console finishes saving results, open **Calculation → Simulation**. In the example, the console settings and the saved result are shown in turn.
 
