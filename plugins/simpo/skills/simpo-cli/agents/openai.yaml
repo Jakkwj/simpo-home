@@ -1,0 +1,4 @@
+interface:
+  display_name: "SIMPO CLI"
+  short_description: "Operate SIMPO safely through its command-line client"
+  default_prompt: "Use $simpo-cli to complete this task with the installed SimpoCLI."

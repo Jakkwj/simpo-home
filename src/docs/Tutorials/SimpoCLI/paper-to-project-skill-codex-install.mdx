@@ -8,8 +8,7 @@ sidebar_label: Install
 
 ## Install and update with SimpoCLI
 
-These commands require **SimpoCLI 0.1.8 or later**. Download and install a newer
-CLI once if your current version does not have them.
+Installing SIMPO Skills 1.2.0 requires **SimpoCLI 0.2.6 or later**.
 
 ```bash
 simpo skills install simpo-create-project --target codex
@@ -17,36 +16,35 @@ simpo skills update simpo-create-project --target codex --check
 simpo skills update simpo-create-project --target codex
 ```
 
-Project installs its three dependencies automatically. Omit the Skill name to
-install all four or update installed Skills. All four share a version such as
-`0.1.8-skills.1`; the revision can advance independently of the CLI. Start a new
-assistant session afterwards. Existing manual installations and local changes
-are protected; `--force` backs them up before replacement and returns the backup
-location.
+Omit the Skill name to install all five Skills or update the installed ones.
+Installing Project includes all five. The CLI protects manual installations and
+local changes by default. See the [migration guide](./simpo-skills#install-and-update-with-simpocli)
+before replacing existing files. Start a new assistant session after installation.
 
 Ask Codex's built-in Skill Installer to install the Skill from the repository:
 
 ```text
-Use $skill-installer to install these Skills from:
-https://github.com/Jakkwj/simpo-home/tree/master/plugins/simpo/skills/simpo
+Use $skill-installer to install these Skills under ${CODEX_HOME:-$HOME/.codex}/skills/simpo-skills/ from:
+https://github.com/Jakkwj/simpo-home/tree/master/plugins/simpo/skills/simpo-cli
 https://github.com/Jakkwj/simpo-home/tree/master/plugins/simpo/skills/simpo-create-biomodel
 https://github.com/Jakkwj/simpo-home/tree/master/plugins/simpo/skills/simpo-create-dataset
 https://github.com/Jakkwj/simpo-home/tree/master/plugins/simpo/skills/simpo-create-project
+https://github.com/Jakkwj/simpo-home/tree/master/plugins/simpo/skills/simpo-analyze-results
 ```
 
-Install all four together: Project reuses the BioModel and DataSet workflows,
-including DataSet's figure helpers, and the SimpoCLI command reference.
+Install all five together. Project uses the BioModel and DataSet workflows,
+the figure helpers, the CLI reference, and the result analysis workflow.
 
 The Project Skill's default directory is:
 
 ```text
-~/.codex/skills/simpo-create-project
+~/.codex/skills/simpo-skills/simpo-create-project
 ```
 
 When `CODEX_HOME` is set, the directory is:
 
 ```text
-$CODEX_HOME/skills/simpo-create-project
+$CODEX_HOME/skills/simpo-skills/simpo-create-project
 ```
 
 Restart or start a new Codex turn after installation. SimpoCLI must be installed

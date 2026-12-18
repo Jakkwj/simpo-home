@@ -8,7 +8,7 @@ sidebar_label: 安装
 
 ## 使用 SimpoCLI 安装和更新
 
-SimpoCLI **0.1.8 起**支持以下命令；旧 CLI 需要先下载安装新版。
+安装 SIMPO Skills 1.2.0 需要 **SimpoCLI 0.2.6 或更高版本**。
 
 ```bash
 simpo skills install simpo-create-dataset --target codex
@@ -16,9 +16,9 @@ simpo skills update simpo-create-dataset --target codex --check
 simpo skills update simpo-create-dataset --target codex
 ```
 
-安装 Project 会补齐另外三项依赖。省略名称时安装全部四项，更新命令更新已安装的
-Skills。四项共用 `0.1.8-skills.1` 这样的版本，后缀独立递增。已有手工安装或本地
-修改时默认停止覆盖；加 `--force` 会先备份，并返回备份目录。完成后开启新的助手会话。
+安装 Project 或省略安装名称时会安装全部五个 Skill。更新时省略名称，会更新已安装的 Skill。
+默认保留手动安装和本地修改，替换前请查看[迁移说明](./simpo-skills#install-and-update-with-simpocli)。
+完成后开启新的助手会话。
 
 从仓库安装完整 Skill 目录。完整目录和功能对照请参阅
 [Skill 总览](./simpo-skills)。
@@ -27,24 +27,25 @@ Skills。四项共用 `0.1.8-skills.1` 这样的版本，后缀独立递增。�
 
 需要 Codex 和 SimpoCLI。只有请求创建时，SimpoCLI 和后端才检查认证及 `write` scope。
 
-默认安装目录为 `~/.codex/skills/simpo-create-dataset`；设置 `CODEX_HOME` 时使用
-`$CODEX_HOME/skills/simpo-create-dataset`。
+默认安装目录为 `~/.codex/skills/simpo-skills/simpo-create-dataset`；设置 `CODEX_HOME` 时使用
+`$CODEX_HOME/skills/simpo-skills/simpo-create-dataset`。
 
 ## 从仓库安装的备用方式
 
 备用方式：
 
 ```text
-Use $skill-installer to install this Skill from:
+Use $skill-installer to install these Skills under ${CODEX_HOME:-$HOME/.codex}/skills/simpo-skills/ from:
+https://github.com/Jakkwj/simpo-home/tree/master/plugins/simpo/skills/simpo-cli
 https://github.com/Jakkwj/simpo-home/tree/master/plugins/simpo/skills/simpo-create-dataset
 ```
 
 手工备用方式：
 
 ```bash
-mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
-cp -R plugins/simpo/skills/simpo-create-dataset \
-  "${CODEX_HOME:-$HOME/.codex}/skills/simpo-create-dataset"
+mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills/simpo-skills"
+cp -R plugins/simpo/skills/simpo-cli plugins/simpo/skills/simpo-create-dataset \
+  "${CODEX_HOME:-$HOME/.codex}/skills/simpo-skills/"
 ```
 
 请完整保留 `SKILL.md`、`references/`、`scripts/` 和 `agents/`，然后开启新的 Codex

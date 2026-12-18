@@ -8,8 +8,7 @@ sidebar_label: Installation
 
 ## Install and update with SimpoCLI
 
-These commands require **SimpoCLI 0.1.8 or later**. Download and install a newer
-CLI once if your current version does not have them.
+Installing SIMPO Skills 1.2.0 requires **SimpoCLI 0.2.6 or later**.
 
 ```bash
 simpo skills install simpo-create-dataset --target codex
@@ -17,12 +16,10 @@ simpo skills update simpo-create-dataset --target codex --check
 simpo skills update simpo-create-dataset --target codex
 ```
 
-Project installs its three dependencies automatically. Omit the Skill name to
-install all four or update installed Skills. All four share a version such as
-`0.1.8-skills.1`; the revision can advance independently of the CLI. Start a new
-assistant session afterwards. Existing manual installations and local changes
-are protected; `--force` backs them up before replacement and returns the backup
-location.
+Omit the Skill name to install all five Skills or update the installed ones.
+Installing Project includes all five. The CLI protects manual installations and
+local changes by default. See the [migration guide](./simpo-skills#install-and-update-with-simpocli)
+before replacing existing files. Start a new assistant session after installation.
 
 Install the complete Skill directory from the repository. See the
 [Skills overview](./simpo-skills) for the full directory and function table.
@@ -33,24 +30,25 @@ Codex and SimpoCLI are required. Authentication and the `write` scope are
 checked by SimpoCLI and the backend only when creation is requested.
 
 The default installation directory is
-`~/.codex/skills/simpo-create-dataset`. If `CODEX_HOME` is set, use
-`$CODEX_HOME/skills/simpo-create-dataset`.
+`~/.codex/skills/simpo-skills/simpo-create-dataset`. If `CODEX_HOME` is set, use
+`$CODEX_HOME/skills/simpo-skills/simpo-create-dataset`.
 
 ## Alternative repository installation
 
 Alternative:
 
 ```text
-Use $skill-installer to install this Skill from:
+Use $skill-installer to install these Skills under ${CODEX_HOME:-$HOME/.codex}/skills/simpo-skills/ from:
+https://github.com/Jakkwj/simpo-home/tree/master/plugins/simpo/skills/simpo-cli
 https://github.com/Jakkwj/simpo-home/tree/master/plugins/simpo/skills/simpo-create-dataset
 ```
 
 Manual fallback:
 
 ```bash
-mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
-cp -R plugins/simpo/skills/simpo-create-dataset \
-  "${CODEX_HOME:-$HOME/.codex}/skills/simpo-create-dataset"
+mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills/simpo-skills"
+cp -R plugins/simpo/skills/simpo-cli plugins/simpo/skills/simpo-create-dataset \
+  "${CODEX_HOME:-$HOME/.codex}/skills/simpo-skills/"
 ```
 
 Keep `SKILL.md`, `references/`, `scripts/`, and `agents/` together, then start a

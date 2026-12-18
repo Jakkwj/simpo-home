@@ -8,8 +8,7 @@ sidebar_label: Installation
 
 ## Install and update with SimpoCLI
 
-These commands require **SimpoCLI 0.1.8 or later**. Download and install a newer
-CLI once if your current version does not have them.
+Installing SIMPO Skills 1.2.0 requires **SimpoCLI 0.2.6 or later**.
 
 ```bash
 simpo skills install simpo-create-biomodel --target codex
@@ -17,12 +16,10 @@ simpo skills update simpo-create-biomodel --target codex --check
 simpo skills update simpo-create-biomodel --target codex
 ```
 
-Project installs its three dependencies automatically. Omit the Skill name to
-install all four or update installed Skills. All four share a version such as
-`0.1.8-skills.1`; the revision can advance independently of the CLI. Start a new
-assistant session afterwards. Existing manual installations and local changes
-are protected; `--force` backs them up before replacement and returns the backup
-location.
+Omit the Skill name to install all five Skills or update the installed ones.
+Installing Project includes all five. The CLI protects manual installations and
+local changes by default. See the [migration guide](./simpo-skills#install-and-update-with-simpocli)
+before replacing existing files. Start a new assistant session after installation.
 
 Install this Skill directly from the repository into Codex's Skill directory.
 
@@ -40,24 +37,25 @@ simpo --help
 ```
 
 If no valid Token is saved, run `simpo configure` interactively when needed.
-The default Skill directory is `~/.codex/skills/simpo-create-biomodel`; with
-`CODEX_HOME` set, use `$CODEX_HOME/skills/simpo-create-biomodel`.
+The default Skill directory is `~/.codex/skills/simpo-skills/simpo-create-biomodel`; with
+`CODEX_HOME` set, use `$CODEX_HOME/skills/simpo-skills/simpo-create-biomodel`.
 
 ## Alternative repository installation
 
 Alternative:
 
 ```text
-Use $skill-installer to install this Skill from:
+Use $skill-installer to install these Skills under ${CODEX_HOME:-$HOME/.codex}/skills/simpo-skills/ from:
+https://github.com/Jakkwj/simpo-home/tree/master/plugins/simpo/skills/simpo-cli
 https://github.com/Jakkwj/simpo-home/tree/master/plugins/simpo/skills/simpo-create-biomodel
 ```
 
 Manual fallback:
 
 ```bash
-mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
-cp -R plugins/simpo/skills/simpo-create-biomodel \
-  "${CODEX_HOME:-$HOME/.codex}/skills/simpo-create-biomodel"
+mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills/simpo-skills"
+cp -R plugins/simpo/skills/simpo-cli plugins/simpo/skills/simpo-create-biomodel \
+  "${CODEX_HOME:-$HOME/.codex}/skills/simpo-skills/"
 ```
 
 Keep the `references/` directory with `SKILL.md`, then start a new Codex

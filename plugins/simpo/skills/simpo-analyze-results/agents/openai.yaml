@@ -1,0 +1,4 @@
+interface:
+  display_name: "SIMPO Analyze Results"
+  short_description: "Analyze saved results, balances, and optimization tradeoffs"
+  default_prompt: "Use $simpo-analyze-results to interpret these saved SIMPO results and explain key findings and limitations."

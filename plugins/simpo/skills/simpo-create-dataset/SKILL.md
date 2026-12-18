@@ -128,6 +128,14 @@ SIMPO-safe name is introduced.
    reference. Show formulas, units, source conditions, and assumptions. Do not
    claim guaranteed compliance without a calibrated simulation or other adequate
    verification.
+   If layout changes are in scope, generated variants may help compare
+   reactor order, anoxic zones and parallel branches. They carry no performance
+   score. Check the selected route against the physical constraints, recycles,
+   splits and flows at each merge before deriving DataSet tables. Preserve the
+   documented topology and volumes in a reproduction. For design optimization,
+   record preliminary volumes separately from explicit physical constraints.
+   Pass adjustable reactor volumes to the parameter search. A fixed total
+   allows different allocations across cells unless further constrained.
 4. Select ASM2D when phosphorus removal or PAO chemistry is material and ASM3
    when it is not, unless the user or source identifies a compatible BioModel.
    BSM1 uses its source ASM1 model and Target units.
@@ -207,7 +215,7 @@ SIMPO-safe name is introduced.
 
 # CLI execution for DataSet creation
 
-Use the installed `simpo` CLI to execute the shared workflow. Read the `simpo`
+Use the installed `simpo` CLI to execute the shared workflow. Read the `simpo-cli`
 Skill's DataSet reference for current commands. Write the proposed tables to a
 UTF-8 JSON file and show its path with the review package. Obtain explicit
 approval before the write, respecting any existing authorization for this scope.
@@ -222,6 +230,10 @@ Pass the structured Markdown Description audit using `--description`.
 - Never ask the user to paste an API Token into chat or put one in JSON,
   descriptions, scripts, or logs. Use `simpo configure` interactively when the
   CLI reports that configuration is required.
+
+When exploring alternative layouts, see “Reactor layout alternatives” in the
+`simpo-cli` Skill's DataSet reference. `simpo generate-design-mutations --input designs.json`
+runs locally and does not submit a DataSet.
 
 ## Runtime dependency preflight
 

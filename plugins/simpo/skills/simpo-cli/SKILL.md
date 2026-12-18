@@ -1,6 +1,6 @@
 ---
-name: simpo
-description: "Operate SIMPO through the installed SimpoCLI safely and efficiently. Use for CLI configuration, identity or scopes, BioModel/DataSet/Project lifecycle, Project Variables, NSGA-II and ε-NSGA-II static optimization or rolling SetPoint control, starting or monitoring calculations and Controller PI trials, SIMC tuning estimates, paginated result retrieval, troubleshooting, or scripts that consume CLI JSON output."
+name: simpo-cli
+description: "Operate SIMPO through the installed SimpoCLI safely and efficiently. Use for CLI configuration, identity or scopes, BioModel/DataSet/Project lifecycle, local generation of wastewater reactor layout alternatives and topology mutations, Project Variables, NSGA-II and ε-NSGA-II static optimization or rolling SetPoint control, starting or monitoring calculations and Controller PI trials, SIMC tuning estimates, paginated result retrieval, troubleshooting, or scripts that consume CLI JSON output."
 ---
 
 # SimpoCLI
@@ -30,6 +30,9 @@ safety guidance, then read only the reference for the requested command group.
   [BioModel commands](references/biomodel.md).
 - For DataSet or Project lifecycle and Variable operations, read
   [DataSet and Project commands](references/dataset-and-project.md).
+- For alternative reactor sequences, anoxic zones or parallel branches, use
+  [generate-design-mutations](references/dataset-and-project.md#reactor-layout-alternatives).
+  This local command generates unscored candidates without a Token or a solver.
 - For calculation preparation, engine selection, status polling, bounded result
   retrieval, or stopping,
   read [Calculation commands](references/calculation.md).
@@ -41,7 +44,7 @@ safety guidance, then read only the reference for the requested command group.
 - For PI tuning on a saved Project, use `trial-controller` and its trial-specific
   status and stop commands. See [Controller trials](references/calculation.md#controller-trials).
 - For interpreting saved results, Mass Balance, Reaction Analysis, or balance
-  diagnostics, use `calculation-result-analysis` from the same Skills package.
+  diagnostics, use `simpo-analyze-results` from the same Skills package.
   It uses the existing `get-calculation-result` command; a simple result read
   does not require the full analysis workflow.
 - For a long-running BioModel/DataSet/Project mutation or asynchronous

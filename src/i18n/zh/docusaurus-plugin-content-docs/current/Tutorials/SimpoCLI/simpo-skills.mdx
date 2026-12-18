@@ -13,16 +13,20 @@ Codex 和 Claude Code 使用相同的 Skill 内容，区别主要在安装方式
 
 ## 当前 Skill
 
-| Skill | 主要功能 | Codex 调用 | Codex 安装目录 | Claude Code 调用 | Claude Code 安装目录 |
-| --- | --- | --- | --- | --- | --- |
-| [SimpoCLI](./simpo-cli-skill) | 操作已安装的 SimpoCLI：认证、BioModel、DataSet、Project、Variable、计算任务和分页结果。 | `$simpo` | `$CODEX_HOME/skills/simpo`<br />默认：`~/.codex/skills/simpo` | `/simpo:simpo` | 推荐：由 `simpo` 插件管理。<br />备用：`~/.claude/skills/simpo` |
-| [SIMPO BioModel](./biomodel-skill) | 从论文或用户明确给出的组分、反应和动力学建立 BioModel，记录有依据的推导并供审核。 | `$simpo-create-biomodel` | `$CODEX_HOME/skills/simpo-create-biomodel`<br />默认：`~/.codex/skills/simpo-create-biomodel` | `/simpo:simpo-create-biomodel` | 推荐：由 `simpo` 插件管理。<br />备用：`~/.claude/skills/simpo-create-biomodel` |
-| [SIMPO DataSet](./dataset-skill) | 根据工程条件设计，或从论文/报告中提取处理流程、运行数据和时间序列；校验 SIMPO 表格并准备经过审核的 DataSet。 | `$simpo-create-dataset` | `$CODEX_HOME/skills/simpo-create-dataset`<br />默认：`~/.codex/skills/simpo-create-dataset` | `/simpo:simpo-create-dataset` | 推荐：由 `simpo` 插件管理。<br />备用：`~/.claude/skills/simpo-create-dataset` |
-| [SIMPO Project](./paper-to-project-skill) | 阅读一篇 SCI 论文，带校准证据识别图片数据点，并准备关联的 BioModel、DataSet 和 Project Draft。 | `$simpo-create-project` | `$CODEX_HOME/skills/simpo-create-project`<br />默认：`~/.codex/skills/simpo-create-project` | `/simpo:simpo-create-project` | 推荐：由 `simpo` 插件管理。<br />备用：`~/.claude/skills/simpo-create-project` |
-| [计算结果分析](#calculation-result-analysis) | 解释已保存的模拟、敏感性、不确定性和参数估计结果，包括质量平衡、反应分析和核算异常。 | `$calculation-result-analysis` | `$CODEX_HOME/skills/calculation-result-analysis`<br />默认：`~/.codex/skills/calculation-result-analysis` | `/simpo:calculation-result-analysis` | 推荐：由 `simpo` 插件管理。<br />备用：`~/.claude/skills/calculation-result-analysis` |
+在 Codex 输入 `$simpo-`，即可筛选已安装的 SIMPO Skill。每项仍可单独调用。
+SimpoCLI 统一安装到 `$CODEX_HOME/skills/simpo-skills/<skill-name>`，默认位于
+`~/.codex/skills/simpo-skills/`。终端命令仍为 `simpo`。
 
-Claude Code 推荐使用 Marketplace 安装，插件由 Claude Code 管理。上表中的备用路径，是
-不支持插件时使用的个人 Skill 目录。
+| Skill | 主要功能 | Codex 调用 | Claude Code 插件调用 |
+| --- | --- | --- | --- |
+| [SIMPO CLI](./simpo-cli-skill) | 操作已安装的 SimpoCLI：认证、BioModel、DataSet、Project、Variable、计算任务和分页结果。 | `$simpo-cli` | `/simpo:simpo-cli` |
+| [SIMPO Create BioModel](./biomodel-skill) | 从论文或用户明确给出的组分、反应和动力学建立 BioModel，记录有依据的推导并供审核。 | `$simpo-create-biomodel` | `/simpo:simpo-create-biomodel` |
+| [SIMPO Create DataSet](./dataset-skill) | 根据工程条件设计，或从论文/报告中提取处理流程、运行数据和时间序列；校验 SIMPO 表格并准备经过审核的 DataSet。 | `$simpo-create-dataset` | `/simpo:simpo-create-dataset` |
+| [SIMPO Create Project](./paper-to-project-skill) | 阅读一篇 SCI 论文，带校准证据识别图片数据点，并准备关联的 BioModel、DataSet 和 Project Draft。 | `$simpo-create-project` | `/simpo:simpo-create-project` |
+| [SIMPO Analyze Results](#calculation-result-analysis) | 解释已保存的模拟、敏感性、不确定性和参数估计结果，包括质量平衡、反应分析和核算异常。 | `$simpo-analyze-results` | `/simpo:simpo-analyze-results` |
+
+Claude Code 推荐使用 Marketplace 安装，插件由 Claude Code 管理。
+手工安装时，将各个 Skill 目录直接放在 `~/.claude/skills/` 下。
 
 ## 如何选择
 
@@ -41,7 +45,7 @@ Claude Code 推荐使用 Marketplace 安装，插件由 Claude Code 管理。上
 
 ## 计算结果分析 {#calculation-result-analysis}
 
-`calculation-result-analysis` 是第 5 个公开 Skill。它与 SimpoAI Web 工作流共用科学
+`simpo-analyze-results` 是第 5 个公开 Skill。它与 SimpoAI Web 工作流共用科学
 分析规则：CLI 适配通过 SimpoCLI 读取，Web 适配使用已有的 `get_project_results`
 工具。它同时覆盖常规计算结果和平衡分析。
 
@@ -54,21 +58,20 @@ Claude Code 推荐使用 Marketplace 安装，插件由 Claude Code 管理。上
 例如，使用实际的 Project ID 调用已安装的 Skill：
 
 ```text
-$calculation-result-analysis 解释 Project 514 已保存的动态平衡结果。
+$simpo-analyze-results 解释 Project 514 已保存的动态平衡结果。
 先看异常汇总，再查看需要关注项的反应贡献。保留保存结果的单位，并区分缺失数据与零。
 ```
 
-Claude Code 插件中将调用名换成 `/simpo:calculation-result-analysis`；个人目录
-安装使用 `/calculation-result-analysis`。
+Claude Code 插件中将调用名换成 `/simpo:simpo-analyze-results`；个人目录
+安装使用 `/simpo-analyze-results`。
 
 这是**只读分析**流程：不会修改参数、重跑求解器、重新积分保存结果，也不会推断某股
 进水的最终来源去向。缺少 Balance 结果表示不可用，不表示收支为零。动态差异同时报告
 绝对差值、相对差值、已保存的积分方法和采样点数。差异可能来自后处理积分、数值求解
 或收支项缺失，尚不能仅据此判定模拟错误。
 
-CLI 平衡选项要求 **SimpoCLI 0.1.10 或更高版本**，并需要兼容的后端。计算结果分析
-Skill 已包含在 **1.1.0 包源码**中；仓库导出不等于已经发布该版本。安装前以实际
-发布包内容为准，旧的四项 Skill 包不包含此工作流。
+平衡分析需要 SimpoCLI 0.1.10 或更高版本和兼容的后端。1.1 系列中的计算结果分析名为
+`calculation-result-analysis`，从 Skills 1.2.0 起改为 `simpo-analyze-results`。
 
 ## Python 和 Poppler 依赖
 
@@ -95,7 +98,11 @@ pdftoppm -v
 
 ## 使用 SimpoCLI 安装和更新 {#install-and-update-with-simpocli}
 
-SimpoCLI **0.1.8 起**支持管理两个助手的个人目录 Skills：
+SIMPO Skills 1.2.0 需要 **SimpoCLI 0.2.6 或更高版本**。请选择对应助手的命令。
+旧版 Codex 用户若已通过 CLI 安装，可先执行 `simpo skills update --target codex --check`，
+再去掉 `--check` 执行更新，将已安装的技能迁入 `simpo-skills/`。
+已保存的提示词中，请将 `$simpo`、`$calculation-result-analysis` 分别改为
+`$simpo-cli`、`$simpo-analyze-results`。
 
 ```bash
 simpo skills list --target codex
@@ -110,20 +117,17 @@ simpo skills update --target claude
 五项，旧的已发布包可能只有四项。可以添加名称选择一个工作流：
 
 ```bash
-simpo skills install calculation-result-analysis --target codex
-simpo skills install calculation-result-analysis --target claude
+simpo skills install simpo-analyze-results --target codex
+simpo skills install simpo-analyze-results --target claude
 ```
 
-计算结果分析会自动带上 `simpo` 依赖。Project 会选择包内可用的工作流，其中包括
-BioModel、DataSet 和 SimpoCLI 依赖。更新时若选中了已安装的 Project Skill，且所选包
-包含计算结果分析，安装器也会将它一起安装。若只需添加计算结果分析及其 `simpo`
-依赖，使用上面的显式安装命令。所有 Skills 共用一个包版本，最低兼容 CLI 版本单独
-声明。`--version` 可指定已发布版本，不支持降级。旧 CLI 需要先下载安装新版，
-后续程序升级使用 `simpo update`。
+安装 BioModel、DataSet 或计算结果分析时，会一并安装 `simpo-cli`。
+安装 Project 会安装全部五项。所有技能共用一个包版本。可用 `--version` 指定已发布版本，
+不支持降级。升级 SimpoCLI 可运行 `simpo update` 或下载新版安装包。
 
 Codex 遵循 `CODEX_HOME`，Claude 遵循 `CLAUDE_CONFIG_DIR`，默认目录分别是
-`~/.codex/skills` 和 `~/.claude/skills`。本地 Claude Skills 使用 `/simpo`、
-`/simpo-create-project` 调用；插件使用 `/simpo:simpo`、
+`~/.codex/skills/simpo-skills` 和 `~/.claude/skills`。本地 Claude Skills 使用 `/simpo-cli`、
+`/simpo-create-project` 调用；插件使用 `/simpo:simpo-cli`、
 `/simpo:simpo-create-project`。已注册 SIMPO Marketplace 插件时，CLI 会拒绝本地
 安装，应继续通过 Claude 插件管理器更新。切换到本地 Skills 前请先卸载插件。
 
@@ -135,32 +139,14 @@ Codex 遵循 `CODEX_HOME`，Claude 遵循 `CLAUDE_CONFIG_DIR`，默认目录分�
 simpo skills install --target codex --force
 ```
 
+同一技能若同时存在新旧两个目录，请先核对差异，将多余副本移到技能目录之外再重试。
 安装或更新后请开启新的助手会话。
 
 ## 维护者：发布新版 Skills
 
-发布 Skills 时，**只需手动修改 `plugins/simpo/release.json` 中的 `version`**。
-例如从 `1.0.0` 改为 `1.0.1`。`cli_min_version` 仅在最低 CLI
-兼容要求变化时调整。其余版本由发布脚本自动同步：
-
-| 文件 | 版本维护方式 |
-| --- | --- |
-| `plugins/simpo/release.json` | 手动设置 Skills 版本和最低兼容 CLI 版本。 |
-| `.claude-plugin/marketplace.json` | 脚本同步 `simpo` 插件版本。 |
-| `plugins/simpo/.claude-plugin/plugin.json` | 脚本同步插件版本。 |
-| `plugins/simpo/releases/index.json` | 脚本写入 Skills 版本、兼容要求、下载地址、文件大小和 SHA-256。 |
-
-完成 Skill 源码修改后，在 **SimpoHome 根目录**执行：
-
-```bash
-python3 plugins/simpo/tools/build_release.py
-```
-
-脚本会同步另外三个 JSON，并生成新版 ZIP，例如
-`plugins/simpo/releases/SIMPOSkills_1.0.0.zip`。将修改过的 Skill 源码、
-这四个 JSON 和新 ZIP 一起提交并推送到 GitHub `master`，客户端才能发现新版。
-保留旧版本的 ZIP 和发布清单记录；已发布版本内容不可覆盖，内容变化时递增修订号。
-仅更新 Skills 不需要重新打包 CLI，也不需要传入 `--cli-version`。
+在源清单中设置包版本和最低兼容 CLI 版本，导出会生成 `plugins/simpo/release.json` 和公开 Skill 目录。
+按[发布说明](https://github.com/Jakkwj/simpo-home/blob/master/plugins/simpo/RELEASING.md)
+校验导出内容并生成 ZIP 和 `index-v2.json`。保留已发布版本的文件和记录。
 
 ## 仓库和 Marketplace 备用方式
 
@@ -169,19 +155,14 @@ python3 plugins/simpo/tools/build_release.py
 让 Codex 内置的 Skill Installer 安装对应的仓库路径：
 
 ```text
-Use $skill-installer to install this Skill from:
-https://github.com/Jakkwj/simpo-home/tree/master/plugins/simpo/skills/simpo
+Use $skill-installer to install this Skill under ${CODEX_HOME:-$HOME/.codex}/skills/simpo-skills/ from:
+https://github.com/Jakkwj/simpo-home/tree/master/plugins/simpo/skills/simpo-cli
 ```
 
-安装 BioModel Skill 时，将最后的路径改为
-`plugins/simpo/skills/simpo-create-biomodel`；安装 DataSet Skill 时改为
-`plugins/simpo/skills/simpo-create-dataset`；安装 SIMPO Project Skill 时改为
-`plugins/simpo/skills/simpo-create-project`；安装计算结果分析时改为
-`plugins/simpo/skills/calculation-result-analysis`，并同时安装 `simpo`。
-手工安装时，必须把包含 `SKILL.md` 和
-`references/` 的完整目录复制到对应的 `$CODEX_HOME/skills/<skill-name>`；完成后重启
-Codex 会话。有 `scripts/` 的目录也须完整保留。Project 工作流复用 BioModel、DataSet
-流程和 SimpoCLI 命令参考，安装时须同时保留这些依赖。
+每个技能在 `plugins/simpo/skills/` 下各有一个同名目录。手工安装时，将完整目录复制到
+`$CODEX_HOME/skills/simpo-skills/<skill-name>`，保留 `SKILL.md` 及 `references/`、
+`scripts/` 和 `agents/` 等子目录。安装 BioModel、DataSet 或结果分析时，一并安装
+`simpo-cli`。安装 Project 时应安装全部五项。完成后重启 Codex。
 
 ### Claude Code
 

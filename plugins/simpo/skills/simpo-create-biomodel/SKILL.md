@@ -244,7 +244,7 @@ excluding private conversational chain-of-thought.
 
 Use the installed `simpo` CLI to execute the shared workflow. A request to create
 only authorizes the reviewed scope; resolve material scientific ambiguities
-before writing. Read the `simpo` Skill's BioModel reference for command syntax.
+before writing. Read the `simpo-cli` Skill's BioModel reference for command syntax.
 
 ## Access
 

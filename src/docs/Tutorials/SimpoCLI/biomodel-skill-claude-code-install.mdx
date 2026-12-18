@@ -8,8 +8,7 @@ sidebar_label: Installation
 
 ## Install and update with SimpoCLI
 
-These commands require **SimpoCLI 0.1.8 or later**. Download and install a newer
-CLI once if your current version does not have them.
+Installing SIMPO Skills 1.2.0 requires **SimpoCLI 0.2.6 or later**.
 
 ```bash
 simpo skills install simpo-create-biomodel --target claude
@@ -17,18 +16,16 @@ simpo skills update simpo-create-biomodel --target claude --check
 simpo skills update simpo-create-biomodel --target claude
 ```
 
-Project installs its three dependencies automatically. Omit the Skill name to
-install all four or update installed Skills. All four share a version such as
-`0.1.8-skills.1`; the revision can advance independently of the CLI. Start a new
-assistant session afterwards. Existing manual installations and local changes
-are protected; `--force` backs them up before replacement and returns the backup
-location.
+Omit the Skill name to install all five Skills or update the installed ones.
+Installing Project includes all five. The CLI protects manual installations and
+local changes by default. See the [migration guide](./simpo-skills#install-and-update-with-simpocli)
+before replacing existing files. Start a new assistant session after installation.
 
-This installs personal-directory Skills, invoked as `/simpo`,
+This installs personal-directory Skills, invoked as `/simpo-cli`,
 `/simpo-create-project`, etc. If you installed the Marketplace plugin below,
 keep using Claude's plugin update manager. The CLI refuses duplicate local
-installation and never edits plugin caches. Plugin invocations retain the
-`/simpo:simpo` namespace.
+installation and never edits plugin caches. Plugin commands use the
+`/simpo:` prefix, as in `/simpo:simpo-cli`.
 
 The Claude Code version is distributed as the `simpo` plugin from the SIMPO
 Marketplace. The plugin contains all SIMPO Skills, including the complete
@@ -113,3 +110,6 @@ Code. As a temporary local fallback, copy the complete repository directory
 `~/.claude/skills/simpo-create-biomodel`; do not copy only `SKILL.md`, because the
 workflow needs its bundled `references/` files. The fallback command is
 `/simpo-create-biomodel`, without the plugin namespace.
+
+For a manual installation, also copy `plugins/simpo/skills/simpo-cli` to
+`~/.claude/skills/simpo-cli`.

@@ -50,9 +50,12 @@ simpo skills update --target codex --check
 simpo skills update --target codex
 ```
 
+With CLI 0.2.6 or later, Skills 1.2.0 and newer install under
+`$CODEX_HOME/skills/simpo-skills/` (default `~/.codex/skills/simpo-skills/`).
+Use `simpo skills update --target codex` to migrate managed installations.
 Use `--target claude` for Claude Code local-directory Skills. Installing
 `simpo-create-project` selects all available public Skills in that bundle,
-including `calculation-result-analysis` in the five-Skill bundle. Without
+including `simpo-analyze-results` in the five-Skill bundle. Without
 names, `install` installs the available Skills and `update` starts with the
 installed Skills and their dependencies. The public Skills share an independent
 `X.Y.Z` bundle version. CLI compatibility is declared separately; legacy
@@ -74,7 +77,7 @@ assistant session. Manual installations and modified files require explicit
 `--force`, which backs them up before replacement; report the backup location.
 Claude Marketplace plugins remain managed through Claude's `/plugin` manager;
 the CLI never writes plugin caches or installs local duplicates. Local Claude
-Skills use `/simpo` instead of `/simpo:simpo`.
+Skills use `/simpo-cli`. The Marketplace plugin uses `/simpo:simpo-cli`.
 
 ## Output and automation
 

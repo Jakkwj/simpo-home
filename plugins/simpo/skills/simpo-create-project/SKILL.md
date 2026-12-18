@@ -294,8 +294,8 @@ figure roles, calculation settings, assumptions, and comparison conclusion.
 
 # CLI execution for paper-to-Project workflows
 
-Install the companion `simpo`, `simpo-create-biomodel`, and
-`simpo-create-dataset` Skills alongside this one. Use `simpo` references for
+Install the companion `simpo-cli`, `simpo-create-biomodel`, and
+`simpo-create-dataset` Skills alongside this one. Use `simpo-cli` references for
 command syntax, calculation options, and backend response semantics. Require a
 configured CLI and a Token with write scope for writes; never request or print
 that Token. Respect the shared review boundaries and existing user authorization.
@@ -351,16 +351,16 @@ user-provided images does not require Poppler.
 
 When derived Targets are present, use `--json` with the complete reviewed
 Variable, Target, Conversion, and Weight tables. Pass the audit using
-`--description`. Read the `simpo` Project reference for the complete contract.
+`--description`. Read the `simpo-cli` Project reference for the complete contract.
 
 ## Optional optimization
 
-Use the installed `simpo` Skill's `references/dataset-and-project.md` for
+Use the installed `simpo-cli` Skill's `references/dataset-and-project.md` for
 the `Optimization` table and `references/calculation.md` for the requested
 `NSGA2`, `EPS_NSGA2`, `NSGA2_ROLLING` or `EPS_NSGA2_ROLLING` engine.
 Use `simpo get-project-variables PROJECT_ID` to identify SetPoint rows.
 Preserve the complete reviewed Solution when submitting a Draft update.
-For a read-only request use `calculation-result-analysis` on saved results.
+For a read-only request use `simpo-analyze-results` on saved results.
 
 ## Digitizer exports
 
@@ -400,6 +400,6 @@ simpo get-calculation-result PROJECT_ID --engine SIM --report --section performa
 For a closed loop, inspect the saved controls with
 `--engine SIM --section controllers.controllers.BSM1_KLa5.records --limit 10`
 on `get-calculation-result`. If the user requests a new tuning experiment,
-follow the `simpo` Skill's Controller trial workflow. Keep the candidate and
+follow the `simpo-cli` Skill's Controller trial workflow. Keep the candidate and
 its trial window separate from the published PI settings and the seven-day
 Assessment.

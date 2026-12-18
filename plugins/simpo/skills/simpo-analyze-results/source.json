@@ -1,0 +1,14 @@
+{
+  "schema_version": 2,
+  "name": "simpo-analyze-results",
+  "target": "cli-public",
+  "rules_version": "6",
+  "version": "1.3.0",
+  "workflow_sha256": "aa1e976994105aa924924163b4dd1ee9c036e7643481fbbb81d3153f710d28ef",
+  "adapter_sha256": "0b58dd959b48b702df3d58cc74332abe480f427c5b5768e69325f1aa0d14a602",
+  "files": {
+    "SKILL.md": "a94c95eff44990f28848548a2a408a5d2b0bf40932689e278ba1d92a86e2a528",
+    "agents/openai.yaml": "fc3acdbb44542e6d29414dbbefd06e92980fbcc14321a0009ecf7570eb2d8d25",
+    "references/balance-analysis.md": "529e95f84230e77dc8f569828cca7b76c9762436b52c9aa66eb6895a58a847fb"
+  }
+}

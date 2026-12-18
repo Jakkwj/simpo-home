@@ -8,29 +8,26 @@ sidebar_label: Installation
 
 ## Install and update with SimpoCLI
 
-These commands require **SimpoCLI 0.1.8 or later**. Download and install a newer
-CLI once if your current version does not have them.
+Installing SIMPO Skills 1.2.0 requires **SimpoCLI 0.2.6 or later**.
 
 ```bash
-simpo skills install simpo --target claude
-simpo skills update simpo --target claude --check
-simpo skills update simpo --target claude
+simpo skills install simpo-cli --target claude
+simpo skills update simpo-cli --target claude --check
+simpo skills update simpo-cli --target claude
 ```
 
-Project installs its three dependencies automatically. Omit the Skill name to
-install all four or update installed Skills. All four share a version such as
-`0.1.8-skills.1`; the revision can advance independently of the CLI. Start a new
-assistant session afterwards. Existing manual installations and local changes
-are protected; `--force` backs them up before replacement and returns the backup
-location.
+Omit the Skill name to install all five Skills or update the installed ones.
+Installing Project includes all five. The CLI protects manual installations and
+local changes by default. See the [migration guide](./simpo-skills#install-and-update-with-simpocli)
+before replacing existing files. Start a new assistant session after installation.
 
-This installs personal-directory Skills, invoked as `/simpo`,
+This installs personal-directory Skills, invoked as `/simpo-cli`,
 `/simpo-create-project`, etc. If you installed the Marketplace plugin below,
 keep using Claude's plugin update manager. The CLI refuses duplicate local
-installation and never edits plugin caches. Plugin invocations retain the
-`/simpo:simpo` namespace.
+installation and never edits plugin caches. Plugin commands use the
+`/simpo:` prefix, as in `/simpo:simpo-cli`.
 
-The `simpo` Claude Code plugin packages the same `simpo` Skill and references
+The `simpo` Claude Code plugin packages the same `simpo-cli` Skill and references
 used by the direct Codex Skill installation. It routes SIMPO work through the
 installed SimpoCLI and does not contain an API Token.
 
@@ -57,7 +54,7 @@ Never paste the Token into a Claude prompt.
 
 The Marketplace installation is managed by Claude Code and its plugin cache
 path is not a stable user directory. If plugins are unavailable, the manual
-fallback directory is `~/.claude/skills/simpo`.
+fallback directory is `~/.claude/skills/simpo-cli`.
 
 ## Install from the SIMPO Marketplace
 
@@ -81,14 +78,14 @@ Reload plugins if Claude Code requests it:
 /reload-plugins
 ```
 
-The namespaced Skill command is `/simpo:simpo`.
+The namespaced Skill command is `/simpo:simpo-cli`.
 
 ## Verify
 
 Run this in a new or reloaded session:
 
 ```text
-/simpo:simpo What does this Skill do? Do not change anything.
+/simpo:simpo-cli What does this Skill do? Do not change anything.
 ```
 
 The response should explain direct SimpoCLI operation, safe SIMPO resource
@@ -110,7 +107,7 @@ Then open `/plugin`, select **Installed**, choose `simpo@simpo`, and select
 
 If the installed Claude Code does not support plugins, update it first. As a
 temporary local fallback, copy the complete
-`plugins/simpo/skills/simpo` directory to
-`~/.claude/skills/simpo`; do not copy only `SKILL.md`, because the workflow
-needs its `references/` files. The fallback command is `/simpo` without the
+`plugins/simpo/skills/simpo-cli` directory to
+`~/.claude/skills/simpo-cli`; do not copy only `SKILL.md`, because the workflow
+needs its `references/` files. The fallback command is `/simpo-cli` without the
 plugin namespace.

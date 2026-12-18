@@ -25,11 +25,11 @@ LEGACY_VERSION = re.compile(
 )
 CLI_VERSION = re.compile(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)")
 NAMES = (
-    "simpo",
+    "simpo-cli",
     "simpo-create-biomodel",
     "simpo-create-dataset",
     "simpo-create-project",
-    "calculation-result-analysis",
+    "simpo-analyze-results",
 )
 LEGACY_RAW_BASE = (
     "https://raw.githubusercontent.com/Jakkwj/simpo-home/master/plugins/simpo/releases/"
@@ -113,6 +113,8 @@ def artifact(path: Path, base: str):
 def build_bundle(destination: Path, source: Path):
     with zipfile.ZipFile(destination, "w", compression=zipfile.ZIP_DEFLATED) as archive:
         for name in NAMES:
+            if (source / name).is_symlink():
+                raise ValueError(f"Do not publish linked Skills: {name}")
             if not (source / name / "SKILL.md").is_file():
                 raise ValueError(f"Missing Skill: {name}")
             for path in sorted((source / name).rglob("*")):
@@ -125,6 +127,8 @@ def build_bundle(destination: Path, source: Path):
                     or path.name in {".DS_Store", ".simpo-skill.json"}
                 ):
                     continue
+                if path.name.casefold() == "skill.md" and path != source / name / "SKILL.md":
+                    raise ValueError(f"Unexpected Skill entrypoint: {path}")
                 # Fixed timestamps/modes make repeated builds byte-identical.
                 info = zipfile.ZipInfo(
                     path.relative_to(source).as_posix(), (2020, 1, 1, 0, 0, 0)
@@ -149,7 +153,9 @@ def verify_generated(plugin: Path):
         for file in (plugin / "skills").rglob("*")
         if file.is_file() and "__pycache__" not in file.parts and file.suffix not in {".pyc", ".pyo"}
     } | {"release.json"}
-    if actual != set(expected):
+    if actual != set(expected) or any(
+        name != "release.json" and Path(name).parts[1] not in NAMES for name in actual
+    ):
         raise ValueError("Public Skill files differ from the allowlist; rebuild/export from SimpoSkills.")
     for name, digest in expected.items():
         relative = Path(name)

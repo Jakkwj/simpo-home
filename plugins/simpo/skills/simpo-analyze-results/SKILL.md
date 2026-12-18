@@ -1,5 +1,5 @@
 ---
-name: calculation-result-analysis
+name: simpo-analyze-results
 description: "Interpret saved SIMPO simulation, sensitivity, uncertainty, and estimation results. Use for NSGA-II and ε-NSGA-II Pareto solutions, rolling SetPoint control, Assessment metrics, controller response, benchmark WNSE, comparisons with observations, Mass Balance and Reaction Analysis, including Composition/Component/Target accounting. This workflow reads existing results."
 ---
 
@@ -83,7 +83,7 @@ description: "Interpret saved SIMPO simulation, sensitivity, uncertainty, and es
 
 # Calculation result analysis: CLI adapter
 
-Use the installed `simpo` CLI and the ordinary `simpo` Skill for authentication,
+Use the installed `simpo` CLI and the ordinary `simpo-cli` Skill for authentication,
 Project/resource commands, and operation handling. Run the requested read
 directly; do not preflight with help, version, identity, or scope checks. If the
 CLI returns an unsupported option, consult that command's help and explain the

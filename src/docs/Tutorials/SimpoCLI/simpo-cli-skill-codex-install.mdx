@@ -8,21 +8,18 @@ sidebar_label: Installation
 
 ## Install and update with SimpoCLI
 
-These commands require **SimpoCLI 0.1.8 or later**. Download and install a newer
-CLI once if your current version does not have them.
+Installing SIMPO Skills 1.2.0 requires **SimpoCLI 0.2.6 or later**.
 
 ```bash
-simpo skills install simpo --target codex
-simpo skills update simpo --target codex --check
-simpo skills update simpo --target codex
+simpo skills install simpo-cli --target codex
+simpo skills update simpo-cli --target codex --check
+simpo skills update simpo-cli --target codex
 ```
 
-Project installs its three dependencies automatically. Omit the Skill name to
-install all four or update installed Skills. All four share a version such as
-`0.1.8-skills.1`; the revision can advance independently of the CLI. Start a new
-assistant session afterwards. Existing manual installations and local changes
-are protected; `--force` backs them up before replacement and returns the backup
-location.
+Omit the Skill name to install all five Skills or update the installed ones.
+Installing Project includes all five. The CLI protects manual installations and
+local changes by default. See the [migration guide](./simpo-skills#install-and-update-with-simpocli)
+before replacing existing files. Start a new assistant session after installation.
 
 Install the Skill directly into Codex's Skill directory.
 
@@ -48,8 +45,8 @@ simpo configure
 
 Never paste the Token into Codex.
 
-The default installation directory is `~/.codex/skills/simpo`. When
-`CODEX_HOME` is set, use `$CODEX_HOME/skills/simpo` instead.
+The default installation directory is `~/.codex/skills/simpo-skills/simpo-cli`. When
+`CODEX_HOME` is set, use `$CODEX_HOME/skills/simpo-skills/simpo-cli` instead.
 
 ## Alternative repository installation
 
@@ -57,17 +54,17 @@ Alternatively, ask Codex's built-in Skill Installer to install the
 Skill from GitHub:
 
 ```text
-Use $skill-installer to install this Skill from:
-https://github.com/Jakkwj/simpo-home/tree/master/plugins/simpo/skills/simpo
+Use $skill-installer to install this Skill under ${CODEX_HOME:-$HOME/.codex}/skills/simpo-skills/ from:
+https://github.com/Jakkwj/simpo-home/tree/master/plugins/simpo/skills/simpo-cli
 ```
 
 If the built-in installer is unavailable, copy the complete Skill directory to
 Codex's local Skill directory. Keep `references/` with `SKILL.md`:
 
 ```bash
-mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
-cp -R plugins/simpo/skills/simpo \
-  "${CODEX_HOME:-$HOME/.codex}/skills/simpo"
+mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills/simpo-skills"
+cp -R plugins/simpo/skills/simpo-cli \
+  "${CODEX_HOME:-$HOME/.codex}/skills/simpo-skills/"
 ```
 
 Start a new Codex session after installation.
@@ -77,7 +74,7 @@ Start a new Codex session after installation.
 Ask:
 
 ```text
-What does $simpo do? Do not change anything.
+What does $simpo-cli do? Do not change anything.
 ```
 
 Installation succeeded if Codex explains that it routes requests to the

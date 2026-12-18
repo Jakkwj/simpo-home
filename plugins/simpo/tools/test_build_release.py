@@ -67,19 +67,43 @@ class ReleaseBuildTests(unittest.TestCase):
         with zipfile.ZipFile(artifact) as archive:
             self.assertEqual(set(archive.namelist()),
                              {f"{name}/SKILL.md" for name in release.NAMES})
-            self.assertIn("calculation-result-analysis/SKILL.md", archive.namelist())
+            self.assertEqual({path.split("/")[0] for path in archive.namelist()}, {
+                "simpo-cli", "simpo-analyze-results", "simpo-create-biomodel",
+                "simpo-create-dataset", "simpo-create-project",
+            })
+
+    def test_generated_manifest_cannot_expand_public_skill_list(self):
+        self.generated_manifest()
+        path = self.plugin / "generated.json"
+        manifest = json.loads(path.read_text())
+        extra = "skills/simpo-extra/SKILL.md"
+        (self.plugin / extra).parent.mkdir()
+        (self.plugin / extra).write_bytes(b"extra workflow")
+        manifest["files"][extra] = hashlib.sha256(b"extra workflow").hexdigest()
+        path.write_text(json.dumps(manifest))
+        with self.assertRaisesRegex(ValueError, "allowlist"):
+            self.publish()
+        self.assertFalse((self.plugin / "releases/index-v2.json").exists())
+
+    def test_nested_skill_cannot_be_bundled_as_a_reference(self):
+        nested = self.plugin / "skills/simpo-cli/references/extra"
+        nested.mkdir(parents=True)
+        (nested / "SKILL.md").write_text("Extra workflow")
+        with self.assertRaisesRegex(ValueError, "Unexpected Skill entrypoint"):
+            self.publish()
+        self.assertFalse((self.plugin / "releases/index-v2.json").exists())
 
     def test_balance_reference_is_bundled_and_required_entrypoint_checked(self):
-        directory = self.plugin / "skills/calculation-result-analysis"
+        directory = self.plugin / "skills/simpo-analyze-results"
         (directory / "references").mkdir()
         (directory / "references/balance-analysis.md").write_text("Shared accounting rules")
         artifact = self.root / "test-balance.zip"
         release.build_bundle(artifact, self.plugin / "skills")
         with zipfile.ZipFile(artifact) as archive:
-            self.assertEqual(archive.read("calculation-result-analysis/references/balance-analysis.md"),
+            self.assertEqual(archive.read("simpo-analyze-results/references/balance-analysis.md"),
                              b"Shared accounting rules")
         (directory / "SKILL.md").unlink()
-        with self.assertRaisesRegex(ValueError, "Missing Skill: calculation-result-analysis"):
+        with self.assertRaisesRegex(ValueError, "Missing Skill: simpo-analyze-results"):
             release.build_bundle(self.root / "missing-balance.zip", self.plugin / "skills")
 
     def test_bundle_updates_plugin_version(self):
@@ -95,7 +119,7 @@ class ReleaseBuildTests(unittest.TestCase):
         self.publish()
         index = self.plugin / "releases/index-v2.json"
         before = index.read_bytes()
-        (self.plugin / "skills/simpo/SKILL.md").write_text("New workflow")
+        (self.plugin / "skills/simpo-cli/SKILL.md").write_text("New workflow")
         with self.assertRaisesRegex(ValueError, "immutable"):
             self.publish()
         self.assertEqual(index.read_bytes(), before)
@@ -128,7 +152,7 @@ class ReleaseBuildTests(unittest.TestCase):
         self.assertFalse((self.plugin / "releases/index.json").exists())
         index = self.plugin / "releases/index-v2.json"
         before = index.read_bytes()
-        (self.plugin / "skills/simpo/SKILL.md").write_text("Different bytes")
+        (self.plugin / "skills/simpo-cli/SKILL.md").write_text("Different bytes")
         with self.assertRaisesRegex(ValueError, "immutable"):
             self.publish()
         self.assertEqual(index.read_bytes(), before)
@@ -242,14 +266,14 @@ class ReleaseBuildTests(unittest.TestCase):
         self.publish()
         index = self.plugin / "releases/index-v2.json"
         before = index.read_bytes()
-        (self.plugin / "skills/simpo/private-note.md").write_text("Internal instructions")
+        (self.plugin / "skills/simpo-cli/private-note.md").write_text("Internal instructions")
         with self.assertRaisesRegex(ValueError, "allowlist"):
             self.publish()
         self.assertEqual(index.read_bytes(), before)
 
     def test_generated_package_rejects_edits_before_publishing(self):
         self.generated_manifest()
-        (self.plugin / "skills/simpo/SKILL.md").write_text("Unreviewed edits")
+        (self.plugin / "skills/simpo-cli/SKILL.md").write_text("Unreviewed edits")
         with self.assertRaisesRegex(ValueError, "Generated file changed"):
             self.publish()
         self.assertFalse((self.plugin / "releases/index-v2.json").exists())

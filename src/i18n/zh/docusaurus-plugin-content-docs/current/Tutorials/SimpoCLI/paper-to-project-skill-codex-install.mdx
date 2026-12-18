@@ -8,7 +8,7 @@ sidebar_label: 安装
 
 ## 使用 SimpoCLI 安装和更新
 
-SimpoCLI **0.1.8 起**支持以下命令；旧 CLI 需要先下载安装新版。
+安装 SIMPO Skills 1.2.0 需要 **SimpoCLI 0.2.6 或更高版本**。
 
 ```bash
 simpo skills install simpo-create-project --target codex
@@ -16,33 +16,34 @@ simpo skills update simpo-create-project --target codex --check
 simpo skills update simpo-create-project --target codex
 ```
 
-安装 Project 会补齐另外三项依赖。省略名称时安装全部四项，更新命令更新已安装的
-Skills。四项共用 `0.1.8-skills.1` 这样的版本，后缀独立递增。已有手工安装或本地
-修改时默认停止覆盖；加 `--force` 会先备份，并返回备份目录。完成后开启新的助手会话。
+安装 Project 或省略安装名称时会安装全部五个 Skill。更新时省略名称，会更新已安装的 Skill。
+默认保留手动安装和本地修改，替换前请查看[迁移说明](./simpo-skills#install-and-update-with-simpocli)。
+完成后开启新的助手会话。
 
 让 Codex 内置的 Skill Installer 从仓库安装：
 
 ```text
-Use $skill-installer to install these Skills from:
-https://github.com/Jakkwj/simpo-home/tree/master/plugins/simpo/skills/simpo
+Use $skill-installer to install these Skills under ${CODEX_HOME:-$HOME/.codex}/skills/simpo-skills/ from:
+https://github.com/Jakkwj/simpo-home/tree/master/plugins/simpo/skills/simpo-cli
 https://github.com/Jakkwj/simpo-home/tree/master/plugins/simpo/skills/simpo-create-biomodel
 https://github.com/Jakkwj/simpo-home/tree/master/plugins/simpo/skills/simpo-create-dataset
 https://github.com/Jakkwj/simpo-home/tree/master/plugins/simpo/skills/simpo-create-project
+https://github.com/Jakkwj/simpo-home/tree/master/plugins/simpo/skills/simpo-analyze-results
 ```
 
-请一起安装这四项：Project 复用 BioModel、DataSet 工作流，
-包括 DataSet 的图片辅助脚本，并使用 SimpoCLI 命令参考。
+请一起安装这五项。Project 复用 BioModel、DataSet 工作流和图片辅助脚本，
+并使用 SimpoCLI 命令参考和计算结果分析流程。
 
 Project Skill 的默认安装目录：
 
 ```text
-~/.codex/skills/simpo-create-project
+~/.codex/skills/simpo-skills/simpo-create-project
 ```
 
 设置 `CODEX_HOME` 后，目录为：
 
 ```text
-$CODEX_HOME/skills/simpo-create-project
+$CODEX_HOME/skills/simpo-skills/simpo-create-project
 ```
 
 安装后重新开始 Codex 对话。准备创建 Draft 时，还需要单独安装并配置 SimpoCLI。

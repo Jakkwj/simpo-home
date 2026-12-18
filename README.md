@@ -14,8 +14,9 @@
 
 ## SIMPO Skill development
 
-The public user documentation describes installation and usage only. The
-Marketplace manifests and Skill source are maintained in this repository:
+This repository contains the Marketplace manifests and the public exports
+generated from SimpoSkills. See the [release guide](plugins/simpo/RELEASING.md)
+for the source and export workflow.
 
 ```text
 SimpoHome/
@@ -23,24 +24,17 @@ SimpoHome/
 └── plugins/simpo/
     ├── .claude-plugin/plugin.json
     └── skills/
-        ├── simpo/
-        │   ├── SKILL.md
-        │   ├── agents/openai.yaml
-        │   └── references/
+        ├── simpo-cli/
         ├── simpo-create-biomodel/
-            ├── SKILL.md
-            ├── agents/openai.yaml
-            └── references/
-        └── simpo-create-project/
-            ├── SKILL.md
-            ├── agents/openai.yaml
-            ├── references/
-            └── scripts/
+        ├── simpo-create-dataset/
+        ├── simpo-create-project/
+        └── simpo-analyze-results/
 ```
 
 - `.claude-plugin/plugin.json` and the root `.claude-plugin/marketplace.json`
   publish all Skills as the `simpo` plugin for Claude Code.
-- Codex installs each Skill directory directly under `$CODEX_HOME/skills`.
+- SimpoCLI installs Codex Skills under `$CODEX_HOME/skills/simpo-skills/`.
+  Type `$simpo-` to find them individually.
 - Each directory under `plugins/simpo/skills/` is a complete portable Skill;
   keep its `references/` directory with `SKILL.md` when installing it.
 - Leading-dot directories are hidden by many file browsers but must remain
@@ -51,19 +45,16 @@ then reinstall or update the Plugin. After changing a Codex Skill, reinstall the
 Skill and test it in a new Codex session. The Docusaurus user pages live under
 `src/docs/Tutorials/SimpoCLI/`; Chinese translations live under
 `src/i18n/zh/docusaurus-plugin-content-docs/current/Tutorials/SimpoCLI/`.
-The SimpoCLI Skill provides the on-demand `$simpo` workflow in Codex and
-`/simpo:simpo` in Claude Code; it keeps the CLI manual out of unrelated
+The SimpoCLI Skill provides the on-demand `$simpo-cli` workflow in Codex and
+`/simpo:simpo-cli` in Claude Code; it keeps the CLI manual out of unrelated
 conversations and reads only the relevant command reference when invoked.
 
 ### DataSet Skill synchronization with SimpoAI
 
-The CLI Skill at `plugins/simpo/skills/simpo-create-dataset/` is the shared rule
-source. The AI port retains the complete workflow, all four references and both
-optional helpers; its `adapter.md` maps execution to browser tools and review.
-From this repository root, run `python3 plugins/simpo/tools/sync_dataset_skill.py`
-and then the same command with `--check`. The sibling backend is selected by
-default; use `--backend-root /path/to/SimpoBackend/backend/litestar` otherwise.
-The read-only check fails on missing or changed generated files.
+Maintain shared DataSet rules in SimpoSkills. This repository contains only the
+public export. With the source checkout available, the compatibility wrapper
+`python3 plugins/simpo/tools/sync_dataset_skill.py --check` verifies the Web
+export against that source. Omit `--check` to export it.
 
 ## Shared Ionization parameters
 

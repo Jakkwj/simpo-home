@@ -31,7 +31,7 @@ benefit is less repeated and irrelevant context, not zero token usage.
 ## Scope
 
 The same workflow is available in Codex and Claude Code. Invoke it as
-`$simpo` in Codex or `/simpo:simpo` from the Claude Code plugin. It covers:
+`$simpo-cli` in Codex or `/simpo:simpo-cli` from the Claude Code plugin. It covers:
 
 - Token configuration, identity, scopes, logout, and JSON automation;
 - BioModel create, list, read, update, sync, and release workflows;
@@ -51,7 +51,7 @@ are alternatives; choose one per request. Use `--dimension`, `--key`, and
 SimpoCLI 0.1.10 or later and a compatible backend.
 
 For interpretation, use the companion
-[`calculation-result-analysis` Skill](./simpo-skills#calculation-result-analysis).
+[`simpo-analyze-results` Skill](./simpo-skills#calculation-result-analysis).
 It shares its scientific rules with SimpoAI's Web workflow and explains saved
 results, accounting differences, and reaction contributions. Analysis reads are
 read-only: they do not start calculations, change parameters, or reintegrate

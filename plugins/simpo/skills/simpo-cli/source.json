@@ -1,0 +1,18 @@
+{
+  "schema_version": 2,
+  "name": "simpo-cli",
+  "target": "cli-public",
+  "rules_version": "4",
+  "version": "1.3.0",
+  "workflow_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "adapter_sha256": "96b96968770b09c6231dac3089bc066ce24e68a3dce56d34e8469eff6e4c89f9",
+  "files": {
+    "SKILL.md": "abb599587057ed7fb725e528f87011dfb9b625b0821f93ad43c403629c76337a",
+    "agents/openai.yaml": "2d623a221f74ddff81d276d5832afbbf9c33f8fe72ed7b627f57b1d3d0740a1f",
+    "references/biomodel.md": "4e745c536e61c9a5da3071599de56c4614bd63775ea1d47fb83f79437b6b384b",
+    "references/calculation.md": "a0655553c50134346a5fbe58f36befd35a4ecd56f01b4337cb105d2d07791562",
+    "references/dataset-and-project.md": "1f38d80be6c4c9460a00dca8eb57c71a0994e01363de4ecdf4ac5c47c5a07a94",
+    "references/operations.md": "d54abade3cce054283021e2dc6289bbdab07fba7085e59569b515e086559ca7e",
+    "references/token-and-cli.md": "22ecffe4a8766426842c535d17d2a0bea66d7fcdc97db23733c8a9abe94f5c6f"
+  }
+}

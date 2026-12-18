@@ -448,7 +448,7 @@ For static NSGA-II read `pareto.solutions` with `pareto.objectives`,
 control read `rolling.realized.objectives` and `rolling.realized.constraints`
 for full-run outcomes and `rolling.decisions` for interval details. Read the
 matching engine's `--report` directory for run settings and available summaries.
-Use the `calculation-result-analysis` Skill for interpretation.
+Use the `simpo-analyze-results` Skill for interpretation.
 
 The endpoint returns JSON metadata (`kind`, `mode`, `total`, `offset`, `limit`,
 and `hasNext`) and the current page in `data`. Use `--output` for large pages
@@ -526,7 +526,7 @@ These results represent one selected parameter set, not all candidates or the
 prediction band. Historical best-fit curves alone cannot supply missing Balance
 data, and another engine's SIM result must not be substituted.
 
-Use `calculation-result-analysis` from the same Skills package when explaining
+Use `simpo-analyze-results` from the same Skills package when explaining
 these results. It contains the shared Balance scientific rules used by SimpoAI.
 The response includes saved `balance` metadata, `selection`, and ordinary
 paginated `data`; an abnormal balance is not a command failure. Missing saved

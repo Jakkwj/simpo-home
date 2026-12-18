@@ -35,11 +35,12 @@ catalog; after a public release, increment the version so installed users can
 detect the update. For Client, the flag requires a full build. CLI also supports
 it; Skills releases remain immutable.
 
-CLI releases use `X.Y.Z`. All four public Skills share an independent `X.Y.Z`
+CLI releases use `X.Y.Z`. All five public Skills share an independent `X.Y.Z`
 bundle version, starting at `1.0.0`. The private Web package also starts at
 `1.0.0` and advances separately when only Web content changes. A Skills-only
 change does not require a new CLI installer. The independent `cli_min_version`
-field describes compatibility; Skills `1.0.0` requires CLI `0.1.9` or later.
+field describes compatibility. Skills `1.2.0` requires CLI `0.2.6` or later
+for the new Skill names and grouped Codex installation.
 Compare version components numerically. Historical `X.Y.Z-skills.N` releases
 remain supported by the new CLI and sort before a stable release at the same
 `X.Y.Z`.
@@ -186,13 +187,19 @@ the returned `status_file` (`installed` / `failed`) and `installer_log`; schedul
 is not a successful-install claim. Windows PowerShell is required. No automatic
 restart or forced termination of other applications is requested.
 
-Skills install/update requires an explicit target. Codex respects `CODEX_HOME`;
-Claude respects `CLAUDE_CONFIG_DIR`. Defaults are `~/.codex/skills` and
-`~/.claude/skills`. `claude-code` is accepted as an alias for `claude`. Installing
-Project adds its three dependencies. With no names, install selects all four;
-update selects installed Skills and their Project dependencies. `--version`
-selects a published version; downgrades are refused. If the latest Skills
-require a newer CLI, upgrade the CLI or select a compatible Skills version.
+Skills install/update requires an explicit target. Codex installs to
+`$CODEX_HOME/skills/simpo-skills/` (default `~/.codex/skills/simpo-skills/`).
+Claude uses `$CLAUDE_CONFIG_DIR/skills/` (default `~/.claude/skills/`).
+`claude-code` is an alias for `claude`. The ZIP keeps each Skill at its root.
+Only the Codex installer adds the grouping directory. Run
+`simpo skills update --target codex --check` before updating a managed installation.
+Updating migrates existing flat directories and renames the CLI and analysis Skills.
+
+Installing Project or omitting the Skill names installs all five Skills.
+BioModel, DataSet and result analysis include `simpo-cli`. Updates select
+installed Skills and their dependencies. `--version` selects a published
+version. Downgrades are refused. If the latest Skills require a newer CLI,
+upgrade the CLI or select a compatible Skills version.
 
 Existing manual/Skill Installer installations are unmanaged. To migrate, use
 `simpo skills install --target codex --force` (or `claude`); the returned backup
@@ -207,5 +214,5 @@ after changing Skills.
 Claude Marketplace installations remain managed through Claude's `/plugin`
 manager. The CLI reports a registered `simpo@…` plugin and refuses local
 installation alongside it; uninstall the plugin first to switch to local
-Skills. Local Skills use `/simpo` and `/simpo-create-project`, while the plugin
-uses `/simpo:simpo` and `/simpo:simpo-create-project`.
+Skills. Local Skills use `/simpo-cli` and `/simpo-create-project`, while the plugin
+uses `/simpo:simpo-cli` and `/simpo:simpo-create-project`.

@@ -14,7 +14,7 @@
 
 ## SIMPO Skill 开发
 
-公开用户文档只说明安装和使用方法。Marketplace 清单与 Skill 源码维护在本仓库：
+本仓库包含 Marketplace 清单和 SimpoSkills 导出的公开文件。源码和导出流程见[发布说明](plugins/simpo/RELEASING.md)。
 
 ```text
 SimpoHome/
@@ -22,24 +22,16 @@ SimpoHome/
 └── plugins/simpo/
     ├── .claude-plugin/plugin.json
     └── skills/
-        ├── simpo/
-        │   ├── SKILL.md
-        │   ├── agents/openai.yaml
-        │   └── references/
+        ├── simpo-cli/
         ├── simpo-create-biomodel/
-            ├── SKILL.md
-            ├── agents/openai.yaml
-            └── references/
-        └── simpo-create-project/
-            ├── SKILL.md
-            ├── agents/openai.yaml
-            ├── references/
-            └── scripts/
+        ├── simpo-create-dataset/
+        ├── simpo-create-project/
+        └── simpo-analyze-results/
 ```
 
 - `.claude-plugin/plugin.json` 和根目录的 `.claude-plugin/marketplace.json` 用于向
   Claude Code 以 `simpo` 插件发布全部 Skill。
-- Codex 将每个 Skill 目录直接安装到 `$CODEX_HOME/skills`。
+- SimpoCLI 将 Codex 技能统一安装到 `$CODEX_HOME/skills/simpo-skills/`。输入 `$simpo-` 可分别选择。
 - `plugins/simpo/skills/` 下的每个目录都是完整、可移植的 Skill；安装时必须让
   `references/` 与 `SKILL.md` 保持在同一个 Skill 目录中。
 - 以点号开头的目录在很多文件管理器中默认隐藏，但必须由 Git 跟踪。
@@ -48,23 +40,15 @@ SimpoHome/
 修改 Codex Skill 后，应重新安装 Skill，并在新的 Codex 会话中测试。Docusaurus 英文用户文档位于
 `src/docs/Tutorials/SimpoCLI/`，中文翻译位于
 `src/i18n/zh/docusaurus-plugin-content-docs/current/Tutorials/SimpoCLI/`。
-SimpoCLI Skill 提供按需加载的 `$simpo`（Codex）和
-`/simpo:simpo`（Claude Code）工作流；调用时只读取相关命令参考，不会把完整
+SimpoCLI Skill 提供按需加载的 `$simpo-cli`（Codex）和
+`/simpo:simpo-cli`（Claude Code）工作流；调用时只读取相关命令参考，不会把完整
 CLI 说明书带入无关对话。
 
 ### DataSet Skill 的 SimpoAI 同步
 
-SimpoCLI 的 `plugins/simpo/skills/simpo-create-dataset/` 是共用规则源。
-AI 端完整保留主流程、四份参考和两个可选辅助脚本，仅在 `adapter.md` 中适配网页工具与确认方式。
-修改规则后在本仓库根目录运行：
-
-```bash
-python3 plugins/simpo/tools/sync_dataset_skill.py
-python3 plugins/simpo/tools/sync_dataset_skill.py --check
-```
-
-默认使用同级 `SimpoBackend/backend/litestar`；其它目录使用 `--backend-root` 指定。
-`--check` 不写文件，发现缺失或不同步时返回非零。完整原文及来源摘要由脚本生成，避免移植时漏掉规则。
+DataSet 共用规则维护在 SimpoSkills，本仓库仅包含公开导出文件。
+有源仓库时，可运行 `python3 plugins/simpo/tools/sync_dataset_skill.py --check`
+核对 Web 导出文件。省略 `--check` 会执行导出。
 
 ## 共用 Ionization 参数
 

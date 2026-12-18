@@ -9,6 +9,57 @@ consult its `--help` and update SimpoCLI when needed. Never fall back to direct
 API requests; the references describe the newer command surface without
 pretending it exists in every package.
 
+## Reactor layout alternatives
+
+When the user allows changes to reactor layout, write a UTF-8 JSON request and
+run `simpo generate-design-mutations --input designs.json`. This runs locally
+without a Token, database writes or simulation.
+
+```json
+{
+  "tanks": [
+    {"id": 1, "volume": 700}, {"id": 2, "volume": 1200},
+    {"id": 3, "volume": 700}, {"id": 4, "volume": 1200}
+  ],
+  "designs": [{"route": "1234", "low": [1, 3], "port": 3, "ir": 1}],
+  "parent": 1
+}
+```
+
+- Map 2 to 9 physical reactors to distinct integer IDs from 1 to 9 and their
+  positive volumes in m³. Use the same mapping for all designs in the request.
+  These values guide layout deduplication. They do not configure Project
+  variables. For design optimization, check that all adjustable reactor
+  volumes participate in the search, including allocation under a fixed total.
+- Put 1 to 1000 prior layouts in `designs` and select one by its **1-based** `parent`
+  index. Each `route` uses every ID exactly once. Use a series such as `1234`
+  or one split and rejoin such as `1(2|3)4` with at least one reactor in each
+  branch, before the split and after the merge.
+- List distinct anoxic IDs in ascending order in `low`. Other reactors,
+  including the last, are aerobic. Main influent enters the first reactor.
+  `port` is an additional feed destination other than the first. `ir` is the
+  internal recycle destination from the last reactor and must be in `low`.
+  Zero disables the respective connection.
+- Optional `min_low` and `max_low` bound the anoxic count (defaults 1 and
+  tank count minus one). Set `require_ir` to require internal recycle. These
+  constraints also apply to historical designs. Use `flip_first` to require a
+  change in the first reactor's function for new candidates. Both flags default
+  to false.
+
+Inspect `candidates` alongside `parent`, `total`, `offset` and `limit`.
+For another page, advance the zero-based `offset` by the returned candidate
+count, keeping other inputs fixed. Stop at `total` or an empty page. The
+default `limit` is 20, maximum 100. Each candidate includes its `operation`,
+`pattern`, `parent` and the four layout fields. Only carry `route`, `low`,
+`port` and `ir` into the design history for the next request.
+
+The generator excludes previously seen structures, treating swaps of equal
+volumes, mirrored branches or port-only changes as equivalent when volume,
+function and connectivity are unchanged. Output order does not rank performance.
+Review the physical mapping, pump capacity, flow splits and mass balance before
+building any selected design. Keep candidates separate from DataSet tables and
+from verified simulation results.
+
 ## DataSets
 
 | Task | Command | Scope |
