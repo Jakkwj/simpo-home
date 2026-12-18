@@ -9,25 +9,28 @@ import TabItem from "@theme/TabItem";
 
 # [Achieving Complete Nitrogen Removal by Coupling Nitritation-Anammox and Methane-Dependent Denitrification: A Model-Based Study](https://doi.org/10.1002/bit.25866)
 
+<img
+  style={{ marginBottom: "0.8rem", marginRight: "0.8rem" }}
+  alt=""
+  src="https://img.shields.io/badge/approved-brightgreen?style=for-the-badge"
+/>
 
-
-
-<img style={{marginBottom: '0.8rem', marginRight: '0.8rem'}} alt="" src="https://img.shields.io/badge/approved-brightgreen?style=for-the-badge" />
-
-
-<img style={{marginBottom: '0.8rem', marginRight: '0.8rem'}} alt="" src="https://img.shields.io/badge/access-subscription-orange?style=for-the-badge" />
+<img
+  style={{ marginBottom: "0.8rem", marginRight: "0.8rem" }}
+  alt=""
+  src="https://img.shields.io/badge/access-subscription-orange?style=for-the-badge"
+/>
 
 <div class="theme-admonition theme-admonition-info admonition_node_modules-@docusaurus-theme-classic-lib-theme-Admonition-Layout-styles-module alert alert--info">
   <div class="admonitionContent_node_modules-@docusaurus-theme-classic-lib-theme-Admonition-Layout-styles-module">
     DOI: [10.1002/bit.25866](https://doi.org/10.1002/bit.25866)
 
     作者: Xueming Chen, Jianhua Guo, Guo-Jun Xie, Zhiguo Yuan, Bing-Jie Ni
+
   </div>
 </div>
 
-
-----
-
+---
 
 [SIMPO Dashboard](https://dash.simpowater.com/dashboard/biomodels/public/name/10.1002-bit.25866/id/747/did/735):
 
@@ -37,23 +40,22 @@ src="https://dash.simpowater.com/dashboard/biomodels/iframe/public/name/10.1002-
 width="100%"
 height="400"
 style={{ border: 'none', marginBottom: '0.8rem' }}
-></iframe>
 
+> </iframe>
 
 这个 Public version 的主要修订内容包括：
 
 1. 为了准确进行Balance核算，将计量学矩阵中的:
-    - `1.14` 替换为 `16/14`。
-    - `1.71` 替换为 `24/14`。
-    - `2.86` 替换为 `40/14`。
-    - `3.43` 替换为 `48/14`。
-
-{/* 2. 第7行`S_NO2`的计量学系数应该为`(2-Y_Da)/(16/14*Y_Da)`，而不是原来的`(1-Y_Da)/(16/14*Y_Da)`。
+   - `1.14` 替换为 `16/14`。
+   - `1.71` 替换为 `24/14`。
+   - `2.86` 替换为 `40/14`。
+   - `3.43` 替换为 `48/14`。
+2. 第7行`S_NO2`的计量学系数应该为`(2-Y_Da)/(16/14*Y_Da)`，而不是原来的`(1-Y_Da)/(16/14*Y_Da)`。
 3. 第7行`S_NO3`的计量学系数应该为`-(2-Y_Da)/(16/14*Y_Da)`，而不是原来的`-(1-Y_Da)/(16/14*Y_Da)`。
 4. 第10行`S_NO2`的计量学系数应该为`-(2-Y_Db)/(24/14*Y_Db)`，而不是原来的`-(1-Y_Db)/(24/14*Y_Db)`。
-5. 第10行`S_NO3`的计量学系数应该为`(2-Y_Db)/(24/14*Y_Db)`，而不是原来的`(1-Y_Db)/(24/14*Y_Db)`。 */}
+5. 第10行`S_NO3`的计量学系数应该为`(2-Y_Db)/(24/14*Y_Db)`，而不是原来的`(1-Y_Db)/(24/14*Y_Db)`。
 
-------
+---
 
 <Tabs>
 
@@ -67,9 +69,7 @@ style={{ border: 'none', marginBottom: '0.8rem' }}
 
 **Q：这篇论文试图解决什么问题？**
 
-
-
-------
+---
 
 **Claude Sonnet 4.6:**
 
@@ -80,23 +80,19 @@ style={{ border: 'none', marginBottom: '0.8rem' }}
 - 本文还解决了前期模型（Chen et al., 2014）在**亚硝酸盐存在及其对Anammox和DAMO微生物抑制**情况下缺乏验证的问题。
 - 此外，本文还探索了将所有工艺（AOB亚硝化、Anammox和DAMO）集成于**单级MBfR**中的概念可行性，通过控制溶解氧（DO）浓度实现，以降低投资和运营成本。
 
-
-
-
-------
+---
 
 **Gemini 3.1 Pro:**
 
 - 传统的亚硝化-厌氧氨氧化（Anammox）工艺无法去除废水中存在的硝酸盐，并且实际上会将部分（约20%）的亚硝酸盐转化为硝酸盐，导致无法实现高水平的完全脱氮。
 - 本文试图通过数学模型，研究在膜生物膜反应器（MBfR）中将亚硝化-厌氧氨氧化与依赖甲烷的反硝化（DAMO）工艺相耦合的机制、操作窗口和可行性，以解决上述不完全脱氮的问题。
 
-------
-
-
+---
 
 **Gemini 3.0 Pro:**
 
 本文试图解决传统厌氧氨氧化（Anammox）工艺中氮去除不完全的问题，并优化耦合系统以实现完全去除。具体包括：
+
 - **硝酸盐副产物的去除：** Anammox过程会将约20%的亚硝酸盐转化为硝酸盐（$$NO_3^-$$），残留在出水中。本文研究了将Anammox与反硝化厌氧甲烷氧化（DAMO）耦合，利用甲烷去除这种硝酸盐。
 - **工艺优化：** 目前对于工艺参数（如进水氮比率、甲烷供应和生物膜厚度）如何影响耦合Anammox-DAMO系统的性能和微生物群落尚缺乏了解。
 - **单级去除的可行性：** 探索了在单级膜生物膜反应器（MBfR）中整合亚硝化、Anammox和DAMO的理论可行性。
@@ -107,9 +103,7 @@ style={{ border: 'none', marginBottom: '0.8rem' }}
 
 **Q：论文如何解决这个问题？**
 
-
-
-------
+---
 
 **Claude Sonnet 4.6:**
 
@@ -133,10 +127,7 @@ style={{ border: 'none', marginBottom: '0.8rem' }}
   - 生物膜厚度至少需达到1,000 μm才能实现最优TN去除。
   - 对于单级MBfR，液相DO浓度约为**0.17 g m$^{-3}$**时，AOB、Anammox细菌和DAMO微生物可共存于生物膜中，实现最大TN去除。
 
-
-
-
-------
+---
 
 **Gemini 3.1 Pro:**
 
@@ -146,19 +137,19 @@ style={{ border: 'none', marginBottom: '0.8rem' }}
 - 在不同操作场景下进行稳态模拟，评估了亚硝化产生的$NO_2^-/NH_4^+$比例、甲烷表面负荷、生物膜厚度和总氮（TN）表面负荷对系统性能的影响。
 - 通过在模型中整合AOB和NOB动力学并控制溶解氧（DO）浓度，测试了单级MBfR耦合亚硝化-Anammox-DAMO的概念验证可行性。
 
-
-------
+---
 
 **Gemini 3.0 Pro:**
 
 本文采用**数学模型方法**并辅以实验验证来解决这一问题：
+
 - **模型开发：** 扩展了一维多物种生物膜模型（基于AQUASIM），纳入了Anammox细菌、DAMO古菌、DAMO细菌、AOB和NOB。模型包含了双基质动力学和抑制项（特别是亚硝酸盐抑制）。
 - **模型验证：** 利用实验室规模MBfR在不同初始$$NH_4^+$$、$$NO_2^-$$和$$NO_3^-$$浓度下的六组批次测试数据（A-F）对模型进行了校准和验证。
 - **情景分析：** 作者运行了稳态模拟（情景0-5）以研究以下因素的影响：
-    - 亚硝化产生的$$NO_2^-/NH_4^+$$比率。
-    - 甲烷表面负荷（$$L_{CH4}$$）。
-    - 生物膜厚度（$$L_f$$）。
-    - 总氮（TN）表面负荷（$$L_{TN}$$）。
+  - 亚硝化产生的$$NO_2^-/NH_4^+$$比率。
+  - 甲烷表面负荷（$$L_{CH4}$$）。
+  - 生物膜厚度（$$L_f$$）。
+  - 总氮（TN）表面负荷（$$L_{TN}$$）。
 - **概念验证模拟：** 通过引入溶解氧（DO）控制，模拟了单级MBfR系统，允许AOB与Anammox和DAMO生物共同活动。
 
 </TabItem >
@@ -167,8 +158,7 @@ style={{ border: 'none', marginBottom: '0.8rem' }}
 
 **Q：论文做了哪些实验？**
 
-
-------
+---
 
 **Claude Sonnet 4.6:**
 
@@ -196,10 +186,7 @@ style={{ border: 'none', marginBottom: '0.8rem' }}
   - 所有批次试验中均以1.3 atm压力持续供给甲烷。
   - 将实验测得的氮素消耗曲线与模型预测结果进行对比，以验证模型的适用性。
 
-
-
-
-------
+---
 
 **Gemini 3.1 Pro:**
 
@@ -208,25 +195,24 @@ style={{ border: 'none', marginBottom: '0.8rem' }}
 - 测试E-F改变了初始的$NO_3^-$和$NH_4^+$浓度水平。
 - 测量了实验中添加的氮底物（铵盐、硝酸盐和亚硝酸盐）的消耗速率，并将其与模型预测值进行对比，以验证模型的准确性。
 
-
-------
-
+---
 
 **Gemini 3.0 Pro:**
 
 本文结合了用于模型验证的湿实验和广泛的数值模拟：
+
 - **批次实验（验证）：**
-    - 在实验室规模的MBfR（体积1150 mL）中进行，使用中空纤维膜输送甲烷。
-    - **测试 A-D：** 改变初始$$NO_2^-$$和$$NH_4^+$$水平，以测试亚硝酸盐抑制和动力学。
-    - **测试 E-F：** 改变初始$$NO_3^-$$和$$NH_4^+$$浓度。
-    - 测量铵、亚硝酸盐和硝酸盐的消耗速率以验证模型预测。
+  - 在实验室规模的MBfR（体积1150 mL）中进行，使用中空纤维膜输送甲烷。
+  - **测试 A-D：** 改变初始$$NO_2^-$$和$$NH_4^+$$水平，以测试亚硝酸盐抑制和动力学。
+  - **测试 E-F：** 改变初始$$NO_3^-$$和$$NH_4^+$$浓度。
+  - 测量铵、亚硝酸盐和硝酸盐的消耗速率以验证模型预测。
 - **数值模拟（调查）：**
-    - **情景 0：** Anammox-DAMO生物膜的标准模拟。
-    - **情景 1：** 改变进水$$NO_2^-/NH_4^+$$比率（0.25–4.0）。
-    - **情景 2：** 改变甲烷表面负荷（$$L_{CH4}$$）。
-    - **情景 3：** 改变生物膜厚度（$$L_f$$），范围从200到1400 $$\mu m$$。
-    - **情景 4：** 在不同TN负荷下联合优化比率和甲烷负荷。
-    - **情景 5：** 模拟具有不同主体液体DO浓度（$$0.04-0.40\ g\ m^{-3}$$）的单级系统（亚硝化-Anammox-DAMO）。
+  - **情景 0：** Anammox-DAMO生物膜的标准模拟。
+  - **情景 1：** 改变进水$$NO_2^-/NH_4^+$$比率（0.25–4.0）。
+  - **情景 2：** 改变甲烷表面负荷（$$L_{CH4}$$）。
+  - **情景 3：** 改变生物膜厚度（$$L_f$$），范围从200到1400 $$\mu m$$。
+  - **情景 4：** 在不同TN负荷下联合优化比率和甲烷负荷。
+  - **情景 5：** 模拟具有不同主体液体DO浓度（$$0.04-0.40\ g\ m^{-3}$$）的单级系统（亚硝化-Anammox-DAMO）。
 
 </TabItem >
 
@@ -234,11 +220,9 @@ style={{ border: 'none', marginBottom: '0.8rem' }}
 
 **Q：有什么可以进一步探索的点？**
 
-
-------
+---
 
 **Claude Sonnet 4.6:**
-
 
 - **单级MBfR的实验验证**：单级MBfR耦合亚硝化-Anammox-DAMO的概念可行性仅通过模型模拟进行了验证。作者明确指出"此类耦合亚硝化-Anammox-DAMO生物膜系统的实际实施仍需进一步实验验证"。未来工作应实际搭建并运行此类单级系统。
 
@@ -260,10 +244,7 @@ style={{ border: 'none', marginBottom: '0.8rem' }}
 
 - **氧化亚氮（$N_2O$）和一氧化氮（NO）排放**：论文未涉及耦合工艺中 $N_2O$ 和NO温室气体的产生问题。鉴于这些气体的环境重要性，应研究Anammox-DAMO生物膜系统中其产生与减排问题。
 
-
-
-
-------
+---
 
 **Gemini 3.1 Pro:**
 
@@ -272,11 +253,7 @@ style={{ border: 'none', marginBottom: '0.8rem' }}
 - 如果单级系统有必要，可以扩展模型以考虑好氧甲烷氧化过程。
 - 针对不同的工程系统，需要准确测定或校准模型中最敏感的参数（例如Anammox和DAMO细菌的最大比生长速率）。
 
-
-------
-
-
-
+---
 
 **Gemini 3.0 Pro:**
 
@@ -291,9 +268,7 @@ style={{ border: 'none', marginBottom: '0.8rem' }}
 
 **Q： 总结一下论文的主要内容。**
 
-
-
-------
+---
 
 **Claude Sonnet 4.6:**
 
@@ -315,10 +290,7 @@ style={{ border: 'none', marginBottom: '0.8rem' }}
 
 - **微生物竞争**：在两级系统中，Anammox细菌与DAMO古菌的协作是TN去除的关键；在单级系统中，DAMO细菌在TN去除中发挥重要作用。过量甲烷供给会使DAMO细菌占优并淘汰Anammox细菌，降低TN去除效率。
 
-
-
-
-------
+---
 
 **Gemini 3.1 Pro:**
 
@@ -328,10 +300,7 @@ style={{ border: 'none', marginBottom: '0.8rem' }}
 - 保持足够的生物膜厚度（例如>1000 $\mu m$）对于维持微生物群落平衡和实现高TN去除率至关重要。
 - 通过控制主体DO浓度（约0.17 $g\ m^{-3}$），单级MBfR耦合亚硝化-Anammox-DAMO在理论上是可行的，能够使AOB、Anammox和DAMO微生物在生物膜中成功共存。
 
-
-------
-
-
+---
 
 **Gemini 3.0 Pro:**
 
@@ -347,80 +316,74 @@ style={{ border: 'none', marginBottom: '0.8rem' }}
 
 **Q： 有哪些相关研究？**
 
-
-
-------
+---
 
 **Claude Sonnet 4.6:**
 
-
-- Raghoebarsing et al. (2006) — *A microbial consortium couples anaerobic methane oxidation to denitrification.* Nature 440(7086):918–921.
+- Raghoebarsing et al. (2006) — _A microbial consortium couples anaerobic methane oxidation to denitrification._ Nature 440(7086):918–921.
   - DAMO工艺的发现，是本文的基础性研究。
 
-- Haroon et al. (2013) — *Anaerobic oxidation of methane coupled to nitrate reduction in a novel archaeal lineage.* Nature 500(7464):567–570.
+- Haroon et al. (2013) — _Anaerobic oxidation of methane coupled to nitrate reduction in a novel archaeal lineage._ Nature 500(7464):567–570.
   - 证实DAMO古菌利用甲烷将 $NO_3^-$ 还原为 $NO_2^-$。
 
-- Ettwig et al. (2010) — *Nitrite-driven anaerobic methane oxidation by oxygenic bacteria.* Nature 464(7288):543–548.
+- Ettwig et al. (2010) — _Nitrite-driven anaerobic methane oxidation by oxygenic bacteria._ Nature 464(7288):543–548.
   - 证实DAMO细菌利用甲烷将 $NO_2^-$ 转化为 $N_2$。
 
-- Chen et al. (2014) — *Modeling of simultaneous anaerobic methane and ammonium oxidation in a membrane biofilm reactor.* Environmental Science & Technology 48(16):9540–9547.
+- Chen et al. (2014) — _Modeling of simultaneous anaerobic methane and ammonium oxidation in a membrane biofilm reactor._ Environmental Science & Technology 48(16):9540–9547.
   - MBfR中Anammox-DAMO生物膜的前期模型，本文在此基础上进行了扩展。
 
-- Chen et al. (2015) — *A new approach to simultaneous ammonium and dissolved methane removal from anaerobic digestion liquor: A model-based investigation of feasibility.* Water Research 85:295–303.
+- Chen et al. (2015) — _A new approach to simultaneous ammonium and dissolved methane removal from anaerobic digestion liquor: A model-based investigation of feasibility._ Water Research 85:295–303.
   - 本文采用的模型框架（动力学和化学计量学）来源。
 
-- Shi et al. (2013) — *Nitrogen removal from wastewater by coupling anammox and methane-dependent denitrification in a membrane biofilm reactor.* Environmental Science & Technology 47(20):11577–11583.
+- Shi et al. (2013) — _Nitrogen removal from wastewater by coupling anammox and methane-dependent denitrification in a membrane biofilm reactor._ Environmental Science & Technology 47(20):11577–11583.
   - 提供了本文模型验证所用的实验MBfR系统和批次试验数据。
 
-- Winkler et al. (2015) — *Modelling simultaneous anaerobic methane and ammonium removal in a granular sludge reactor.* Water Research 73(0):323–331.
+- Winkler et al. (2015) — _Modelling simultaneous anaerobic methane and ammonium removal in a granular sludge reactor._ Water Research 73(0):323–331.
   - 颗粒污泥系统中的类似建模研究，用于对比微生物竞争结果。
 
-- Ni et al. (2013) — *Model-based evaluation of the role of Anammox on nitric oxide and nitrous oxide productions in membrane aerated biofilm reactor.* Journal of Membrane Science 446(0):332–340.
+- Ni et al. (2013) — _Model-based evaluation of the role of Anammox on nitric oxide and nitrous oxide productions in membrane aerated biofilm reactor._ Journal of Membrane Science 446(0):332–340.
   - 膜生物膜反应器中Anammox相关建模工作。
 
-- Ni and Yuan (2013) — *A model-based assessment of nitric oxide and nitrous oxide production in membrane-aerated autotrophic nitrogen removal biofilm systems.* Journal of Membrane Science 428:163–171.
+- Ni and Yuan (2013) — _A model-based assessment of nitric oxide and nitrous oxide production in membrane-aerated autotrophic nitrogen removal biofilm systems._ Journal of Membrane Science 428:163–171.
   - 提供了本模型中AOB、NOB和Anammox的成熟动力学参数。
 
-- Terada et al. (2007) — *Redox-stratification controlled biofilm (ReSCoBi) for completely autotrophic nitrogen removal: The effect of co- versus counter-diffusion on reactor performance.* Biotechnology and Bioengineering 97(1):40–51.
+- Terada et al. (2007) — _Redox-stratification controlled biofilm (ReSCoBi) for completely autotrophic nitrogen removal: The effect of co- versus counter-diffusion on reactor performance._ Biotechnology and Bioengineering 97(1):40–51.
   - 提供了动力学参数和逆扩散生物膜分层的概念。
 
-- Lotti et al. (2012) — *The effect of nitrite inhibition on the anammox process.* Water Research 46(8):2559–2569.
+- Lotti et al. (2012) — _The effect of nitrite inhibition on the anammox process._ Water Research 46(8):2559–2569.
   - 提供了模型中Anammox细菌的亚硝酸盐抑制动力学参数。
 
-- Hao et al. (2002) — *Sensitivity analysis of a biofilm model describing a one-stage completely autotrophic nitrogen removal (CANON) process.* Biotechnology and Bioengineering 77(3):266–277.
+- Hao et al. (2002) — _Sensitivity analysis of a biofilm model describing a one-stage completely autotrophic nitrogen removal (CANON) process._ Biotechnology and Bioengineering 77(3):266–277.
   - 提供了Anammox动力学参数及生物膜模型敏感性分析参考。
 
-- Strous et al. (1998) — *The sequencing batch reactor as a powerful tool for the study of slowly growing anaerobic ammonium-oxidizing microorganisms.* Applied Microbiology and Biotechnology 50(5):589–596.
+- Strous et al. (1998) — _The sequencing batch reactor as a powerful tool for the study of slowly growing anaerobic ammonium-oxidizing microorganisms._ Applied Microbiology and Biotechnology 50(5):589–596.
   - 提供了Anammox反应化学计量（方程1）和产率系数 $Y_{An}$。
 
-- Martin and Nerenberg (2012) — *The membrane biofilm reactor (MBfR) for water and wastewater treatment: Principles, applications, and recent developments.* Bioresource Technology 122:83–94.
+- Martin and Nerenberg (2012) — _The membrane biofilm reactor (MBfR) for water and wastewater treatment: Principles, applications, and recent developments._ Bioresource Technology 122:83–94.
   - 提供了MBfR原理与应用背景。
 
-- Lackner et al. (2014) — *Full-scale partial nitritation/anammox experiences—An application survey.* Water Research 55(0):292–303.
+- Lackner et al. (2014) — _Full-scale partial nitritation/anammox experiences—An application survey._ Water Research 55(0):292–303.
   - 为单级亚硝化-Anammox系统概念提供了参考背景。
 
-- He et al. (2013) — *Modeling a nitrite-dependent anaerobic methane oxidation process: Parameters identification and model evaluation.* Bioresource Technology 147(0):315–320.
+- He et al. (2013) — _Modeling a nitrite-dependent anaerobic methane oxidation process: Parameters identification and model evaluation._ Bioresource Technology 147(0):315–320.
   - 提供了DAMO微生物的亚硝酸盐抑制常数（$K_{I,NO2}^{Da}$ 和 $K_{I,NO2}^{Db}$）。
 
-- Lopes et al. (2011) — *Biogeochemical modelling of anaerobic vs. aerobic methane oxidation in a meromictic crater lake (Lake Pavin, France).* Applied Geochemistry 26(12):1919–1932.
+- Lopes et al. (2011) — _Biogeochemical modelling of anaerobic vs. aerobic methane oxidation in a meromictic crater lake (Lake Pavin, France)._ Applied Geochemistry 26(12):1919–1932.
   - 提供了DAMO微生物的氧气抑制常数。
 
-- Volcke et al. (2010) — *Effect of granule size on autotrophic nitrogen removal in a granular sludge reactor.* Environmental Technology 31(11):1271–1280.
+- Volcke et al. (2010) — _Effect of granule size on autotrophic nitrogen removal in a granular sludge reactor._ Environmental Technology 31(11):1271–1280.
   - 自养脱氮系统的相关建模研究。
 
-- Kampman et al. (2012) — *Enrichment of denitrifying methanotrophic bacteria for application after direct low-temperature anaerobic sewage treatment.* Journal of Hazardous Materials 227-228(0):164–171.
+- Kampman et al. (2012) — _Enrichment of denitrifying methanotrophic bacteria for application after direct low-temperature anaerobic sewage treatment._ Journal of Hazardous Materials 227-228(0):164–171.
   - 提供了DAMO微生物生长缓慢的背景信息。
 
-- Zhu et al. (2010) — *Potential roles of anaerobic ammonium and methane oxidation in the nitrogen cycle of wetland ecosystems.* Applied Microbiology and Biotechnology 86(4):1043–1055.
+- Zhu et al. (2010) — _Potential roles of anaerobic ammonium and methane oxidation in the nitrogen cycle of wetland ecosystems._ Applied Microbiology and Biotechnology 86(4):1043–1055.
   - 讨论了Anammox与DAMO细菌对亚硝酸盐的竞争关系。
 
-- Zhu et al. (2011) — *Combined anaerobic ammonium and methane oxidation for nitrogen and methane removal.* Biochemical Society Transactions 39:1822–1825.
+- Zhu et al. (2011) — _Combined anaerobic ammonium and methane oxidation for nitrogen and methane removal._ Biochemical Society Transactions 39:1822–1825.
   - 讨论了Anammox与甲烷氧化联合脱氮的研究。
 
-
-
-
-------
+---
 
 **Gemini 3.1 Pro:**
 
@@ -432,10 +395,7 @@ style={{ border: 'none', marginBottom: '0.8rem' }}
 - He et al. (2013) Modeling a nitrite-dependent anaerobic methane oxidation process: Parameters identification and model evaluation.
 - Chen et al. (2015) A new approach to simultaneous ammonium and dissolved methane removal from anaerobic digestion liquor: A model-based investigation of feasibility.
 
-
-------
-
-
+---
 
 **Gemini 3.0 Pro:**
 
@@ -449,4 +409,3 @@ style={{ border: 'none', marginBottom: '0.8rem' }}
 </TabItem >
 
 </Tabs>
-

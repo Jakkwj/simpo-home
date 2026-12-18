@@ -9,26 +9,32 @@ import TabItem from "@theme/TabItem";
 
 # [Expanding ASM models towards integrated processes for short-cut nitrogen removal and bioplastic recovery](https://doi.org/10.1016/j.scitotenv.2022.153492)
 
-<img style={{marginBottom: '0.8rem', marginRight: '0.8rem'}} alt="" src="https://img.shields.io/badge/unapproved-red?style=for-the-badge" />
+<img
+  style={{ marginBottom: "0.8rem", marginRight: "0.8rem" }}
+  alt=""
+  src="https://img.shields.io/badge/unapproved-red?style=for-the-badge"
+/>
 
+{/\*
 
-{/*
 <img style={{marginBottom: '0.8rem', marginRight: '0.8rem'}} alt="" src="https://img.shields.io/badge/approved-brightgreen?style=for-the-badge" /> */}
 
-
-<img style={{marginBottom: '0.8rem', marginRight: '0.8rem'}} alt="" src="https://img.shields.io/badge/access-subscription-orange?style=for-the-badge" />
+<img
+  style={{ marginBottom: "0.8rem", marginRight: "0.8rem" }}
+  alt=""
+  src="https://img.shields.io/badge/access-subscription-orange?style=for-the-badge"
+/>
 
 <div class="theme-admonition theme-admonition-info admonition_node_modules-@docusaurus-theme-classic-lib-theme-Admonition-Layout-styles-module alert alert--info">
   <div class="admonitionContent_node_modules-@docusaurus-theme-classic-lib-theme-Admonition-Layout-styles-module">
     DOI: [10.1016/j.scitotenv.2022.153492](https://doi.org/10.1016/j.scitotenv.2022.153492)
 
     作者: Joao M. Ribeiro, Vincenzo Conca, Jorge M.M. Santos, Daniel F.C. Dias, Nilay Sayi-Ucar, Nicola Frison, Adrian Oehmen
+
   </div>
 </div>
 
-
-{/* ----
-
+{/\* ----
 
 [SIMPO Dashboard](https://dash.simpowater.com/dashboard/biomodels/public/name/10.1016-j.scitotenv.2022.153492/id/xxxxxx/did/yyyyyy):
 
@@ -38,16 +44,14 @@ src="https://dash.simpowater.com/dashboard/biomodels/iframe/public/name/10.1016-
 width="100%"
 height="400"
 style={{ border: 'none', marginBottom: '0.8rem' }}
-></iframe> */}
 
+> </iframe> */}
 
-{/* 这个 Public version 的主要修订内容包括： */}
+这个 Public version 的主要修订内容包括：
 
+1. 第6和7行的Rate表达式中的`((K_H_STO+X_STO)/X_H)`应该为`(K_H_STO+X_STO/X_H)`。
 
-{/* 1. 第6和7行的Rate表达式中的`((K_H_STO+X_STO)/X_H)`应该为`(K_H_STO+X_STO/X_H)`。 */}
-
-
-------
+---
 
 <Tabs>
 
@@ -61,7 +65,7 @@ style={{ border: 'none', marginBottom: '0.8rem' }}
 
 **Q：这篇论文试图解决什么问题？**
 
-------
+---
 
 **Claude Sonnet 4.6:**
 
@@ -73,10 +77,7 @@ style={{ border: 'none', marginBottom: '0.8rem' }}
 - **模型可迁移性问题**：此前没有研究证明单一校准参数集可以在不重新校准的情况下描述多个不同工艺阶段（亚硝化SBR、PHA生物质筛选SBR和分批补料PHA积累反应器）。
 - **工艺比较的定量依据缺失**：此前没有基于模型的定量比较，对比SCEPPHAR策略（以$NO_2^{-}$-N为电子受体的缺氧饥饿阶段）与传统全好氧MMC PHA生产工艺（耦合传统硝化/反硝化）的优劣。
 
-
-
-
-------
+---
 
 **Gemini 3.0 Pro:**
 
@@ -88,9 +89,7 @@ style={{ border: 'none', marginBottom: '0.8rem' }}
 
 **Q：论文如何解决这个问题？**
 
-
-
-------
+---
 
 **Claude Sonnet 4.6:**
 
@@ -114,16 +113,12 @@ style={{ border: 'none', marginBottom: '0.8rem' }}
   - **情景B（传统工艺）**：硝化-反硝化SBR + PHA生物质筛选SBR（饥饿阶段以$O_2$为电子受体）+ 分批补料PHA积累反应器。
   - 每种情景模拟21天（3个SRT），F:M比恒定为3.7 gCOD·gCOD$^{-1}$。
 
-
-
-
-------
-
-
+---
 
 **Gemini 3.0 Pro:**
 
 作者扩展了活性污泥模型3号（ASM3）以描述SCEPPHAR中涉及的特定生物过程。主要的修改包括：
+
 - **两步硝化/反硝化**：将 $S_{NOx}$ 分为 $S_{NO2}$ 和 $S_{NO3}$，将 $X_{AUT}$ 分为 $X_{AOB}$ 和 $X_{NOB}$ 以模拟亚硝酸盐旁路（短程硝化）。
 - **PHA储存饱和**：引入饱和项（$fr_{max,STO}$）以限制单位生物量的PHA储存，防止不切实际的预测。
 - **磷限制**：纳入磷酸盐（$S_{PO4}$）作为状态变量和生长及储存的限制因子，类似于Bio-P模块。
@@ -135,16 +130,14 @@ style={{ border: 'none', marginBottom: '0.8rem' }}
 
 **Q：论文做了哪些实验？**
 
-
-
-
-------
+---
 
 **Claude Sonnet 4.6:**
 
 实验工作在意大利特雷维索卡博内拉污水处理厂的SCEPPHAR中试装置上进行，具体实验如下：
 
 **1. 亚硝化SBR运行（1.1 m³）**
+
 - 运行112天，以厌氧上清液（拒绝水）为进水。
 - HRT = 0.9天；SRT = 21天；平均$NH_4^+$-N负荷率 = 1343 ± 69 gN·m$^{-3}$·d$^{-1}$。
 - 温度范围：24.1–34.1 °C；DO设定值：2 mg O$_2$·L$^{-1}$；pH用30% NaOH控制在7.5–8.0。
@@ -153,6 +146,7 @@ style={{ border: 'none', marginBottom: '0.8rem' }}
 - 进行周期研究以确定$NH_4^+$-N氧化为$NO_2^{-}$-N的动力学。
 
 **2. PHA生物质筛选SBR运行（2.8 m³）**
+
 - 在好氧盛宴/缺氧饥饿制度下运行108天。
 - HRT = 3天；SRT = 7天。
 - 启动期（约7天）以乙酸为碳源（OLR = 786 ± 128 gCOD·m$^{-3}$·d$^{-1}$）。
@@ -163,28 +157,26 @@ style={{ border: 'none', marginBottom: '0.8rem' }}
 - 进行周期研究以评估PHA储存和PHA消耗（反亚硝化）的动力学。
 
 **3. 分批补料PHA积累反应器试验（0.65–0.80 m³）**
+
 - 分别以乙酸（900 gCOD·m$^{-3}$/脉冲）或发酵纤维素初级污泥VFAs（960 gCOD·m$^{-3}$/脉冲）为碳源。
 - 每次试验5–7个脉冲，每脉冲0.05 m³；积累时间 = 410 min；DO设定值 = 2.0 mg O$_2$·L$^{-1}$。
 - 温度：21–30 °C（不控温，随季节变化）。
 - 测量：每个脉冲末的PHA、TSS、VSS；进水可溶性COD、VFAs、$NH_4^+$-N、$PO_4^{3-}$-P。
 
 **4. 分析方法**
+
 - COD、BOD$_5$、TKN、TP、TSS、VSS：标准方法（APHA, 1998）。
 - $NH_4^+$-N：台式多参数仪配氨探头（Orion 4 star，Thermo Scientific）。
 - $NO_2^{-}$-N和$PO_4^{3-}$-P：高效离子色谱（HPIC，Dionex ICS-900，AG14柱，AMMS 300抑制器）。
 - VFAs（乙酸、丙酸、丁酸）：气相色谱配FID（Agilent 6890N，DB-FFAP柱，2-乙基丁酸为内标）。
 - PHA（3HB和3HV组分）：酸甲醇解后气相色谱定量（Braunegg et al., 1978方法）。
 
-
-
-
-------
-
-
+---
 
 **Gemini 3.0 Pro:**
 
 该研究利用了位于意大利Carbonera污水处理厂的SCEPPHAR中试装置的数据。实验包括：
+
 - **亚硝化SBR运行**：运行112天，处理富含 $NH_4^+$ 的厌氧上清液。进行了周期研究以确定氧化动力学。
 - **PHA-生物量筛选SBR运行**：在饱食/饥饿机制下运行108天（好氧饱食阶段投加VFAs，缺氧饥饿阶段利用 $NO_2^-$）。
 - **分批补料PHA积累**：在单独的生物反应器中进行测试，使用来自筛选SBR的剩余污泥，补加乙酸盐或发酵纤维素初沉污泥（VFAs）。
@@ -197,8 +189,7 @@ style={{ border: 'none', marginBottom: '0.8rem' }}
 
 **Q：有什么可以进一步探索的点？**
 
-
-------
+---
 
 **Claude Sonnet 4.6:**
 
@@ -222,12 +213,7 @@ style={{ border: 'none', marginBottom: '0.8rem' }}
 
 - **动态控制策略开发**：该模型可用于开发和测试先进控制策略（如DO实时控制、SRT优化、盛宴/饥饿比调节），以同时优化PHA产率和脱氮效果。
 
-
-
-
-------
-
-
+---
 
 **Gemini 3.0 Pro:**
 
@@ -241,43 +227,41 @@ style={{ border: 'none', marginBottom: '0.8rem' }}
 
 **Q： 总结一下论文的主要内容。**
 
-
-
-------
+---
 
 **Claude Sonnet 4.6:**
 
 本文提出了对ASM3模型的扩展、校准、验证及应用，用于描述集成SCEPPHAR（短程强化磷和PHA回收）工艺，实现旁流废水处理中短程脱氮与PHA生物塑料回收的同步进行。主要内容如下：
 
 **1. 模型扩展**
+
 - 对ASM3模型进行了以下扩展：(i) 引入Kaelin et al.（2009）的两步硝化/反硝化模型，将AOB和NOB分离，并将$NO_2^{-}$-N与$NO_3^{-}$-N区分；(ii) 添加PHA储存饱和项（$fr_{max,STO}$ = 1.5），防止不切实际的PHA预测；(iii) 添加可溶性磷酸盐状态变量（$S_{PO4}$），考虑磷限制对生物量生长的影响。
 
 **2. 模型校准**
+
 - 基于意大利卡博内拉污水处理厂中试规模数据对亚硝化SBR（A期：87天）和PHA生物质筛选SBR（A期：59天）进行校准。
 - 校准参数：$\mu_{AOB}$ = 0.6 d$^{-1}$（与旁流亚硝化文献一致）；$k_{STO}$ = 7.2 d$^{-1}$；$\mu_H$ = 2.4 d$^{-1}$；$Y_{H,NO2}$ = 0.25 gCOD·gCOD$^{-1}$。
 - 亚硝化SBR校准NRMSE：$NH_4^+$-N为8.80%，$NO_2^{-}$-N为2.88%（均远低于20%阈值）。
 - PHA筛选SBR校准NRMSE：VFAs为5.5%，PHA为13.9%，$NO_2^{-}$-N为13.9%，$NH_4^+$-N为3.0%。
 
 **3. 模型验证**
+
 - 校准模型在独立周期研究和长期动态模拟（亚硝化SBR B期：112天；筛选SBR：108天）上进行验证，NRMSE始终低于20%。
 - 关键发现：筛选SBR校准的同一参数集无需重新校准即可成功应用于分批补料PHA积累反应器（乙酸为碳源NRMSE：14.5%；VFAs为碳源NRMSE：21.2%），证明了模型跨工艺阶段的可迁移性。
 
 **4. 基于模拟的工艺比较**
+
 - 情景A（SCEPPHAR：亚硝化+缺氧饥饿PHA筛选）vs. 情景B（传统工艺：全程硝化/反硝化+好氧饥饿PHA筛选）：
   - 情景A优势：VFA需求节省43%，TSS产量降低15%，需氧量降低28%。
   - 情景B优势：PHA产率高34%，旁流脱氮率高10%。
 - SCEPPHAR工艺通过降低曝气能耗和VFA消耗，具有显著的运营成本节约潜力，代价是PHA产率有所降低。
 
 **5. 结论**
+
 - 改进的ASM3模型是设计和优化集成短程脱氮与PHA回收的下一代WRRFs的有价值工具。
 - SCEPPHAR工艺是传统好氧MMC PHA生产的有前景的低成本、低碳足迹替代方案，值得进一步评估以推动其在全规模WRRF中的集成应用。
 
-
-
-
-------
-
-
+---
 
 **Gemini 3.0 Pro:**
 
@@ -293,73 +277,67 @@ style={{ border: 'none', marginBottom: '0.8rem' }}
 
 **Q： 有哪些相关研究？**
 
-
-
-------
+---
 
 **Claude Sonnet 4.6:**
 
 以下相关研究均来自本文参考文献列表：
 
-- Gujer et al. (1999) — *Activated sludge model no. 3.* Water Sci. Technol. 39, 183–193.
-  *（本研究扩展模型的基础——ASM3模型。）*
+- Gujer et al. (1999) — _Activated sludge model no. 3._ Water Sci. Technol. 39, 183–193.
+  _（本研究扩展模型的基础——ASM3模型。）_
 
-- Kaelin et al. (2009) — *Extension of ASM3 for two-step nitrification and denitrification and its calibration and validation with batch tests and pilot scale data.* Water Res. 43, 1680–1692.
-  *（纳入本模型的两步硝化/反硝化ASM3扩展，将AOB和NOB分离。）*
+- Kaelin et al. (2009) — _Extension of ASM3 for two-step nitrification and denitrification and its calibration and validation with batch tests and pilot scale data._ Water Res. 43, 1680–1692.
+  _（纳入本模型的两步硝化/反硝化ASM3扩展，将AOB和NOB分离。）_
 
-- Rieger et al. (2001) — *The EAWAG bio-P module for activated sludge model no. 3.* Water Res. 35, 3887–3903.
-  *（本研究将可溶性磷酸盐$S_{PO4}$纳入ASM3的方法来源。）*
+- Rieger et al. (2001) — _The EAWAG bio-P module for activated sludge model no. 3._ Water Res. 35, 3887–3903.
+  _（本研究将可溶性磷酸盐$S_{PO4}$纳入ASM3的方法来源。）_
 
-- Rieger et al. (2012) — *Guidelines for using activated sludge models.* Water Intelligence Online.
-  *（本研究模型校准与验证所遵循的IWA工作组良好建模实践指南。）*
+- Rieger et al. (2012) — _Guidelines for using activated sludge models._ Water Intelligence Online.
+  _（本研究模型校准与验证所遵循的IWA工作组良好建模实践指南。）_
 
-- Frison et al. (2015) — *Development of a novel process integrating the treatment of sludge reject water and the production of polyhydroxyalkanoates (PHAs).* Environ. Sci. Technol. 49, 10877–10885.
-  *（SCEPPHAR工艺概念的原始开发，将旁流处理与PHA生产相结合。）*
+- Frison et al. (2015) — _Development of a novel process integrating the treatment of sludge reject water and the production of polyhydroxyalkanoates (PHAs)._ Environ. Sci. Technol. 49, 10877–10885.
+  _（SCEPPHAR工艺概念的原始开发，将旁流处理与PHA生产相结合。）_
 
-- Conca et al. (2020) — *Long-term validation of polyhydroxyalkanoates production potential from the sidestream of municipal wastewater treatment plant at pilot scale.* Chem. Eng. J.
-  *（SCEPPHAR工艺中试规模PHA生产的长期验证及经济分析。）*
+- Conca et al. (2020) — _Long-term validation of polyhydroxyalkanoates production potential from the sidestream of municipal wastewater treatment plant at pilot scale._ Chem. Eng. J.
+  _（SCEPPHAR工艺中试规模PHA生产的长期验证及经济分析。）_
 
-- Da Ros et al. (2020) — *Sieving of municipal wastewater and recovery of bio-based volatile fatty acids at pilot scale.* Water Res. 174, 115633.
-  *（PHA筛选SBR所用碳源——发酵纤维素初级污泥浓缩液的生产工艺。）*
+- Da Ros et al. (2020) — _Sieving of municipal wastewater and recovery of bio-based volatile fatty acids at pilot scale._ Water Res. 174, 115633.
+  _（PHA筛选SBR所用碳源——发酵纤维素初级污泥浓缩液的生产工艺。）_
 
-- Morgan-Sagastume et al. (2014) — *Polyhydroxyalkanoate (PHA) production from sludge and municipal wastewater treatment.* Water Sci. Technol. 69, 177–184.
-  *（MMC在WRRF中集成PHA回收的成功中试案例，PHA积累量达0.52 g PHA·g VSS$^{-1}$。）*
+- Morgan-Sagastume et al. (2014) — _Polyhydroxyalkanoate (PHA) production from sludge and municipal wastewater treatment._ Water Sci. Technol. 69, 177–184.
+  _（MMC在WRRF中集成PHA回收的成功中试案例，PHA积累量达0.52 g PHA·g VSS$^{-1}$。）_
 
-- Guisasola et al. (2005) — *Limitations of ASM1 and ASM3: a comparison based on batch oxygen uptake rate profiles from different full-scale wastewater treatment plants.* Water Sci. Technol.
-  *（提供了用于与校准参数比较的OHO过程动力学参数参考范围。）*
+- Guisasola et al. (2005) — _Limitations of ASM1 and ASM3: a comparison based on batch oxygen uptake rate profiles from different full-scale wastewater treatment plants._ Water Sci. Technol.
+  _（提供了用于与校准参数比较的OHO过程动力学参数参考范围。）_
 
-- Blackburne et al. (2007) — *Determination of growth rate and yield of nitrifying bacteria by measuring carbon dioxide uptake rate.* Water Environ. Res.
-  *（亚硝化系统中AOB生长速率和产率参数的参考文献。）*
+- Blackburne et al. (2007) — _Determination of growth rate and yield of nitrifying bacteria by measuring carbon dioxide uptake rate._ Water Environ. Res.
+  _（亚硝化系统中AOB生长速率和产率参数的参考文献。）_
 
-- Park and Noguera (2007) — *Characterization of two ammonia-oxidizing bacteria isolated from reactors operated with low dissolved oxygen concentrations.* J. Appl. Microbiol. 102, 1401–1417.
-  *（亚硝化系统中AOB生长速率参数的参考文献。）*
+- Park and Noguera (2007) — _Characterization of two ammonia-oxidizing bacteria isolated from reactors operated with low dissolved oxygen concentrations._ J. Appl. Microbiol. 102, 1401–1417.
+  _（亚硝化系统中AOB生长速率参数的参考文献。）_
 
-- Giusti et al. (2011) — *Modelling microbial population dynamics in nitritation processes.* Environ. Model. Softw. 26, 938–949.
-  *（亚硝化建模中AOB动力学参数和衰减速率的参考文献。）*
+- Giusti et al. (2011) — _Modelling microbial population dynamics in nitritation processes._ Environ. Model. Softw. 26, 938–949.
+  _（亚硝化建模中AOB动力学参数和衰减速率的参考文献。）_
 
-- Crutchik et al. (2020) — *Polyhydroxyalkanoates (PHAs) production: a feasible economic option for the treatment of sewage sludge in municipal wastewater treatment plants?* Water (Switzerland) 12, 1–12.
-  *（传统PHA生产的经济分析；定义了经济下游回收所需的40% PHA含量阈值。）*
+- Crutchik et al. (2020) — _Polyhydroxyalkanoates (PHAs) production: a feasible economic option for the treatment of sewage sludge in municipal wastewater treatment plants?_ Water (Switzerland) 12, 1–12.
+  _（传统PHA生产的经济分析；定义了经济下游回收所需的40% PHA含量阈值。）_
 
-- Longo et al. (2017) — *Is SCENA a good approach for side-stream integrated treatment from an environmental and economic point of view?* Water Res. 125, 478–489.
-  *（卡博内拉污水处理厂SCENA旁流处理系统的环境和经济评估。）*
+- Longo et al. (2017) — _Is SCENA a good approach for side-stream integrated treatment from an environmental and economic point of view?_ Water Res. 125, 478–489.
+  _（卡博内拉污水处理厂SCENA旁流处理系统的环境和经济评估。）_
 
-- Korkakaki et al. (2017) — *Impact of phosphate limitation on PHA production in a feast-famine process.* Water Res. 126, 472–480.
-  *（磷限制对盛宴-饥饿工艺中PHA生产率的影响。）*
+- Korkakaki et al. (2017) — _Impact of phosphate limitation on PHA production in a feast-famine process._ Water Res. 126, 472–480.
+  _（磷限制对盛宴-饥饿工艺中PHA生产率的影响。）_
 
-- Cavaillé et al. (2013) — *Polyhydroxybutyrate production by direct use of waste activated sludge in phosphorus-limited fed-batch culture.* Bioresour. Technol. 149, 301–309.
-  *（基于磷供应改善PHA生产率的策略。）*
+- Cavaillé et al. (2013) — _Polyhydroxybutyrate production by direct use of waste activated sludge in phosphorus-limited fed-batch culture._ Bioresour. Technol. 149, 301–309.
+  _（基于磷供应改善PHA生产率的策略。）_
 
-- Reichert (1994) — *Aquasim - a tool for simulation and data analysis of aquatic systems.* Water Science And Technology.
-  *（本研究模型实现所用的AQUASIM仿真平台。）*
+- Reichert (1994) — _Aquasim - a tool for simulation and data analysis of aquatic systems._ Water Science And Technology.
+  _（本研究模型实现所用的AQUASIM仿真平台。）_
 
-- Guest et al. (2009) — *A new planning and design paradigm to achieve sustainable resource recovery from wastewater.* Environ. Sci. Technol. 43, 6126–6130.
-  *（废水处理的可持续性挑战及向WRRFs转型的范式转变。）*
+- Guest et al. (2009) — _A new planning and design paradigm to achieve sustainable resource recovery from wastewater._ Environ. Sci. Technol. 43, 6126–6130.
+  _（废水处理的可持续性挑战及向WRRFs转型的范式转变。）_
 
-
-
-
-------
-
+---
 
 **Gemini 3.0 Pro:**
 
@@ -372,4 +350,3 @@ style={{ border: 'none', marginBottom: '0.8rem' }}
 </TabItem >
 
 </Tabs>
-
