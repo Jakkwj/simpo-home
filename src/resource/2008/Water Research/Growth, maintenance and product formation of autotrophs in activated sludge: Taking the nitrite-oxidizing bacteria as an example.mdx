@@ -1,0 +1,413 @@
+---
+slug: /10.1016/j.watres.2008.06.024
+title: Growth, maintenance and product formation of autotrophs in activated sludge-Taking the nitrite-oxidizing bacteria as an example
+---
+
+import PaperCatalog from '@site/src/components/PaperCatalog';
+import Tabs from "@theme/Tabs";
+import TabItem from "@theme/TabItem";
+
+# [Growth, maintenance and product formation of autotrophs in activated sludge: Taking the nitrite-oxidizing bacteria as an example](https://doi.org/10.1016/j.watres.2008.06.024)
+
+
+
+
+<img style={{marginBottom: '0.8rem', marginRight: '0.8rem'}} alt="" src="https://img.shields.io/badge/approved-brightgreen?style=for-the-badge" />
+
+
+<img style={{marginBottom: '0.8rem', marginRight: '0.8rem'}} alt="" src="https://img.shields.io/badge/access-subscription-orange?style=for-the-badge" />
+
+<div class="theme-admonition theme-admonition-info admonition_node_modules-@docusaurus-theme-classic-lib-theme-Admonition-Layout-styles-module alert alert--info">
+  <div class="admonitionContent_node_modules-@docusaurus-theme-classic-lib-theme-Admonition-Layout-styles-module">
+    DOI: [10.1016/j.watres.2008.06.024](https://doi.org/10.1016/j.watres.2008.06.024)
+
+    Authors: Bing-Jie Ni, Fang Fang, Wen-Ming Xie, Han-Qing Yu
+  </div>
+</div>
+
+----
+
+The [reproduction of Figures 3–5](/docs/CaseStudy/NiFang2008) compares [H, the printed rate law](https://dash.simpowater.com/dashboard/biomodels/public/name/NiFang2008_NOB_H/id/2280/did/2278) with [M, a Monod term for maintenance](https://dash.simpowater.com/dashboard/biomodels/public/name/NiFang2008_NOB_M/id/2281/did/2279). Both retain the paper’s oxygen coefficient of 1.14. M tests a possible reading of the text preceding Eq. (3). [Earlier BioModel #792 v2](https://dash.simpowater.com/dashboard/biomodels/public/name/10.1016-j.watres.2008.06.024/id/792/did/665) uses 16/14 for the balance calculation.
+
+[Browse the models, five reference DataSets and ten public Projects](/resource/Catalog?doi=10.1016%2Fj.watres.2008.06.024)
+
+<PaperCatalog
+  doi="10.1016/j.watres.2008.06.024"
+  modelPreview="https://dash.simpowater.com/dashboard/biomodels/iframe/public/name/NiFang2008_NOB_H/id/2280/did/2278"
+/>
+
+------
+
+<Tabs>
+
+<TabItem value="abstract" label="Abstract" >
+
+The autotrophs in activated sludge play an important role in biological wastewater treatment, especially in the nitrification process. Compared with the heterotrophs in activated sludge, information about the growth, maintenance, and product formation of the autotrophs is still sparse. In this work both experimental and modeling approaches are used to investigate the growth, nitrite inhibition, maintenance, and formation of extracellular polymeric substances (EPS) and soluble microbial products (SMP) of the autotrophs, with nitrite-oxidizing bacteria (NOB) in activated sludge as an example. The unified theory for EPS and SMP is integrated into our model to describe the microbial product formation of the NOB. Extensive experiments were carried out using the NOB-enriched in a sequencing batch reactor for the calibration and validation of the developed model. Results show that the NOB spend a considerable amount of energy on maintenance processes. Their apparent growth yield is estimated to be 0.044 mg COD biomass mg⁻¹ N. The model simulations reveal that the concentrations of EPS and SMP in the NOB-enriched culture initially increase, but later decrease gradually, and that the SMP formed in the nitrite oxidation process are biodegradable.
+
+</TabItem>
+
+<TabItem value="objective" label="Objective" >
+
+**Q: What problem does this paper attempt to solve?**
+
+
+------
+
+**Claude Sonnet 4.6:**
+
+
+- **Lack of knowledge on autotroph behavior in activated sludge**: Compared to heterotrophs, information about the growth, maintenance, and product formation of autotrophs (especially nitrite-oxidizing bacteria, NOB) in activated sludge is still sparse.
+- **Incomplete existing models for nitrite oxidation**: Published models concerning nitrite oxidation (e.g., Koch et al., 2000; Jubany et al., 2005) describe inhibitory influences of ammonia and nitrous acid, but do **not** account for:
+  - Organic carbon inhibition
+  - Biomass maintenance energy requirements
+  - Microbial product formation (EPS and SMP) of NOB
+- **Substrate inhibition at high nitrite concentrations**: At high initial substrate concentrations, a model approach needs the inclusion of substrate (nitrite) inhibition using a Haldane-type equation.
+- **Understanding EPS and SMP dynamics of autotrophs**: The formation, hydrolysis, and biodegradability of extracellular polymeric substances (EPS) and soluble microbial products (SMP) in NOB-enriched cultures have not been previously characterized or modeled.
+- **Quantification of maintenance energy for NOB**: The maintenance energy requirement of autotrophs is poorly understood, and its impact on apparent growth yield ($Y_{N,app}$) needs to be quantified.
+
+
+
+
+------
+
+**Gemini 3.1 Pro:**
+
+- The lack of information regarding the growth, maintenance, and product formation (EPS and SMP) of autotrophs in activated sludge, compared to heterotrophs.
+- Existing models for nitrite oxidation do not account for organic carbon inhibition, biomass maintenance, and microbial products of nitrite-oxidizing bacteria (NOB).
+- The need for a comprehensive model that includes substrate inhibition and SMP formation to better predict soluble organic materials in reactor effluents.
+
+
+
+------
+
+
+
+**Gemini 3.0 Pro:**
+
+The paper attempts to address the lack of information regarding the growth, maintenance, and microbial product formation (specifically EPS and SMP) of autotrophs in activated sludge systems. While extensive work exists for heterotrophs, the specific behaviors of autotrophs, such as Nitrite-Oxidizing Bacteria (NOB), are less understood, particularly concerning how they produce Extracellular Polymeric Substances (EPS) and Soluble Microbial Products (SMP) and how maintenance energy affects their yield.
+
+</TabItem >
+
+<TabItem value="solution" label="Solution" >
+
+**Q: How the paper solves this problem?**
+
+
+
+------
+
+**Claude Sonnet 4.6:**
+
+The paper solves these problems through a combined experimental and mathematical modeling approach:
+
+**1. Development of a new mathematical model (ASM-style matrix model)**
+- The model is structured in the IWA Activated Sludge Model (ASM) matrix format (Gujer and Larsen, 1995), integrating the unified theory for EPS and SMP developed by Laspidou and Rittmann (2002a,b).
+- The model tracks **4 solid species**: nitrite-oxidizing biomass ($X_N$), active heterotrophic biomass ($X_H$), EPS ($X_{EPS}$), and residual inert biomass ($X_I$).
+- The model tracks **4 soluble species**: nitrite ($S_{NO_2}$), nitrate ($S_{NO_3}$), UAP ($S_{UAP}$), and BAP ($S_{BAP}$); plus dissolved oxygen ($S_O$).
+- **Seven microbial processes** are described: growth of $X_N$, maintenance of $X_N$, death of $X_N$, release of $X_{EPS}$, growth of $X_H$ on $S_{UAP}$, growth of $X_H$ on $S_{BAP}$, and death of $X_H$.
+
+**2. Substrate inhibition (Haldane-type kinetics)**
+- NOB growth is described with a Haldane-type equation to account for nitrite inhibition:
+$$\left(\frac{dX_N}{dt}\right)_{Growth} = (1-k_{UAP}-k_{EPS})\mu_N \cdot \frac{S_{NO_2}}{K_{S,NO_2}+S_{NO_2}+S_{NO_2}^2/K_{I,NO_2}} \cdot \frac{S_O}{K_O+S_O} \cdot X_N$$
+
+**3. Explicit maintenance energy modeling**
+- Maintenance is modeled as a substrate-dependent process with a Monod-type term (maintenance coefficient $m_N$), separate from the growth process.
+
+**4. EPS and SMP formation modeling**
+- UAP are produced directly from substrate utilization (yield coefficient $k_{UAP}$).
+- EPS are produced during growth (yield coefficient $k_{EPS}$) and hydrolyzed to BAP at rate $k_{hyd}$.
+- Both UAP and BAP are biodegradable by heterotrophs with distinct kinetic parameters.
+
+**5. Model calibration and validation**
+- Sensitivity analysis was used to identify six key parameters: $k_{UAP}$, $k_{EPS}$, $\mu_N$, $m_N$, $K_{S,NO_2}$, and $K_{I,NO_2}$.
+- Model calibration was performed using Sets 2, 3, and 4 experimental data; validation was performed using Sets 1, 4, and 5.
+- Simulations were performed using the **AQUASIM** software package.
+
+**6. Experimental determination of NOB yield ($Y_N$)**
+- $Y_N$ was independently determined by plotting total oxygen consumption (OC) vs. initial nitrite concentration: $OC = (1.14 - Y_N) \cdot S_{NO_2}(0)$, yielding $Y_N = 0.06$ mg COD mg$^{-1}$ N.
+
+
+
+
+------
+
+**Gemini 3.1 Pro:**
+
+- Formulated a new mathematical model to describe biomass growth, substrate inhibition, maintenance, death, and the formation of EPS and SMP of autotrophs (using NOB as an example).
+- Integrated the unified theory for EPS and SMP into the model to describe the relationships among solid species (NOB, active heterotrophs, EPS, inert biomass) and soluble species (nitrite, nitrate, UAP, BAP).
+- Conducted extensive batch experiments using an NOB-enriched culture from a sequencing batch reactor (SBR) to calibrate and validate the developed model.
+- Used respirometric methods (OUR measurements) to determine the true growth yield ($Y_N$) and decouple it from maintenance energy requirements.
+
+
+
+------
+
+
+**Gemini 3.0 Pro:**
+
+The paper solves this problem by:
+- Developing a new mathematical model that integrates the "unified theory for EPS and SMP" (originally by Laspidou and Rittmann) into the kinetics of autotrophic growth.
+- Using Nitrite-Oxidizing Bacteria (NOB) as a representative autotroph.
+- Calibrating and validating the model using extensive experimental data obtained from an NOB-enriched Sequencing Batch Reactor (SBR).
+- Using the model to quantify maintenance energy requirements and distinguish between true and apparent growth yields.
+
+</TabItem >
+
+<TabItem value="experiment" label="Experiment" >
+
+**Q: What experiments were done for the paper?**
+
+
+
+------
+
+**Claude Sonnet 4.6:**
+
+
+**1. NOB Enrichment in a Sequencing Batch Reactor (SBR)**
+- A 2-L SBR was operated to selectively enrich NOB using synthetic wastewater with nitrite as the sole energy source and bicarbonate as the sole carbon source.
+- Operating conditions: cycle time of 6 h, HRT of 1 day, temperature 22 ± 1°C, pH ~7.3, DO maintained at 2.75–3.25 mg L$^{-1}$.
+- Each cycle: 270 min aeration/feeding, 20 min aerobic reaction, 60 min settling, 10 min decanting.
+
+**2. Batch Respirometric Experiments (Five Sets)**
+- Conducted in 1-L batch reactors at 22 ± 1°C, pH ~7.3.
+- NOB sludge was transferred from the SBR, washed twice, and starved for several hours before substrate addition.
+- Endogenous OUR was measured before substrate addition; then $NaNO_2$ was added as a pulse at five different initial concentrations:
+  - Set 1: 99 mg N L$^{-1}$
+  - Set 2: 204 mg N L$^{-1}$
+  - Set 3: 300 mg N L$^{-1}$
+  - Set 4: 410 mg N L$^{-1}$
+  - Set 5: 507 mg N L$^{-1}$
+- Initial NOB sludge (VSS) was approximately 247–252 mg L$^{-1}$ for all sets.
+- DO was kept at saturation level throughout.
+
+**3. Measurements and Analyses**
+- **OUR (Oxygen Uptake Rate)**: Measured continuously; exogenous OUR calculated by subtracting endogenous OUR.
+- **Nitrite-N and Nitrate-N**: Measured over time to track nitrification progress.
+- **SMP (Soluble Microbial Products)**: Measured as COD after centrifugation and filtration through 0.45-μm membranes.
+- **EPS (Extracellular Polymeric Substances)**: Extracted using the cation exchange resin (CER) technique (Frolund et al., 1996) with Dowex Marathon C resin; stirred at 200 rpm, 4°C for 12 h.
+- **VSS (Volatile Suspended Solids)** and **MLSS**: Measured following Standard Methods (APHA, 1995).
+- **DO**: Measured with a Mettler-Toledo MO128 DO electrode.
+- **Microscopy**: Sludge observed using an Olympus CX41 optical microscope.
+
+**4. NOB Yield Determination**
+- Total oxygen consumption (OC, area under exogenous OUR curve) was plotted against initial nitrite concentration for the five sets.
+- Linear regression slope was used to calculate $Y_N$ via: $OC = (1.14 - Y_N) \cdot S_{NO_2}(0)$, yielding $Y_N = 0.06$ mg COD mg$^{-1}$ N.
+
+
+
+
+------
+
+**Gemini 3.1 Pro:**
+
+- Operated a sequencing batch reactor (SBR) fed with synthetic wastewater (nitrite as sole energy source, bicarbonate as carbon source) to selectively enrich NOB.
+- Conducted batch respirometric experiments in 1-L reactors with different initial nitrite concentrations.
+- Measured endogenous and exogenous oxygen uptake rates (OUR) to determine oxygen consumption.
+- Analyzed samples for soluble microbial products (SMP), nitrite-N, nitrate-N, mixed liquor suspended solids (MLSS), and volatile suspended solids (MLVSS).
+- Extracted and quantified extracellular polymeric substances (EPS) using the cation exchange resin (CER) technique.
+
+
+
+------
+
+
+**Gemini 3.0 Pro:**
+
+The following experiments were conducted:
+- **Enrichment of NOB:** A Sequencing Batch Reactor (SBR) was operated with synthetic wastewater containing nitrite as the sole energy source to selectively enrich NOB.
+- **Batch Tests:** Five sets of batch experiments were conducted with different initial nitrite concentrations (ranging from approx. 100 to 500 mg N/L) to monitor the process kinetics.
+- **Respirometry:** Oxygen Uptake Rate (OUR) was measured to determine microbial activity and yield coefficients.
+- **Chemical Analysis:** Regular measurements of Nitrite-N, Nitrate-N, SMP (as COD), EPS (extracted using cation exchange resin and measured as COD), MLSS, and MLVSS.
+- **Yield Determination:** Specific experiments to calculate the true growth yield ($Y_N$) based on oxygen consumption versus substrate consumption.
+
+</TabItem >
+
+<TabItem value="exploration" label="Exploration" >
+
+**Q: What are the points that can be explored further?**
+
+
+------
+
+**Claude Sonnet 4.6:**
+
+
+- **BAP source mechanisms**: The paper adopts the Laspidou and Rittmann (2002a,b) unified theory, which assumes EPS hydrolysis is the only source of BAP. However, as noted by Aquino and Stuckey (2008), cell lysis products and turnover of intracellular components may also contribute to BAP. Future work could develop more comprehensive models that account for multiple BAP sources in autotrophic systems.
+- **Extension to other autotrophs**: This study uses NOB as a representative autotroph. The model framework could be extended and validated for ammonium-oxidizing bacteria (AOB) and other autotrophs (e.g., anammox bacteria) to provide a more complete picture of autotrophic processes in biological nitrogen removal.
+- **Effect of varying environmental conditions**: The experiments were conducted at a fixed temperature (22°C) and pH (7.3). The influence of temperature, pH, and dissolved oxygen on EPS/SMP formation, maintenance energy, and apparent growth yield of NOB could be investigated further.
+- **Long-term continuous reactor simulations**: The current model was validated in batch experiments. Applying and validating the model in continuous-flow systems (e.g., full-scale WWTPs) under dynamic loading conditions would be an important next step.
+- **Nitrogen content of EPS and SMP**: The paper simplifies the model by not accounting for organic nitrogen in biomass, EPS, and SMP. A more detailed model incorporating nitrogen cycling through these fractions could improve accuracy in nitrogen mass balance predictions.
+- **Apparent growth yield variability**: The paper notes that $Y_{N,app}$ varies with sludge retention time (SRT) and specific growth rate. A systematic study of how SRT and operational conditions affect $Y_{N,app}$ and maintenance energy of NOB would be valuable for practical design.
+- **Interaction between NOB and heterotrophs**: The heterotrophic population in this study grows only on SMP (UAP and BAP). The competition and interaction between NOB and heterotrophs under varying SMP concentrations and substrate conditions could be explored in more detail.
+- **Validation of the unified EPS/SMP theory for autotrophs**: There are disagreements in the literature about the unified theory (Aquino and Stuckey, 2008; Ramesh et al., 2006). More experimental work is needed to clarify the mechanisms of BAP formation specifically for autotrophic microorganisms.
+- **Inhibition by free nitrous acid (FNA) vs. nitrite**: The paper expresses inhibition in terms of nitrite concentration ($K_{I,NO_2}$) since pH and temperature are constant. Future studies could decouple FNA and nitrite inhibition under varying pH and temperature conditions.
+
+
+
+
+------
+
+**Gemini 3.1 Pro:**
+
+- Further investigation into the exact sources and formation mechanisms of biomass-associated products (BAP), as there are controversial conclusions in the literature (e.g., whether BAP originates solely from EPS hydrolysis or also from cell lysis and soluble intracellular components).
+- Exploring the variation of the apparent growth yield of NOB under different growth conditions, such as varying sludge retention times (SRT) and specific growth rates in full-scale wastewater treatment plants.
+- Extending the model to include other autotrophic populations, such as ammonia-oxidizing bacteria (AOB), to create a complete two-step nitrification model with EPS and SMP formation.
+
+
+
+------
+
+
+
+**Gemini 3.0 Pro:**
+
+- **Source of BAP:** The paper notes a disagreement in the literature regarding the unified theory; specifically, whether Biomass-Associated Products (BAP) come solely from EPS hydrolysis (as modeled here) or also from cell lysis. The model assumes only hydrolysis, but lysis might be significant.
+- **Model Structure Differences:** The paper mentions that different model structures might explain variability in parameter values compared to other studies.
+- **Long-term vs. Short-term Exposure:** The sensitivity of microorganisms to nitrite pulses versus long-term exposure could be investigated further, as this affects inhibition parameters ($K_I$).
+
+</TabItem >
+
+<TabItem value="summary" label="Summary" >
+
+**Q: Summarize the main points of the paper.**
+
+
+------
+
+**Claude Sonnet 4.6:**
+
+This paper presents a comprehensive experimental and modeling study of the growth, maintenance, and microbial product formation of autotrophs in activated sludge, using nitrite-oxidizing bacteria (NOB) as a representative example. The main points are:
+
+**1. Novel Integrated Model Development**
+- A new mathematical model is developed in the IWA ASM matrix format, integrating the unified EPS/SMP theory of Laspidou and Rittmann (2002a,b) with NOB-specific processes.
+- The model includes 7 microbial processes, 4 solid components ($X_N$, $X_H$, $X_{EPS}$, $X_I$), and 5 soluble components ($S_{NO_2}$, $S_{NO_3}$, $S_{UAP}$, $S_{BAP}$, $S_O$).
+- Substrate (nitrite) inhibition is described using a Haldane-type kinetic equation.
+- Maintenance energy is explicitly modeled as a substrate-dependent process with a Monod-type term.
+
+**2. NOB Yield and Maintenance Energy**
+- The true growth yield $Y_N$ was experimentally determined to be **0.06 mg COD mg$^{-1}$ N**.
+- The apparent growth yield $Y_{N,app}$ is estimated to be **0.044 mg COD biomass mg$^{-1}$ N**, lower than the true yield due to maintenance energy consumption.
+- NOB spend approximately **26.7%** of their generated energy on maintenance processes at maximum growth rate.
+- Oxygen consumption and nitrite consumption for maintenance account for **38.6%** and **37.3%** of total consumption, respectively, indicating that maintenance is a significant energy sink for NOB.
+
+**3. EPS and SMP Dynamics**
+- EPS concentrations initially increase during the active growth phase (when nitrite is being consumed) and then slightly decrease after nitrite depletion due to hydrolysis.
+- UAP concentrations initially increase but later decrease due to partial biodegradation by heterotrophs.
+- BAP builds up slowly and continuously due to slow EPS hydrolysis and is essentially not biodegradable under the experimental conditions.
+- BAP accounts for approximately **80–85%** of total SMP content.
+- SMP formed in the nitrite oxidation process are confirmed to be biodegradable (UAP fraction).
+
+**4. Model Calibration and Validation**
+- Six key parameters ($k_{UAP}$, $k_{EPS}$, $\mu_N$, $m_N$, $K_{S,NO_2}$, $K_{I,NO_2}$) were calibrated using sensitivity analysis and batch experimental data.
+- Calibrated values: $\mu_N = 0.031$ h$^{-1}$, $m_N = 0.19$ h$^{-1}$, $K_{S,NO_2} = 21.33$ g N$_S$ m$^{-3}$, $K_{I,NO_2} = 207.37$ g N$_S$ m$^{-3}$.
+- Model validation against independent experimental datasets (Sets 1, 4, 5) showed good agreement between simulated and measured OUR, nitrite, nitrate, EPS, SMP, and VSS profiles.
+- Simulations were performed using the AQUASIM software package.
+
+**5. Practical Implications**
+- The results provide a deeper understanding of autotrophic processes in activated sludge, particularly for biological nitrogen removal (BNR) systems.
+- The model can be used to improve the design and operation of nitrification systems by explicitly accounting for maintenance energy and microbial product formation.
+
+
+
+
+------
+
+**Gemini 3.1 Pro:**
+
+- A new model was successfully developed to describe the growth, maintenance, and product (EPS and SMP) formation of NOB.
+- NOB spend a considerable amount of energy on maintenance (estimated at 26.7% of energy generated at maximum growth rate).
+- The apparent growth yield of NOB was estimated to be 0.044 mg COD biomass $mg^{-1}$ N, which is lower than the true yield due to maintenance energy consumption.
+- Model simulations and experimental data showed that EPS and SMP concentrations initially increase during rapid NOB growth but gradually decrease later.
+- SMP formed during the nitrite oxidation process are biodegradable and can be utilized by heterotrophs.
+
+
+
+------
+
+
+
+**Gemini 3.0 Pro:**
+
+- **Model Development:** A mathematical model describing NOB growth, nitrite inhibition, maintenance, death, and EPS/SMP formation was successfully developed and validated.
+- **Maintenance Energy:** NOB spend a considerable amount of energy on maintenance (estimated at 26.7% of energy generated at maximum growth rate).
+- **Yields:** The true growth yield ($Y_N$) was determined to be 0.06 mg COD biomass/mg N, while the apparent yield was 0.044 mg COD biomass/mg N.
+- **Product Dynamics:** EPS and SMP concentrations initially increase during the rapid growth phase and decrease/stabilize as nitrite is depleted. The SMP formed consists of Utilization-Associated Products (UAP) and Biomass-Associated Products (BAP), which are biodegradable.
+- **Validation:** The model accurately predicted OUR profiles, nitrogen species changes, and EPS/SMP trends in the batch tests.
+
+</TabItem>
+
+<TabItem value="related" label="Related" >
+
+**Q: What are the relevant studies?**
+
+
+
+------
+
+**Claude Sonnet 4.6:**
+
+
+- Laspidou et al. (2002a): **"A unified theory for extracellular polymeric substances, soluble microbial products, and active and inert biomass"** — Water Res. 36, 2711–2720. (Core theoretical framework for EPS/SMP unified theory adopted in this work)
+- Laspidou et al. (2002b): **"Non-steady state modeling of extracellular polymeric substances, soluble microbial products, and active and inert biomass"** — Water Res. 36, 1983–1992. (Non-steady-state EPS/SMP modeling framework)
+- Vadivelu et al. (2006): **"Stoichiometric and kinetic characterization of Nitrobacter in mixed culture by decoupling the growth and energy generation processes"** — Biotechnol. Bioeng. 94, 1176–1188. (Key reference for NOB stoichiometry, kinetics, and maintenance energy)
+- Jubany et al. (2005): **"Respirometric calibration and validation of a biological nitrite oxidation model including biomass growth and substrate inhibition"** — Water Res. 39, 4574–4584. (Nitrite oxidation model with substrate inhibition; source of initial kinetic parameters)
+- Moussa et al. (2005): **"Modelling nitrification, heterotrophic growth and predation in activated sludge"** — Water Res. 39, 5080–5098. (Source of initial NOB kinetic parameters including $\mu_N$, $m_N$, $b_N$)
+- Henze et al. (1987): **"Activated sludge model no. 1. Scientific and Technical Report No. 1"** — IAWPRC, London. (ASM1 framework reference)
+- Henze et al. (2000): **"Activated sludge models ASM1, ASM2, ASM2d, and ASM3. IWA Scientific and Technical Report No. 9"** — IWA Publishing, London. (ASM framework reference)
+- Gujer et al. (1999): **"Activated sludge model no. 3"** — Water Sci. Technol. 39, 183–193. (ASM3 framework; source of $b_H$ and $K_O$ parameters)
+- Gujer et al. (1995): **"The implementation of biokinetics and conservation principles in ASIM"** — Water Sci. Technol. 31, 257–266. (Matrix model structure methodology)
+- Koch et al. (2000): **"Mathematical modelling of autotrophic denitrification in a nitrifying biofilm of a rotating biological contactor"** — Water Sci. Technol. 41, 191–198. (Prior nitrite oxidation model)
+- Koch et al. (2001): **"Calibration and validation of an ASM3-based steady-state model for activated sludge systems – part I: prediction of nitrogen removal and sludge production"** — Water Res. 35, 2235–2245. (ASM3-based model calibration reference)
+- van Loosdrecht et al. (1999): **"Maintenance, endogeneous respiration, lysis, decay and predation"** — Water Sci. Technol. 39, 107–117. (Maintenance energy modeling framework)
+- Horn et al. (1997): **"Growth and decay in an auto-/heterotrophic biofilm"** — Water Res. 31, 2243–2252. (Maintenance coefficient modeling approach)
+- Aquino et al. (2004): **"Soluble microbial product formation in anaerobic chemostats in the presence of toxic compounds"** — Water Res. 38, 255–266. (SMP formation in anaerobic systems)
+- Aquino et al. (2008): **"Integrated model of the production of soluble microbial products (SMP) and extracellular polymeric substances (EPS) in anaerobic chemostats during transient conditions"** — Biochem. Eng. J. 38, 138–146. (Alternative BAP source mechanisms)
+- Ramesh et al. (2006): **"Soluble microbial products (SMP) and soluble extracellular polymeric substances (EPS) from wastewater sludge"** — Appl. Microbiol. Biotechnol. 73, 219–225. (Physicochemical characterization of SMP vs. soluble EPS)
+- Frolund et al. (1996): **"Extraction of extracellular polymers from activated sludge using a cation exchange resin"** — Water Res. 30, 1749–1758. (CER extraction method for EPS)
+- Petersen et al. (2003): **"A simplified method to assess structurally identifiable parameters in Monod-based activated sludge models"** — Water Res. 37, 2893–2904. (Parameter identifiability in ASM models)
+- Hellinga et al. (1998): **"The SHARON process: an innovative method for nitrogen removal from ammonium-rich waste water"** — Water Sci. Technol. 37, 135–142. (Temperature effects on nitritation/nitratation rates)
+- Picioreanu et al. (1997): **"Modelling the effect of oxygen concentration on nitrite accumulation in a biofilm airlift suspension reactor"** — Water Sci. Technol. 36, 147–156. (Oxygen affinity of NOB vs. AOB)
+- Guisasola et al. (2005): **"Respirometric estimation of the oxygen affinity constants for biological ammonium and nitrite oxidation"** — J. Chem. Technol. Biotechnol. 80, 388–396. (Oxygen affinity constants for nitrification)
+- Ni et al. (2008): **"An approach for modeling two-step denitrification in activated sludge systems"** — Chem. Eng. Sci. 63, 1449–1459. (Related modeling work by the same group)
+- Wett et al. (2003): **"The role of inorganic carbon limitation in biological removal of extremely ammonia concentrated wastewater"** — Water Res. 37, 1100–1110. (Inorganic carbon inhibition in nitrite oxidation models)
+- Xu et al. (1996): **"Experiences in wastewater characterization and model calibration for the activated sludge process"** — Water Sci. Technol. 33, 89–98. (Model calibration strategy)
+- McSwain et al. (2005): **"Composition and distribution of extracellular polymeric substances in aerobic flocs and granular sludge"** — Appl. Environ. Microbiol. 71, 1051–1057. (EPS composition and role in sludge)
+- Benjamin et al. (2006): **"Characterization of soluble microbial products (SMP) derived from glucose and phenol in dual substrate activated sludge bioreactors"** — Biotechnol. Bioeng. 93, 862–870. (SMP characterization in activated sludge)
+- de Silva et al. (2000a): **"Nonsteady-state modeling of multispecies activated-sludge processes"** — Water Environ. Res. 72, 554–565. (Multispecies activated sludge modeling)
+- de Silva et al. (2000b): **"Interpreting the response to loading changes in a mixed-culture completely stirred tank reactor"** — Water Environ. Res. 72, 566–573. (SMP in mixed-culture reactors)
+
+
+
+
+------
+
+**Gemini 3.1 Pro:**
+
+- Laspidou et al. (2002a): A unified theory for extracellular polymeric substances, soluble microbial products, and active and inert biomass.
+- Laspidou et al. (2002b): Non-steady state modeling of extracellular polymeric substances, soluble microbial products, and active and inert biomass.
+- Vadivelu et al. (2006): Stoichiometric and kinetic characterization of Nitrobacter in mixed culture by decoupling the growth and energy generation processes.
+- Jubany et al. (2005): Respirometric calibration and validation of a biological nitrite oxidation model including biomass growth and substrate inhibition.
+- Moussa et al. (2005): Modelling nitrification, heterotrophic growth and predation in activated sludge.
+- Aquino et al. (2008): Integrated model of the production of soluble microbial products (SMP) and extracellular polymeric substances (EPS) in anaerobic chemostats during transient conditions.
+- Ramesh et al. (2006): Soluble microbial products (SMP) and soluble extracellular polymeric substances (EPS) from wastewater sludge.
+
+
+
+------
+
+
+
+
+
+**Gemini 3.0 Pro:**
+
+- **Laspidou and Rittmann (2002a,b):** Proposed the unified theory for EPS and SMP, which forms the backbone of the model in this paper.
+- **Vadivelu et al. (2006):** Provided stoichiometric and kinetic characterization of *Nitrobacter*, used for method comparison.
+- **Moussa et al. (2005):** Relevant for NOB kinetics and modeling nitrification.
+- **Aquino and Stuckey (2008):** Discussed the mechanisms of SMP/EPS formation, specifically regarding cell lysis vs. hydrolysis.
+
+</TabItem >
+
+</Tabs>
+

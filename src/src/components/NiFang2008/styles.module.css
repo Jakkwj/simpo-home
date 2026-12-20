@@ -1,0 +1,35 @@
+.clock.clock {
+  border-top: 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.clock.clock output { min-width: 4rem; }
+.note, .footnote {
+  color: var(--muted);
+  line-height: 1.5;
+  font-size: .74rem;
+}
+.note.note { margin: auto 0 0; }
+.footnote {
+  padding: .5rem .9rem;
+  border-top: 1px solid var(--rule);
+  background: var(--wash);
+}
+
+@container (min-width: 735px) {
+  .plots[data-count='5'] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .plots[data-count='5'] > section { grid-column: span 2; }
+  .plots[data-count='5'] > section:nth-child(-n + 2) { grid-column: span 3; }
+}
+@container (min-width: 880px) {
+  .plots[data-count='8'] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .plots[data-count='8'] svg text { font-size: 14px; }
+  .plots[data-count='8'] th:first-child { white-space: nowrap; }
+  .plots[data-count='8'] th span { display: block; }
+}
+@container (max-width: 700px) {
+  .plots.plots[data-count='3'] { grid-template-columns: 1fr; }
+}
+@container (max-width: 485px) {
+  .plots.plots { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,203 @@
+---
+title: Electron competition and N₂O accumulation in denitrification
+sidebar_label: Electron competition and N₂O
+description: Reproduce 35 tests in Figures 1 and S2–S5 of Pan et al. (2013), compare NSE for 61 published simulations and check N₂O consumption against the reduction rates.
+---
+
+import CurveComparison, {Nse, ProjectTable, SummaryTable} from '@site/src/components/PanNi2013';
+import model from '@site/src/data/panNi2013Model.json';
+import styles from '@site/src/components/CurveMetrics/styles.module.css';
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment';
+
+<PreviewFragment />
+
+# Electron competition and N₂O accumulation in denitrification
+
+> Pan, Y., Ni, B.-J., & Yuan, Z. (2013). [Modeling Electron Competition among Nitrogen Oxides Reduction and N₂O Accumulation in Denitrification](https://doi.org/10.1021/es402348n). *Environmental Science & Technology, 47*, 11083–11091.
+
+Denitrifying bacteria oxidize methanol and transfer electrons to carriers. The four steps that reduce nitrate to nitrite, NO, N₂O and finally N₂ draw on the same pool of reduced carriers. Pan et al. (2013) describe competition for electrons through differences in each step’s affinity for those carriers. N₂O accumulates when NO reduction produces it faster than the final step converts it to N₂.
+
+:::info[SIMPO library · Pan et al. (2013)]
+
+- The [paper summary and BioModel](/resource/10.1021/es402348n) describe the electron competition model and the batch tests. This case uses <a href={model.url}>BioModel #{model.id} v{model.version}</a>. The library also retains the [earlier model #851 v3](https://dash.simpowater.com/dashboard/biomodels/public/name/10.1021-es402348n/id/851/did/848).
+- The [resources for Figures 1 and S2–S5](/resource/Catalog?doi=10.1021%2Fes402348n) include 35 reference DataSets and 35 public projects. Select a project name to see the curves or the model and DataSet numbers in the same row to inspect the inputs.
+
+:::
+
+**Can we reproduce all the authors’ curves by estimating one initial active biomass concentration per test and keeping all 17 parameters in Table 2 fixed?** Only in some tests. In 20 of the 35 tests, every curve reached an NSE of 0.90 or higher. Figure S3e provides a stricter check. Under the published rate laws, changing biomass alone cannot explain both the nitrate and N₂O decreases.
+
+| Figure | Result | Key evidence |
+| --- | --- | --- |
+| [1 · Methanol pulse](#fig1) | Both nitrogen curves match in 1d | Both curves in Figure 1d score above 0.999. With N₂O added in Figures 1e and 1g, nitrate drops too quickly. |
+| [S2 · Continuous feed](#figs2) | Partial match | In Figure S2f, nitrite tracks the published curve closely, but SIMPO underestimates net N₂O consumption by about a third. |
+| [S3 · Highest load](#figs3) | No simultaneous match in S3e | The nitrate decrease allows at most 1.366 mmol/L of net N₂O consumption. The published N₂O curve falls by 2.006 mmol/L. |
+| [S4 · Different combinations](#figs4) | The nitrate error changes sign | At 40 min, nitrate is 0.420 mmol/L too high in Figure S4d and 0.172 mmol/L too low in Figure S4e. |
+| [S5 · Lowest load](#figs5) | The model captures N₂O accumulation | In Figure S5d, N₂O rises from zero and ends about 36% below the published curve. |
+
+[Summary and analysis](#summary) · [Why the simulations differ](#reproduction-gaps) · [Public Dash projects and rerun instructions](#replay) · [Time series CSV](/files/pan-ni-2013/curves.csv) · [Initial values and curve metrics CSV](/files/pan-ni-2013/metrics.csv)
+
+## What do the plots compare? {#comparison}
+
+We compare SIMPO with **61 published simulation curves** using 2,187 readings, including 61 starting values. The authors used Figures 1 and S2 for calibration and Figures S3–S5 for validation. We used the published curves in every test to estimate initial active biomass. These comparisons assess curve reconstruction. They cannot establish how well the model predicts independent experiments.
+
+For Figure 1 on page 11087, we sampled the centers of the printed lines in the raster image. Where symbols obscure an intercept, we extrapolated from the first visible segment. For Figures S2–S5 on pages S6–S9 of the supplement, we extracted vertices and dot positions from the vector paths. Solid, dashed and dotted lines show nitrate, nitrite and N₂O, respectively. Concentrations are in mmol of each compound per liter.
+
+Each row of the heatmap represents one methanol supply regime and each column a combination of nitrogen oxides added at the start. **Each cell shows the lowest NSE among the curves in that test.** Select a cell to change tests. Move the pointer over a plot or drag the time slider to compare the nearest published reading with SIMPO at that same time. Reading times can differ between compounds.
+
+<CurveComparison initialPanel="1d" />
+
+Each plot shows the root mean square error (RMSE) over the full run, calculated from the differences between published readings and SIMPO concentrations at the same times. The Nash–Sutcliffe efficiency (NSE) for each curve comes from the public project report. Values closer to 1 indicate closer agreement. Both metrics include the starting point and exclude experimental markers and times without a published reading. Select **SIMPO** in a plot or an NSE link in the text to open the public result for that compound.
+
+## Figure 1 · Which curves agree after a methanol pulse? {#fig1}
+
+Methanol starts at 6.25 mmol/L with no further dosing. Start with Figure 1d in the [heatmap](#comparison). With only nitrate and nitrite added, an estimated initial active biomass concentration of **0.743 gVSS/L** gives NSE values of <Nse panel="1d" target="S_NO3"/> and <Nse panel="1d" target="S_NO2"/>, respectively.
+
+In Figure 1e, N₂O replaces nitrite. Nitrate starts at 2.436 mmol/L and N₂O at 1.752 mmol/L. Fitting the two curves together gives an initial biomass concentration of about **0.728 gVSS/L**.
+
+<CurveComparison panel="1e" />
+
+**By the time N₂O is almost depleted, SIMPO has consumed an extra 0.166 mmol/L of nitrate.** At 19.82 min, the published nitrate concentration is 2.026 mmol/L and SIMPO predicts 1.859 mmol/L. NSE reaches <Nse panel="1e" target="S_N2O"/> for N₂O but only <Nse panel="1e" target="S_NO3"/> for nitrate.
+
+Figure 1g starts with all three nitrogen oxides. NSE is <Nse panel="1g" target="S_N2O"/> for N₂O and <Nse panel="1g" target="S_NO3"/> for nitrate. At 19.91 min, the published nitrate concentration is 2.076 mmol/L and SIMPO predicts 1.962 mmol/L. As in Figure 1e, SIMPO consumes too much nitrate.
+
+## Figure S2 · Does a close nitrite fit also capture N₂O consumption? {#figs2}
+
+Methanol is now fed continuously at 1.1 mmol/(gVSS·h). Figure S2f starts with 2.341 mmol/L of nitrite and 2.070 mmol/L of N₂O. The two curves share an estimated initial active biomass concentration of **0.592 gVSS/L**.
+
+<CurveComparison panel="S2f" />
+
+At 60 min, the published nitrite concentration is 1.556 mmol/L and SIMPO predicts 1.540 mmol/L. Nitrite scores <Nse panel="S2f" target="S_NO2"/>. The last published N₂O reading is 1.960 mmol/L at 59.06 min, when SIMPO predicts 1.997 mmol/L.
+
+**N₂O falls by 0.111 mmol/L in the published simulation and only 0.073 mmol/L in SIMPO.** The difference of about 0.038 mmol/L amounts to 34% of the published decrease. Although small relative to the initial concentration, it brings the N₂O score down to <Nse panel="S2f" target="S_N2O"/>.
+
+## Figure S3 · Can adjusting biomass reconcile the nitrate and N₂O curves? {#figs3}
+
+<span id="s3e" />The methanol load rises to 6.3 mmol/(gVSS·h). Figures S3e and 1e both start with nitrate and N₂O. Fitting both curves in S3e gives an initial active biomass concentration of about **0.748 gVSS/L**.
+
+<CurveComparison panel="S3e" />
+
+NSE is <Nse panel="S3e" target="S_N2O"/> for N₂O and <Nse panel="S3e" target="S_NO3"/> for nitrate. At 30 min, the published simulation still has 1.993 mmol/L of nitrate. SIMPO has 1.603 mmol/L.
+
+### Checking the reduction rates directly from the published curves {#rate-bound}
+
+**Changing biomass alone cannot reconcile these curves.** We can check this using just four readings from the authors’ simulations. Allowing an extra 1.05 min for nitrate consumption gives the model a more generous upper bound.
+
+| Compound | Initial (mmol/L) | Time chosen (min) | Published value (mmol/L) | Net decrease (mmol/L) |
+| --- | ---: | ---: | ---: | ---: |
+| NO₃⁻ | 2.25290 | 22.07 | 2.06104 | 0.19186 |
+| N₂O | 2.04485 | 21.02 | 0.03905 | 2.00580 |
+
+Nitrate stays above 2 mmol/L throughout the interval. With the rate laws and parameters in Tables 1 and 2, the N₂O reduction rate R6 can be at most 7.12 times the nitrate reduction rate R3. With no additional nitrate source or N₂O loss, the largest possible net N₂O decrease is **7.12 × 0.19186 ≈ 1.366 mmol/L**. The published curve falls by **2.006 mmol/L**.
+
+<details>
+<summary>Why is the factor 7.12 independent of initial active biomass?</summary>
+
+R3 and R6 share the same biomass and reduced carriers. The biomass term cancels when we divide the rates. The N₂O substrate saturation factor is at most 1 and the nitrate factor is at least `2 / (2 + 0.00179)`. With a common conversion for the carriers, the ratio of the carrier saturation factors is at most `0.00458 / 0.00323`. Combining these factors gives
+
+`R6 / R3 ≤ (20 / 3.99) × (0.00458 / 0.00323) × (1 + 0.00179 / 2) ≈ 7.114`.
+
+When R3 is zero, so is R6. NO reduction also produces N₂O, reducing its net depletion.
+
+The bound allows for dilution by a nitrogen-free feed. Write A and C for nitrate and N₂O concentrations and D for the dilution rate. With `Z = C − 7.12 A`, we have `Z′ = 0.5 R5 − R6 + 7.12 R3 − D Z ≥ −D Z`. Since Z starts negative and D is nonnegative, Z stays at or above its initial value. The fall in C therefore cannot exceed 7.12 times the fall in A.
+
+Even shifting each reading by 0.03 mmol/L in the direction that favors agreement raises the bound only to 1.793 mmol/L. The published curve still requires at least 1.946 mmol/L. This sensitivity check cannot identify which parameter or boundary condition may differ from the authors’ implementation.
+
+</details>
+
+## Figure S4 · Why does the nitrate error change sign at the same load? {#figs4}
+
+The methanol load is 3.9 mmol/(gVSS·h). Figure S4d starts with nitrate and nitrite, and Figure S4e with nitrate and N₂O. The estimated initial active biomass concentrations are similar at **0.682 and 0.694 gVSS/L**, respectively.
+
+<CurveComparison panel="S4d" />
+
+At 40 min in Figure S4d, SIMPO still has 1.911 mmol/L of nitrate, 0.420 mmol/L above the published curve. Nitrite is 0.177 mmol/L below it. Nitrate reduction produces nitrite, so slower nitrate consumption in the first step also affects the nitrite curve.
+
+| Test | Added with nitrate | Published nitrate (mmol/L) | SIMPO (mmol/L) | Nitrate NSE |
+| --- | --- | ---: | ---: | ---: |
+| Figure S4d | Nitrite | 1.491 | 1.911 | <Nse panel="S4d" target="S_NO3"/> |
+| Figure S4e | N₂O | 1.784 | 1.612 | <Nse panel="S4e" target="S_NO3"/> |
+
+**In Figure S4e, SIMPO consumes nitrate too quickly.** The specific methanol load is the same in both tests, but the compounds competing for electrons and their starting concentrations differ. The two endpoints alone cannot establish a common error in biomass or identify which affinity constant to adjust.
+
+## Figure S5 · How much N₂O accumulates under limited carbon? {#figs5}
+
+<span id="s5" />The methanol load falls to 0.7 mmol/(gVSS·h). Figure S5d starts with nitrate and nitrite only. N₂O accumulates from zero. The estimated initial active biomass concentration is about **0.741 gVSS/L**.
+
+<CurveComparison panel="S5d" />
+
+The model captures the rise in N₂O. At the last published N₂O reading, **49.93 min**, SIMPO predicts **0.0854 mmol/L**, about 36% below the published **0.1335 mmol/L**. NSE is <Nse panel="S5d" target="S_NO2"/> for nitrite and <Nse panel="S5d" target="S_N2O"/> for N₂O.
+
+Figures S5f and S5g both start with nitrite and N₂O. Figure S5g also starts with nitrate. Both N₂O curves have negative NSE values.
+
+| Test | N₂O NSE | Last reading (min) | Published (mmol/L) | SIMPO (mmol/L) |
+| --- | ---: | ---: | ---: | ---: |
+| Figure S5f | <Nse panel="S5f" target="S_N2O" /> | 49.15 | 1.976 | 2.050 |
+| Figure S5g | <Nse panel="S5g" target="S_N2O" /> | 48.69 | 1.068 | 1.043 |
+
+**Why does Figure S5g score lower despite the closer endpoint?** The published N₂O concentration rises from about 1.058 to 1.068 mmol/L while SIMPO predicts a slight decrease. The published change of about 0.010 mmol/L is comparable to the uncertainty in reading the plot. With so little variation in the reference values, the denominator in NSE is small and even modest absolute errors can drive the score far below zero.
+
+## How to run these cases in SIMPO {#replay}
+
+You can view the public Dash results below without signing in. Each panel has one project and one reference DataSet. Each project link opens the compound with the lowest NSE in that test. The [library project list](/resource/Catalog?doi=10.1021%2Fes402348n) shows the model and DataSet versions.
+
+<ProjectTable />
+
+**The “Measured” legend in Dash refers to readings from the authors’ simulation curves.** Each DataSet stores these readings in `Measured`. The predicted values come from `Batch.Predicted` in SIMPO. Select another target under `Batch` to inspect other curves in the same tank.
+
+1. Sign in to Dash, open a project above and [clone it to your personal library](../Tutorials/Project/Create.mdx). Choose a name available across your projects, BioModels and DataSets.
+2. In the copy, check the initial values of `X_H`, `X_ref`, both carrier states and methanol in `Variable.Value`. Keep each curve’s original reading times. Leave reference values blank at additional output times and in gaps in the published lines.
+3. Run **dynamic simulation (SIM)** with Forward Euler, **0.01%** relative step tolerance and **100%** output resolution. Use linear interpolation for the constant inputs. Skip steady-state initialization and leave concentrations unconstrained.
+4. Check concentrations at the original reading times against the [time series CSV](/files/pan-ni-2013/curves.csv) and compare [initial values and curve metrics](/files/pan-ni-2013/metrics.csv). If you change initial biomass, update the reference VSS concentration, initial carrier concentrations and methanol feed conversion too.
+
+### Parameters and assumptions {#parameters}
+
+All 35 projects use <a href={model.url}>public BioModel #{model.id} v{model.version}</a>. All compounds in a test share one initial active biomass concentration. The table distinguishes published conditions from the assumptions we made to rerun the model.
+
+| Item | Reproduction settings |
+| --- | --- |
+| Reactions and parameters | We retained R1–R6 in Table 1 and all 17 parameter values in Table 2. R2 produces 1/5 mmol of biomass C₅H₇O₂N per mmol of methanol, equivalent to `113/5000` gVSS/mmol. The product `S_N2` has no effect on the reaction rates. |
+| Reactor | Following the [earlier experiments](https://doi.org/10.1016/j.watres.2013.02.054) and Section 3.1, we used one completely mixed 300 mL tank. We assumed constant volume, no aeration or hydraulic exchange, and 22.5 °C. The rate laws have no temperature correction. |
+| Initial nitrogen oxides | Each published curve supplies its starting value. We set NO and any unplotted oxides that were not dosed to zero initially. Reactions determine their subsequent concentrations. |
+| Initial active biomass | We estimated one initial `X_H` per test within 0.2–1.2 gVSS/L using SciPy bounded least squares and LSODA. Each curve’s mean squared deviation had equal weight. Estimates ranged from 0.567 to 0.934 gVSS/L. We entered these values directly in SIMPO and ran SIM without a further Estimation step. |
+| Electron carriers | We used initial active biomass as the reference VSS concentration `X_ref` to convert carrier content and affinity constants from mmol/gVSS to mmol/L. The total is `0.01 × X_ref`. We assigned half to each redox state initially. |
+| Methanol | Figure 1 starts at 6.25 mmol/L with no further dosing. Figures S2–S5 assume zero initial methanol and a continuous source of `q_MeOH × X_ref` in mmol/(L·h), neglecting dilution. |
+
+## Summary and analysis {#summary}
+
+**All 15 tests with one published curve reached an NSE of at least 0.90.** Among the 20 tests with two or three curves, only five reached 0.90 on every curve. A single initial biomass concentration must account for all curves in a test, making these comparisons a stricter check on how the reduction steps share electrons.
+
+| Methanol supply | Role in paper | Minimum ≥ 0.90 | 0 ≤ Minimum &lt; 0.90 | Minimum &lt; 0 |
+| --- | --- | ---: | ---: | ---: |
+| Figure 1 · 6.25 mmol/L pulse | Calibration | 5 | 2 | 0 |
+| Figure S2 · continuous, 1.1 | Calibration | 4 | 3 | 0 |
+| Figure S3 · continuous, 6.3 | Validation | 5 | 1 | 1 |
+| Figure S4 · continuous, 3.9 | Validation | 3 | 4 | 0 |
+| Figure S5 · continuous, 0.7 | Validation | 3 | 2 | 2 |
+
+Continuous methanol loads are in mmol/(gVSS·h). The table and [heatmap](#comparison) group tests by their lowest individual NSE. We use 0 and 0.90 for the color bands. The paper sets no pass threshold.
+
+**Individual NSE** refers to one curve. For published readings y, their mean ȳ and SIMPO predictions ŷ at the same times, `NSE = 1 − Σ(ŷ − y)² / Σ(y − ȳ)²`. SIMPO calculates **weighted NSE** using the weights assigned to each target in a project. Of the 35 projects, 24 reached a weighted NSE of at least 0.90. Four of these projects (S3g, S4e, S4g and S5e) each had one curve below 0.90.
+
+To compare curves with different amplitudes, we divide the full-run RMSE by the range of the published readings (maximum minus minimum). The table initially shows the curve with **the largest ratio in each figure**. Select a figure to see the curve with the largest ratio in each of its seven tests. RMSE and NSE use the same reading times.
+
+<SummaryTable />
+
+### Why the simulations differ {#reproduction-gaps}
+
+The table compares **SIMPO with the authors’ simulation curves** at the same times. High and low refer to SIMPO relative to the published value. Select a figure number to revisit the analysis or an individual NSE to open the public result.
+
+<div className={styles.gaps}>
+
+| Figure and target | Individual NSE | Difference | Explanation and evidence |
+| --- | ---: | --- | --- |
+| [Figure 1e](#fig1)<br/>Nitrate | <Nse panel="1e" target="S_NO3"/> | 0.166 mmol/L low at 19.82 min. | By the time N₂O is almost depleted, nitrate has fallen by about 0.411 mmol/L in the published curve and 0.577 mmol/L in SIMPO. The two steps share electron carriers. The N₂O endpoint alone hides this difference. |
+| [Figure S2f](#figs2)<br/>N₂O | <Nse panel="S2f" target="S_N2O"/> | 0.038 mmol/L high at 59.06 min. | The published curve falls by only 0.111 mmol/L. SIMPO misses about a third of net consumption despite the close nitrite fit. |
+| [Figure S3e](#figs3)<br/>Nitrate | <Nse panel="S3e" target="S_NO3"/> | 0.389 mmol/L low at 30 min. | The [bound on reduction rates](#rate-bound) limits net N₂O consumption to 1.366 mmol/L for the published nitrate decrease. The model must consume more nitrate to reach the published N₂O decrease of 2.006 mmol/L. |
+| [Figure S4d](#figs4)<br/>Nitrate | <Nse panel="S4d" target="S_NO3"/> | 0.420 mmol/L high at 40 min. | Nitrate falls by only 0.491 mmol/L in SIMPO and 0.911 mmol/L in the published curve. The error reverses in S4e at the same load. Dosing and initial carrier states need checking separately for each test. |
+| [Figure S5d](#figs5)<br/>N₂O | <Nse panel="S5d" target="S_N2O"/> | 0.048 mmol/L low at 49.93 min. | N₂O accumulates from zero as production exceeds consumption. This curve alone cannot distinguish slow production from rapid consumption. |
+| [Figure S5f](#figs5)<br/>N₂O | <Nse panel="S5f" target="S_N2O"/> | 0.074 mmol/L high at 49.15 min. | The published curve falls by about 0.094 mmol/L. SIMPO predicts a decrease of only 0.020 mmol/L, missing most of the decline. |
+| [Figure S5g](#figs5)<br/>N₂O | <Nse panel="S5g" target="S_N2O"/> | 0.025 mmol/L low at 48.69 min. | The published curve rises slightly while SIMPO predicts a small decrease. The published range of 0.00975 mmol/L is smaller than the full-run RMSE, making NSE very sensitive to reading errors. |
+
+</div>
+
+**[Figure S3e](#figs3) is the most informative test to check first.** Figure S5g has the lowest NSE, but its published curve is nearly flat. In Figure S3e, the decreases in both compounds violate the rate bound even after allowing for uncertainty in reading the curves. Resolving the discrepancy would require the authors’ AQUASIM files, actual VSS and dosing records for each test, and the conversions for carrier units and N₂O output.

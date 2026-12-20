@@ -1,0 +1,224 @@
+---
+title: Growth, maintenance and product formation in nitrite-oxidizing bacteria
+sidebar_label: Nitrite-oxidizing bacteria
+description: Reproduce the simulation curves in Figures 3–5 of Ni et al. (2008), test substrate inhibition of maintenance and check the oxygen balance against the published curves.
+---
+
+import projectLinks from '@site/src/data/niFang2008ProjectLinks.json';
+import dataSetLinks from '@site/src/data/niFang2008DataSetLinks.json';
+import CurveComparison, {Nse} from '@site/src/components/NiFang2008';
+import styles from '@site/src/components/CurveMetrics/styles.module.css';
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment';
+
+<PreviewFragment />
+
+# Growth, maintenance and product formation in nitrite-oxidizing bacteria
+
+> Ni, B.-J., Fang, F., Xie, W.-M., & Yu, H.-Q. (2008). [Growth, maintenance and product formation of autotrophs in activated sludge: Taking the nitrite-oxidizing bacteria as an example](https://doi.org/10.1016/j.watres.2008.06.024). *Water Research, 42*, 4261–4270.
+
+Nitrite-oxidizing bacteria (NOB) convert nitrite to nitrate. They use some of the energy released to grow and some to maintain cell functions. High nitrite concentrations inhibit growth. **Does the same inhibition apply to maintenance?** The answer changes how long a batch takes to consume its nitrite.
+
+:::info[SIMPO library · Ni et al. (2008)]
+
+[Paper and BioModels](/resource/10.1016/j.watres.2008.06.024) · [Models, DataSets and results](/resource/Catalog?doi=10.1016%2Fj.watres.2008.06.024)
+
+The two releases used here, [H #2280 v1](https://dash.simpowater.com/dashboard/biomodels/public/name/NiFang2008_NOB_H/id/2280/did/2278) · [M #2281 v1](https://dash.simpowater.com/dashboard/biomodels/public/name/NiFang2008_NOB_M/id/2281/did/2279), retain the paper’s oxygen coefficient of 1.14. [Earlier model #792 v2](https://dash.simpowater.com/dashboard/biomodels/public/name/10.1016-j.watres.2008.06.024/id/792/did/665) uses 16/14 for the balance calculation and is excluded from these runs.
+
+:::
+
+We ran five batches with the published parameters and two alternative maintenance rates. **We could reproduce Figures 3–5 only in part.** Removing substrate inhibition from maintenance brought nitrogen conversion in Figure 3 and oxygen uptake in Figures 3 and 4 closer to the published curves. In Figure 5, the printed equation matched both processes more closely. Neither version could account for the cumulative oxygen uptake in that figure.
+
+| Figure | What we could reproduce | Key evidence |
+| --- | --- | --- |
+| [3 · Calibration batch](#fig3) | A close approximation after changing the maintenance term | Nitrite fell by half in about 3.71 h on the published curve, 4.62 h with the printed equation and 3.66 h with the modified equation. |
+| [4 · Three validation batches](#fig4) | The largest improvement came at the highest dose | At 410 mg N/L, the predicted oxygen uptake rate peaked 2.81 h late with the printed equation and 0.09 h late with the modified equation. |
+| [5 · Separate batch test](#fig5) | The curves could not all be reproduced together | Cumulative oxygen uptake was about 198.47 mg O₂/L on the published curve. The model allows at most 180.84 mg O₂/L. |
+
+[Comparison across batches](#summary) · [Remaining discrepancies](#reproduction-gaps) · [Public Dash projects and replay instructions](#replay)
+
+## How to read the plots {#comparison}
+
+The text before Eq. (3) on page 4263 describes a Monod term for maintenance. Both Table 2 and Eq. (3) include substrate inhibition in the denominator. We tested both possibilities in SIMPO, keeping substrate inhibition in the growth rate throughout. In the table, S denotes nitrite nitrogen concentration.
+
+| Version | Substrate factor for growth | Substrate factor for maintenance |
+| --- | --- | --- |
+| **H · Published equation** | S / (Kₛ + S + S²/Kᵢ) | S / (Kₛ + S + S²/Kᵢ) |
+| **M · Monod maintenance** | S / (Kₛ + S + S²/Kᵢ) | S / (Kₛ + S) |
+
+Both versions use the same dissolved oxygen factor, stoichiometry, kinetic parameters and initial conditions within each batch. **M is a hypothesis we tested.** We did not have access to the authors’ AQUASIM project.
+
+The reference curves are the **AQUASIM simulations** on pages 4268–4269. Sampling the PDF vector paths every 0.01 h yielded 9,443 readings across 16 curves. We left gaps in dashed lines and ambiguous intersections blank. Root mean square error (RMSE) uses only times with both values and has the same units as the vertical axis. Dense sampling cannot improve the precision of the original plots.
+
+Move the time cursor to compare all three values at one instant. We used experimental markers only to estimate two missing initial conditions. We excluded them from the errors shown here and kept the authors’ simulation curves out of the fitting process.
+
+Each **NSE** is the Nash–Sutcliffe efficiency for that target in the public SIMPO report. Values closer to 1 indicate a better match. A negative value means the mean of the published curve would give a smaller squared error. Toggle H or M to inspect each version. Select the version below a plot to open its result in Dash.
+
+## Figure 3 · Could more initial biomass speed up nitrite removal enough? {#fig3}
+
+The authors calibrated the model on Set 3. Table 4 gives a dose of 300 mg N/L and initial volatile suspended solids (VSS) of 252 mg/L. The dashed line on the right axis of Figure 3A starts at about **100 mg COD/L** of active NOB. VSS includes other solids and uses a different mass basis, so 252 cannot be used directly as the active NOB concentration.
+
+<CurveComparison figure="3" />
+
+Move the cursor to **3.71 h**. Nitrite nitrogen in Figure 3B has fallen to about 150 mg N/L. H still predicts 184.05 mg N/L and M predicts 147.67 mg N/L. Over 8 h, the nitrite RMSE was 32.60 mg N/L for H and 2.12 mg N/L for M. The oxygen uptake rate (OUR) in Figure 3A peaked at 6.64 h in H, 5.13 h in M and about 5.09 h on the published curve.
+
+**Increasing initial biomass alone cannot reconcile Figures 3A and 3B.** Give H the most favorable conditions by holding active NOB at the top of the Figure 3A axis, 112 mg COD/L, and setting the oxygen factor to its maximum of 1. Even then, consuming half the nitrite takes at least 4.14 h, about 26 minutes longer than the published curve shows.
+
+<details>
+<summary>How does Eq. (8) give a lower bound of 4.14 h?</summary>
+
+In H, growth and maintenance share the same substrate and oxygen factors. The upper bound on nitrite uptake is `112 × (0.031 / 0.06 + 0.19) × S / (21.33 + S + S² / 207.37)`. Integrating its reciprocal over S from 150 to 300 gives the minimum time.
+
+`[150 + 21.33 × ln(2) + (300² − 150²) / (2 × 207.37)] / [112 × (0.031 / 0.06 + 0.19)] ≈ 4.14 h`.
+
+Section 5.1 also reports that maintenance accounted for 37.3% of nitrite consumption. In H, the common factors cancel, fixing this share at `0.19 / (0.031 / 0.06 + 0.19)`, or **26.9%**. Integrating maintenance over the Figure 3 batch in M gives **37.1%**. This supports investigating M, although the authors’ implementation remains uncertain.
+
+</details>
+
+For soluble microbial products (SMP) in Figure 3C, the first measurement is about 4.50 mg COD/L and the authors’ simulation starts at about 5.00 mg COD/L. Both versions start at 5.00. Their respective RMSEs of 0.145 and 0.135 mg COD/L give little basis for choosing between the two maintenance rates.
+
+## Figure 4 · How much does the nitrite dose matter? {#fig4}
+
+Figures 4A, 4B and 4C correspond to Sets 1, 2 and 4 in Table 4. We scaled initial biomass and extracellular polymeric substances (EPS) by each batch’s VSS relative to Figure 3. We made no further adjustments to parameters or initial conditions using the Figure 4 curves.
+
+<CurveComparison figure="4" />
+
+| Panel | Dose (mg N/L) | Published peak time (h) | H peak time (h) | M peak time (h) | OUR RMSE, H / M (mg O₂/(L·h)) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 4A | 99 | 0.53 | 0.88 | 0.42 | 5.10 / 4.94 |
+| 4B | 204 | 2.79 | 3.64 | 2.80 | 8.32 / 3.73 |
+| 4C | 410 | 8.06 | 10.87 | 8.15 | 22.35 / 2.81 |
+
+**Figure 4C separates the two versions most clearly.** Immediately after dosing, the substrate factor for maintenance is about 0.33 in H and 0.95 in M. H consumes nitrite more slowly at high concentrations. By hour 12, the published OUR has dropped to about 0.09 mg O₂/(L·h). H still predicts 32.80 and M predicts 0.12. At the lowest dose in Figure 4A, the full-period errors are similar.
+
+## Figure 5 · Can the model account for both nitrogen conversion and oxygen uptake? {#fig5}
+
+Section 5.3 describes a separate batch. Its simulation curves start at about 167 mg N/L of nitrite, 105 mg COD/L of EPS and nearly zero SMP. We used 28 experimental OUR markers from Figure 5B and gave the two versions equal weight to estimate a shared initial active NOB concentration of **89.32 mg COD/L**.
+
+<CurveComparison figure="5" />
+
+In this batch, **H matched the nitrogen and OUR curves more closely**. The nitrite RMSE was 5.07 mg N/L for H and 13.25 mg N/L for M. M nearly matched the peak OUR but reached it about half an hour early. Over 6 h, the OUR RMSE was 5.37 mg O₂/(L·h) for H and 8.10 for M.
+
+In Figure 5C, total SMP comprises utilization-associated products (UAP) and biomass-associated products (BAP). NOB growth produces UAP directly, and EPS hydrolysis releases BAP. Both versions overpredicted final SMP. The published curve ends at 5.24 mg COD/L, compared with 6.17 for H and 6.02 for M.
+
+Figure 5D reports VSS as a mass of solids. The model expresses particulate components as COD. Without a conversion factor, we compare only the change relative to each initial value. By 6 h, VSS had risen by about 4.23% on the published curve. Total particulate COD rose by 4.11% in H and 3.66% in M. We exclude this comparison from the error summary.
+
+### Checking oxygen uptake directly from the published curves {#oxygen-balance}
+
+Assume the batch received no further feed after the pulse and Eq. (7) accounts for all oxygen uptake. We can then check the oxygen balance using only **changes in the authors’ simulation curves**. Initial active biomass drops out of the calculation.
+
+| Quantity | Published curves, 0–6 h |
+| --- | ---: |
+| Figure 5A · Decrease in nitrite nitrogen, D | 166.56 mg N/L |
+| Figure 5B · Net increase in EPS | 3.80 mg COD/L |
+| Figure 5C · Net increase in total SMP | 5.24 mg COD/L |
+| Figure 5B · Area under the OUR curve | **198.47 mg O₂/L** |
+
+Table 1 allows up to 1.14 mg of oxygen uptake per mg of nitrite nitrogen consumed. Organic matter retained in EPS, SMP and new biomass reduces oxygen demand. Even if we allow zero biomass production, the upper bound for both versions is **1.14 × 166.56 − 3.80 − 5.24 ≈ 180.84 mg O₂/L**. The area under the published OUR curve exceeds this limit.
+
+<details>
+<summary>How do the published equations give 173.56 mg O₂/L?</summary>
+
+In H, the fraction of nitrite consumed for growth is `f = 0.031 / (0.031 + 0.19 × 0.06) ≈ 0.73113`. The two product coefficients in Table 6 sum to `k = 0.016 + 0.069 = 0.085`. Adding the EPS and SMP balances in Eqs. (4)–(8) cancels the internal transfer from EPS to BAP.
+
+1. NOB take up `1.14 − f × [k + 0.06 × (1 − k)] ≈ 1.03771` mg O₂ per mg of nitrite nitrogen consumed.
+2. Heterotrophs consume `k × f × D − ΔEPS − ΔSMP ≈ 1.31` mg COD/L of SMP. A heterotrophic yield of 0.45 leaves 55% for oxidation.
+3. Using the unrounded readings, total oxygen uptake comes to **173.56 mg O₂/L**, or **24.91 mg O₂/L** less than the integral of Figure 5B.
+
+Integrating the SIMPO outputs directly gives 173.35 mg O₂/L for H and 174.79 for M. These values reflect each run’s own concentration trajectories, which differ slightly from the published curves used to calculate 173.56.
+
+</details>
+
+## How to run these cases in SIMPO {#replay}
+
+You can view these public Dash simulations without signing in. Each pair shares one reference DataSet and the same initial conditions. H implements Table 2. M changes only the maintenance term to Monod kinetics. The [project list in the library](/resource/Catalog?doi=10.1016%2Fj.watres.2008.06.024) identifies the model and DataSet versions for each run.
+
+| Figure | H · Printed equation | M · Monod maintenance | Reference DataSet |
+| --- | --- | --- | --- |
+| 3 | <a href={projectLinks['3_H']}>NO₂–N · #5065</a> | <a href={projectLinks['3_M']}>NO₂–N · #5066</a> | <a href={dataSetLinks['3']}>Reference curves · #4580</a> |
+| 4A | <a href={projectLinks['4A_H']}>OUR · #5067</a> | <a href={projectLinks['4A_M']}>OUR · #5068</a> | <a href={dataSetLinks['4A']}>Reference curves · #4581</a> |
+| 4B | <a href={projectLinks['4B_H']}>OUR · #5069</a> | <a href={projectLinks['4B_M']}>OUR · #5070</a> | <a href={dataSetLinks['4B']}>Reference curves · #4582</a> |
+| 4C | <a href={projectLinks['4C_H']}>OUR · #5071</a> | <a href={projectLinks['4C_M']}>OUR · #5072</a> | <a href={dataSetLinks['4C']}>Reference curves · #4583</a> |
+| 5 | <a href={projectLinks['5_H']}>OUR · #5073</a> | <a href={projectLinks['5_M']}>OUR · #5074</a> | <a href={dataSetLinks['5']}>Reference curves · #4584</a> |
+
+**For the comparison targets, “Measured” in Dash refers to the published simulation curves.** The DataSet stores the digitized values in `Measured`. Predicted values come from `Batch.Predicted`. Select another target under `Batch` to see the other curves. The `S_O` column prescribes dissolved oxygen. Columns with a single value at time zero supply initial conditions.
+
+1. Sign in to Dash, open a project above and [clone it to your personal library](../Tutorials/Project/Create.mdx). Choose a name available in the project, model and DataSet lists. The copy includes the model, DataSet, solver settings and saved results.
+2. Check `Variable.Value` against the [initial conditions](#parameters). Keep one constant-volume tank without flows at 22 °C. Retain the `S_O` concentration constraint with Previous interpolation. Leave steady initialization and time averaging off.
+3. Run [dynamic simulation (SIM)](../Tutorials/Project/Calculation/Simulation.mdx) with Forward Euler, **0.01%** relative step tolerance and **100%** output resolution. Keep the saved biomass estimates.
+4. Select a target under `Batch` in Dash and compare it with the corresponding plot on this page. For example, select `S_NO2` and move the time cursor in [Figure 3](#fig3) to 3.71 h. The published nitrite concentration is about 150.00 mg N/L. H gives 184.05 and M gives 147.67 mg N/L. For Figure 5D, Dash reports total particulate COD as `X_sum`. This page shows the percentage change from the initial value.
+
+### Parameters and assumptions {#parameters}
+
+The batch tests in Section 3.2 used 1 L reactors at 22 ± 1 °C, pH around 7.3 and saturated dissolved oxygen. We started just after the pulse and assumed complete mixing, constant volume and no inflow or outflow. We fixed dissolved oxygen at 8.7437 mg O₂/L, the freshwater saturation value at 22 °C and 1 atm. The authors used the 2 L sequencing batch reactor in Section 3.1 to enrich the sludge.
+
+| Batch | NO₂–N (mg N/L) | VSS (mg/L) | Active NOB (mg COD/L) | Active heterotrophs (mg COD/L) | EPS (mg COD/L) | UAP / BAP (mg COD/L) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Figure 3 | 300 | 252 | 100.00 | 45.36 | 3.767 | 1 / 4 |
+| Figure 4A | 99 | 247 | 98.02 | 44.46 | 3.692 | 1 / 4 |
+| Figure 4B | 204 | 251 | 99.60 | 45.18 | 3.752 | 1 / 4 |
+| Figure 4C | 410 | 248 | 98.41 | 44.64 | 3.707 | 1 / 4 |
+| Figure 5 | 167 | 260 | 89.32 | 46.80 | 105 | 0 / 0 |
+
+- **Published inputs.** We took NO₂–N and VSS from Table 4 for Figures 3 and 4 and read them from the curves for Figure 5. We set initial nitrate to zero in every batch. We used the parameters in Table 5, labeled 20 °C, replacing six values with the calibrated estimates in Table 6. We applied no further temperature correction.
+- **Solids.** Section 4.3 explains how the authors determined active biomass but omits the batch-specific values. We provisionally set initial active heterotrophs to 18% of the numerical VSS value and assigned the remainder after deducting both active populations and EPS to inert solids. This assumption allocates the initial solids. Inert solids do not affect the rates.
+- **EPS in Figure 3.** Section 5.3 reports that BAP account for about 80%–85% of SMP. We split the initial 5 mg COD/L into 1 part UAP and 4 parts BAP. Holding all other inputs fixed, we used SCE-UA with M and the 25 measured SMP points in Figure 3C to estimate initial EPS over 0.01–105 mg COD/L. Both versions use the resulting 3.7668 mg COD/L.
+- **Biomass in Figure 5.** We estimated initial active NOB by bounded least squares over 50–108.2 mg COD/L. Separate fits gave 94.99 mg COD/L for H and 84.56 for M. The joint estimate depends on the model choices and assumed heterotroph concentration.
+- **Numerical checks.** We used forward Euler with a tolerance of 0.0001 and saved output every 0.01 h. Across ten runs, SIMPO and the independent DOP853 solver agreed to within 0.005 in each variable’s own units. The model tracks nitrogen in nitrite and nitrate only. Their sum remained constant.
+- **Oxygen uptake.** The formula component `S_OUR` adds the oxygen demand for NOB growth, NOB maintenance and heterotrophic growth on SMP in Eq. (7). The DO balance includes the compensation needed to maintain a fixed concentration. The instantaneous rate `S_OUR` has no independent inventory.
+
+<details>
+<summary>Why does Dash flag the stoichiometric matrix?</summary>
+
+Both versions retain 1.14 from the printed table. In the theoretical oxygen demand (ThOD) balance, oxidizing nitrite to nitrate requires 16/14 mg O₂ per mg N. The difference of 0.002857 leaves a small residual in both growth and maintenance. Over the 166.56 mg N/L consumed in Figure 5, rounding accounts for about 0.48 mg O₂/L of the 24.91 mg O₂/L discrepancy.
+
+</details>
+
+## Summary and analysis {#summary}
+
+**[Figure 4C](#fig4) shows the clearest difference between the maintenance rates.** At 410 mg N/L, the oxygen uptake rate (OUR) peaked 2.81 h late in H and just 0.09 h late in M. In [Figure 5](#fig5), H reproduced nitrite and OUR more closely. Neither version reproduced nitrogen conversion, oxygen uptake and the split between products together.
+
+To compare curves in different units, we divided each full-curve RMSE by the range of the published simulation (maximum minus minimum). Each calculation uses the times with a reference reading, including the initial response. The table shows the **largest ratio in each project**. We excluded Figure 5D because the COD to VSS conversion is unknown.
+
+**Weighted NSE** comes from the Dash reports. Only the fixed dissolved oxygen boundary carries weight. All reference curves have zero weight, so the weighted score is 1.00000 for all ten runs and cannot distinguish the two versions. **Target NSE** measures agreement for the selected curve. Select the score to open that result in Dash.
+
+| Case | Weighted NSE | Variable | Full-curve RMSE | RMSE / range | Target NSE |
+| --- | ---: | --- | ---: | ---: | ---: |
+| [Figure 3 · H](#fig3) | 1.00000 | OUR | 15.28 mg O₂/(L·h) | 29.10% | <Nse project="3_H" target="S_OUR"/> |
+| [Figure 3 · M](#fig3) | 1.00000 | OUR | 3.54 mg O₂/(L·h) | 6.73% | <Nse project="3_M" target="S_OUR"/> |
+| [Figure 4A · H](#fig4) | 1.00000 | OUR | 5.10 mg O₂/(L·h) | 10.33% | <Nse project="4A_H" target="S_OUR"/> |
+| [Figure 4A · M](#fig4) | 1.00000 | OUR | 4.94 mg O₂/(L·h) | 10.01% | <Nse project="4A_M" target="S_OUR"/> |
+| [Figure 4B · H](#fig4) | 1.00000 | OUR | 8.32 mg O₂/(L·h) | 16.29% | <Nse project="4B_H" target="S_OUR"/> |
+| [Figure 4B · M](#fig4) | 1.00000 | OUR | 3.73 mg O₂/(L·h) | 7.31% | <Nse project="4B_M" target="S_OUR"/> |
+| [Figure 4C · H](#fig4) | 1.00000 | OUR | 22.35 mg O₂/(L·h) | 41.35% | <Nse project="4C_H" target="S_OUR"/> |
+| [Figure 4C · M](#fig4) | 1.00000 | OUR | 2.81 mg O₂/(L·h) | 5.20% | <Nse project="4C_M" target="S_OUR"/> |
+| [Figure 5 · H](#fig5) | 1.00000 | UAP | 0.435 mg COD/L | 41.43% | <Nse project="5_H" target="S_UAP"/> |
+| [Figure 5 · M](#fig5) | 1.00000 | UAP | 0.378 mg COD/L | 35.97% | <Nse project="5_M" target="S_UAP"/> |
+
+### Why the simulations differ {#reproduction-gaps}
+
+The table compares **SIMPO with the authors’ simulations** at the same times. Select a figure to review the curves or a target NSE to open that result in Dash.
+
+<div className={styles.gaps}>
+
+| Figure and variable | Target NSE | Difference from the published curve | Explanation and evidence |
+| --- | ---: | --- | --- |
+| [Figure 3B · H](#fig3)<br/>Nitrite-N | <Nse project="3_H" target="S_NO2"/> | 49.17 mg N/L high at 6.07 h. | Substrate inhibition affects both maintenance and growth in H. Even with biomass at the top of the Figure 3A axis, halving nitrite would take at least 4.14 h. The published curve takes 3.71 h. |
+| [Figure 3A · H](#fig3)<br/>OUR | <Nse project="3_H" target="S_OUR"/> | 33.85 mg O₂/(L·h) high at 7.48 h. | At that time H still has 26.32 mg N/L of nitrite. The published curve has 1.89 mg N/L. Continued nitrite oxidation delays the fall in OUR in H. |
+| [Figure 3A · M](#fig3)<br/>OUR | <Nse project="3_M" target="S_OUR"/> | 39.87 mg O₂/(L·h) high at time zero. | The published curve rises from zero. M starts immediately after dosing. Growth, maintenance and heterotrophs contribute about 20.06, 19.77 and 0.04 mg O₂/(L·h), respectively. |
+| [Figure 4A · M](#fig4)<br/>OUR | <Nse project="4A_M" target="S_OUR"/> | 46.36 mg O₂/(L·h) high at the start and 2.57 mg O₂/(L·h) low by 0.25 h. | Points before 0.25 h account for 84.4% of the full sum of squared errors. Restricting the comparison to 0.25–4 h lowers RMSE from 4.94 to 2.02 mg O₂/(L·h). |
+| [Figure 4B · H](#fig4)<br/>OUR | <Nse project="4B_H" target="S_OUR"/> | 14.79 mg O₂/(L·h) high at 4.80 h. | H peaks 0.85 h late and its decline also lags. M peaks just 0.01 h late and falls 2.51 mg O₂/(L·h) below the published OUR at 4.80 h. |
+| [Figure 4C · H](#fig4)<br/>OUR | <Nse project="4C_H" target="S_OUR"/> | 47.90 mg O₂/(L·h) high at 11.05 h. | At 410 mg N/L the initial substrate factor for maintenance is about 0.33 in H and 0.95 in M. At 11.05 h, H is still near its peak. M has fallen to 0.81 and the published curve to 0.66 mg O₂/(L·h). |
+| [Figure 5A · M](#fig5)<br/>Nitrite-N | <Nse project="5_M" target="S_NO2"/> | 20.90 mg N/L low at 3.30 h. | Both versions start with 89.32 mg COD/L of NOB. Maintenance consumes nitrite faster in M. Nitrate-N is 20.84 mg N/L high at the same time. Fitting M separately to OUR gives a lower biomass estimate of 84.56 mg COD/L. |
+| [Figure 5B · H](#fig5)<br/>OUR | <Nse project="5_H" target="S_OUR"/> | 7.04 mg O₂/(L·h) low at 5 h. Cumulative uptake is about 25.12 mg O₂/L low over 6 h. | H gives 173.35 mg O₂/L. Even using the changes on the other published curves, the [oxygen balance](#oxygen-balance) allows only 180.84 mg O₂/L. The published OUR integrates to 198.47 mg O₂/L. |
+| [Figure 5C · H](#fig5)<br/>UAP | <Nse project="5_H" target="S_UAP"/> | 0.766 mg COD/L high at 5.99 h. | Total SMP is 0.925 mg COD/L high at that time and BAP only 0.168 mg COD/L high. Most of the difference is in net UAP accumulation. These curves alone cannot separate production from consumption. |
+| [Figure 5C · M](#fig5)<br/>UAP | <Nse project="5_M" target="S_UAP"/> | 0.625 mg COD/L high at 5.99 h. | The published curve peaks at 4.51 h and falls to 0.857 mg COD/L by 5.99 h. M still has 1.482 mg COD/L. Full-curve RMSE is 35.97% of the published range. |
+
+</div>
+
+**Why does M start farther from the published OUR yet perform better overall in Figures 3 and 4?** Removing substrate inhibition from maintenance raises the instantaneous oxygen demand in Eq. (7). The largest absolute OUR error for M occurs at time zero in all four batches, yet M puts each peak closer to its published time. Reconstructing the initial rise requires the timing of dosing, mixing and recording.
+
+**Why does total SMP score well in Figure 5C while UAP has a negative NSE?** In M, total SMP and BAP score <Nse project="5_M" target="SMP"/> and <Nse project="5_M" target="S_BAP"/>, respectively. The published BAP range of 4.37 mg COD/L accounts for most of the change in total SMP. UAP spans just 1.05 mg COD/L. Both versions give a larger sum of squared UAP errors than the mean of the published UAP curve would give.
+
+**Which differences still require the original files?** M has a lower RMSE for all eight curves in Figures 3 and 4 and three product curves in Figure 5. H agrees more closely with nitrite, nitrate, OUR and EPS in Figure 5. Nitrogen conservation and the composition of SMP link these 15 curves to one another. Identifying the actual maintenance rate requires the authors’ AQUASIM project and initial active biomass for each batch. Figure 5 also calls for details of the OUR baseline, the processes included in oxygen uptake and the COD to VSS conversion.
+
+[Figure 7 in Ni and Yu (2008)](./NiYu2008.mdx#electron-balance) provides another balance check using the published curves alone. In both cases, checking stoichiometric consistency across the batch helps establish which discrepancies a biomass estimate could resolve.

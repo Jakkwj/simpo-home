@@ -21,6 +21,14 @@ resource/
 !/src/resource/2008/Chemical Engineering Science/
 /src/resource/2008/Chemical Engineering Science/*
 !/src/resource/2008/Chemical Engineering Science/An approach for modeling two-step denitrification in activated sludge systems.mdx
+!/src/resource/2008/Water Research/
+/src/resource/2008/Water Research/*
+!/src/resource/2008/Water Research/Growth, maintenance and product formation of autotrophs in activated sludge: Taking the nitrite-oxidizing bacteria as an example.mdx
+!/src/resource/2013/
+/src/resource/2013/*
+!/src/resource/2013/Environmental Science & Technology/
+/src/resource/2013/Environmental Science & Technology/*
+!/src/resource/2013/Environmental Science & Technology/Modeling Electron Competition among Nitrogen Oxides Reduction and N2O Accumulation in Denitrification.mdx
 !/src/resource/2016/
 /src/resource/2016/*
 !/src/resource/2016/Water Research/

@@ -1,0 +1,431 @@
+---
+slug: /10.1021/es402348n
+title: Modeling Electron Competition among Nitrogen Oxides Reduction and N2O Accumulation in Denitrification
+---
+
+import PaperCatalog from '@site/src/components/PaperCatalog';
+import model from '@site/src/data/panNi2013Model.json';
+import Tabs from "@theme/Tabs";
+import TabItem from "@theme/TabItem";
+
+# [Modeling Electron Competition among Nitrogen Oxides Reduction and N2O Accumulation in Denitrification](https://doi.org/10.1021/es402348n)
+
+
+
+
+<img style={{marginBottom: '0.8rem', marginRight: '0.8rem'}} alt="" src="https://img.shields.io/badge/approved-brightgreen?style=for-the-badge" />
+
+
+<img style={{marginBottom: '0.8rem', marginRight: '0.8rem'}} alt="" src="https://img.shields.io/badge/access-subscription-orange?style=for-the-badge" />
+
+<div class="theme-admonition theme-admonition-info admonition_node_modules-@docusaurus-theme-classic-lib-theme-Admonition-Layout-styles-module alert alert--info">
+  <div class="admonitionContent_node_modules-@docusaurus-theme-classic-lib-theme-Admonition-Layout-styles-module">
+    DOI: [10.1021/es402348n](https://doi.org/10.1021/es402348n)
+
+    Authors: Yuting Pan, Bing-Jie Ni, and Zhiguo Yuan
+  </div>
+</div>
+
+
+----
+
+
+The [reproduction of Figures 1 and S2–S5](/docs/CaseStudy/PanNi2013) uses <a href={model.url}>BioModel #{model.id} v{model.version}</a> with all 17 parameters from Table 2. Compare 61 published simulation curves across 35 tests, inspect Nash–Sutcliffe efficiency (NSE) for each target and rerun a selected Project.
+
+[Browse the models, 35 reference DataSets and 35 public Projects](/resource/Catalog?doi=10.1021%2Fes402348n)
+
+<PaperCatalog
+  doi="10.1021/es402348n"
+  modelPreview={model.url.replace('/biomodels/public/', '/biomodels/iframe/public/')}
+/>
+
+[Earlier BioModel #851 v3](https://dash.simpowater.com/dashboard/biomodels/public/name/10.1021-es402348n/id/851/did/848) remains available in the library.
+
+It includes `S_N2` (dinitrogen) and its stoichiometric coefficients in the reaction matrix to account for theoretical oxygen demand (ThOD) and nitrogen.
+
+
+------
+
+<Tabs>
+
+<TabItem value="abstract" label="Abstract" >
+
+Competition for electrons among different steps of denitrification has previously been shown to occur, and to play an important role in the accumulation and emission of $N_2O$ in wastewater treatment. However, this electron competition is not recognized in the current denitrification models, limiting their ability to predict $N_2O$ accumulation during denitrification. In this work, a new denitrification model is developed for wastewater treatment processes. It describes electron competition among the four steps of denitrification, through modeling the carbon oxidation and nitrogen reduction processes separately, in contrast to the existing models that directly couple these two types of processes. Electron carriers are introduced to link carbon oxidation, which donates electrons to carriers, and nitrogen oxides reduction, which receives electrons from these carriers. The relative ability of each denitrification step to compete for electrons is modeled through the use of different affinity constants with reduced carriers. Model calibration and validation results demonstrate that the developed model is able to reasonably describe the nitrate, nitrite, and $N_2O$ reduction rates of a methanol-utilizing denitrifying culture under various carbon and nitrogen oxides supplying conditions. The model proposed, while subject to further validation, is expected to enhance our ability to predict $N_2O$ accumulation in denitrification.
+
+</TabItem>
+
+<TabItem value="objective" label="Objective" >
+
+**Q: What problem does this paper attempt to solve?**
+
+
+
+------
+
+**Claude Sonnet 4.6:**
+
+
+
+- **Inability of existing denitrification models to predict $N_2O$ accumulation**: Existing multi-step denitrification models (e.g., ASM1, ASM2, ASM3, ASMN) directly couple carbon oxidation and nitrogen oxide reduction into a single oxidation-reduction reaction, ignoring the fact that these two processes are carried out by different enzymes with distinct kinetics.
+- **Electron competition among denitrification steps is not modeled**: In conventional models, each denitrification step is treated independently, with no mechanism to reflect competition for electrons among the four reduction steps ($NO_3^- \rightarrow NO_2^- \rightarrow NO \rightarrow N_2O \rightarrow N_2$). This means the models cannot capture the scenario where limited electron supply (from carbon oxidation) leads to unequal electron distribution among the reductases.
+- **$N_2O$ accumulation under carbon-limiting conditions is not predictable**: When the COD/N ratio is low, or when slowly biodegradable intracellular carbon (e.g., PHB) is used as electron donor, the electron supply rate may be insufficient to meet the demand of all four reduction steps simultaneously, leading to $N_2O$ accumulation. Existing models assume electron supply always meets total electron demand, which is fundamentally flawed under such conditions.
+
+In summary, the paper aims to develop a new mechanistic denitrification model that explicitly incorporates electron competition among the four denitrification steps, enabling more accurate prediction of $N_2O$ accumulation during heterotrophic denitrification in wastewater treatment.
+
+
+
+
+------
+
+**Gemini 3.1 Pro:**
+
+- Current denitrification models fail to recognize the electron competition among the four reduction steps.
+- These models cannot accurately predict N2O accumulation during denitrification, especially under low carbon/nitrogen ratio conditions.
+
+
+
+------
+
+
+
+**Gemini 3.0 Pro:**
+
+The paper attempts to solve the limitation of existing denitrification models (such as the Activated Sludge Models, ASMs) which fail to accurately predict nitrous oxide ($N_2O$) accumulation, particularly under electron-limiting conditions.
+
+- **Lack of Mechanism:** Current models directly couple carbon oxidation and nitrogen reduction, ignoring the competition for electrons among the four reduction steps ($NO_3^- \to NO_2^- \to NO \to N_2O \to N_2$).
+- **Prediction Failure:** Because they assume electron supply always meets demand or is distributed proportionally, these models cannot reproduce the experimental observation that nitrite reduction is often prioritized over $N_2O$ reduction when electrons are scarce, leading to $N_2O$ emissions.
+
+</TabItem >
+
+<TabItem value="solution" label="Solution" >
+
+**Q: How the paper solves this problem?**
+
+
+
+------
+
+**Claude Sonnet 4.6:**
+
+
+The paper develops a new denitrification model by **decoupling carbon oxidation from nitrogen oxide reduction** and linking them through an electron carrier pool. The key innovations are:
+
+### 1. Introduction of Electron Carriers ($M_{red}$ and $M_{ox}$)
+- Two new state variables, $S_{M_{red}}$ (reduced electron carrier) and $S_{M_{ox}}$ (oxidized electron carrier), are introduced to represent the intracellular electron carrier pool (analogous to the NADH/$NAD^+$ pool).
+- The total carrier concentration is conserved: $S_{M_{red}} + S_{M_{ox}} = C_{tot}$
+
+### 2. Decoupled Process Structure (6 Processes + 1 Constraint)
+- **Carbon oxidation** (R1 & R2): Methanol catabolism and anabolism are modeled separately. Both processes consume $M_{ox}$ and produce $M_{red}$, representing electron donation from carbon oxidation to the carrier pool.
+- **Nitrogen reduction** (R3–R6): Four sequential steps each consume $M_{red}$ and regenerate $M_{ox}$:
+  - R3: $NO_3^-$ → $NO_2^-$ (nitrate reductase, Nar)
+  - R4: $NO_2^-$ → NO (nitrite reductase, Nir)
+  - R5: NO → $N_2O$ (NO reductase, Nor)
+  - R6: $N_2O$ → $N_2$ (N2O reductase, Nos)
+
+### 3. Modeling Electron Competition via Differential Affinity Constants
+- Each nitrogen oxide reductase has its own affinity constant for $M_{red}$: $K_{M_{red},1}$, $K_{M_{red},2}$, $K_{M_{red},3}$, $K_{M_{red},4}$.
+- A lower $K_{M_{red}}$ value indicates a higher affinity for electrons, meaning that enzyme can outcompete others when $S_{M_{red}}$ is low.
+- The calibrated values show $K_{M_{red},2} \approx 3.93 \times 10^{-4}$ (Nir) is ~10 times smaller than $K_{M_{red},1}$ (Nar) and $K_{M_{red},4}$ (Nos), indicating nitrite reductase has the highest electron affinity and thus preferentially captures electrons under electron-limited conditions, explaining observed $N_2O$ accumulation.
+
+### 4. Kinetic Rate Expressions (Monod-type)
+- Each process uses Monod kinetics with respect to both the substrate (nitrogen oxide or carbon source) and the electron carrier ($M_{red}$ or $M_{ox}$).
+- This structure allows the model to naturally simulate electron competition: when $S_{M_{red}}$ is low, all four reduction steps are limited, but the one with the lowest $K_{M_{red}}$ (Nir) is least affected, leading to preferential nitrite reduction and $N_2O$ accumulation.
+
+### 5. Parameter Estimation and Validation
+- 17 parameters in total: 6 from literature, 5 assumed (with sensitivity analysis), and 6 calibrated using experimental data from 14 batch/fed-batch tests.
+- Parameter estimation performed using AQUASIM software by minimizing sum of squared deviations between measured and predicted $NO_3^-$, $NO_2^-$, and $N_2O$ profiles.
+- Model validated against 21 additional fed-batch tests under various methanol loading rates.
+
+
+
+
+------
+
+**Gemini 3.1 Pro:**
+
+- Decouples the carbon oxidation and nitrogen oxide reduction processes in the model.
+- Introduces electron carriers ($M_{ox}$ and $M_{red}$) to link the two processes.
+- Uses different affinity constants ($K_{Mred,1}$, $K_{Mred,2}$, $K_{Mred,3}$, and $K_{Mred,4}$) for the enzymes involved in the four reduction steps to model electron competition.
+
+
+
+------
+
+
+**Gemini 3.0 Pro:**
+
+The paper solves this problem by developing a new mathematical model that explicitly incorporates electron competition:
+
+- **Decoupling Processes:** It decouples the carbon oxidation process from the nitrogen oxides reduction processes.
+- **Electron Carriers:** It introduces a pool of electron carriers ($M_{red}$ for reduced and $M_{ox}$ for oxidized forms) to link the two processes. Carbon oxidation generates $M_{red}$, which is then consumed by the nitrogen reduction steps.
+- **Kinetic Differentiation:** The competition is modeled by assigning different affinity constants ($K_{Mred}$) for the reduced electron carriers to the enzymes responsible for each denitrification step. This allows the model to simulate how enzymes with higher affinity (lower $K_{Mred}$) grab electrons faster when the carrier concentration is low.
+
+</TabItem >
+
+<TabItem value="experiment" label="Experiment" >
+
+**Q: What experiments were done for the paper?**
+
+
+------
+
+**Claude Sonnet 4.6:**
+
+
+
+The paper uses experimental data previously reported in Pan et al. (2013, *Water Res.*). The experimental setup is as follows:
+
+### Biological Culture
+- A **methanol- and nitrate-fed denitrifying mixed culture** was developed in an **8-L lab-scale sequencing batch reactor (SBR)**.
+
+### Batch/Fed-Batch Tests
+- **35 tests in total** were conducted in a **300-mL sealed reactor** under **anaerobic conditions**.
+- Methanol and various nitrogen oxides were supplied to the mixed liquor in each test.
+
+### Methanol Supply Schemes (5 schemes)
+1. **Pulse feeding** at the beginning of the test to a non-rate-limiting concentration (6.25 mmol/L)
+2. **Continuous slow feeding** at 4 different loading rates:
+   - 6.3 mmol/(gVSS × h)
+   - 3.9 mmol/(gVSS × h)
+   - 1.1 mmol/(gVSS × h)
+   - 0.7 mmol/(gVSS × h)
+
+### Nitrogen Oxides Addition Schemes (7 schemes per methanol scheme)
+All nitrogen oxides were added at the beginning of each test to non-rate-limiting concentrations (0.7–2.5 mmol/L):
+1. Single $NO_3^-$
+2. Single $NO_2^-$
+3. Single $N_2O$
+4. $NO_3^-$ and $NO_2^-$ simultaneously
+5. $NO_3^-$ and $N_2O$ simultaneously
+6. $NO_2^-$ and $N_2O$ simultaneously
+7. $NO_3^-$, $NO_2^-$, and $N_2O$ simultaneously
+
+### Data Used for Model Calibration vs. Validation
+- **Calibration**: 7 batch tests (methanol pulse feeding) + 7 fed-batch tests (methanol loading rate = 1.1 mmol/(gVSS × h)) → **14 tests total**
+- **Validation**: Remaining **21 fed-batch tests** (methanol loading rates of 6.3, 3.9, and 0.7 mmol/(gVSS × h))
+
+### Measured Variables
+- Concentrations of $NO_3^-$, $NO_2^-$, and $N_2O$ over time
+- Electron consumption rates by each denitrification step
+- Electron distribution fractions among nitrogen oxide reductases under different methanol supply conditions
+
+
+
+
+------
+
+**Gemini 3.1 Pro:**
+
+- Batch and fed-batch tests using a methanol-utilizing denitrifying culture.
+- Five different methanol supplying schemes.
+- Seven different nitrogen oxides addition methods within each methanol scheme.
+
+
+
+------
+
+
+
+
+**Gemini 3.0 Pro:**
+
+The paper utilized extensive experimental data previously reported by the authors (Pan et al., 2013) using a methanol-utilizing denitrifying culture in a lab-scale sequencing batch reactor (SBR). The experiments included:
+
+- **35 Total Tests:** Conducted under anaerobic conditions.
+- **Variable Electron Supply:** Methanol was supplied either via pulse feeding (non-limiting) or continuous feeding at four different loading rates (6.3, 3.9, 1.1, 0.7 mmol/(gVSS $\times$ h)) to create varying degrees of electron limitation.
+- **Variable Electron Acceptors:** Nitrogen oxides were added in various schemes: single addition ($NO_3^-$, $NO_2^-$, or $N_2O$) or simultaneous addition of two or three species.
+- **Model Evaluation:** 14 tests were used for model calibration (parameter estimation), and the remaining 21 tests were used for model validation.
+
+</TabItem >
+
+<TabItem value="exploration" label="Exploration" >
+
+**Q: What are the points that can be explored further?**
+
+
+
+------
+
+**Claude Sonnet 4.6:**
+
+
+
+- **Validation with other carbon sources**: The model was calibrated and validated only with methanol as the sole electron donor. Further validation using other carbon sources (e.g., acetate, ethanol, glucose, PHB) and real wastewater sludge from full-scale treatment plants is needed to generalize the model.
+
+- **Integration with nitrifier-$N_2O$ models**: The paper suggests that integrating this denitrification model with existing nitrifier-$N_2O$ models (e.g., those proposed by Ni et al.) would create a comprehensive tool to estimate overall $N_2O$ emission factors and explore the effect of operational conditions on $N_2O$ dynamics in full-scale wastewater treatment systems.
+
+- **Experimental determination of $r_{N_2O,max}$**: Sensitivity analysis shows that $K_{M_{red},4}$ is highly sensitive to the assumed value of $r_{N_2O,max}$. Developing experimental methods to directly measure the true maximum $N_2O$ reductase activity (Nos) would significantly improve model accuracy and reduce parameter uncertainty.
+
+- **Modeling the effect of environmental factors (pH, DO, sulfide) on electron competition**: The paper briefly discusses that pH, dissolved oxygen, and sulfide may interact with electron competition to cause $N_2O$ accumulation. Incorporating these inhibition/stimulation effects into the electron competition framework would improve the model's applicability under varying environmental conditions.
+
+- **Application to full-scale wastewater treatment plants**: The model has only been tested at lab scale. Applying and validating it with data from full-scale biological nitrogen removal plants would be a critical step toward practical engineering use.
+
+- **Mechanistic representation of individual electron carriers**: The model uses lumped parameters $M_{red}$ and $M_{ox}$ to represent all electron carriers. A more detailed mechanistic model distinguishing individual carriers (e.g., PQQ, NADH/$NAD^+$, various cytochromes) could provide deeper biochemical insight, though at the cost of increased model complexity.
+
+- **Modeling electron competition under transient conditions**: The current model was validated under relatively controlled batch/fed-batch conditions. Its performance under dynamic, transient conditions (e.g., fluctuating COD/N ratios, intermittent aeration) in real systems warrants further investigation.
+
+- **Identifiability of $C_{tot}$**: Sensitivity analysis shows that $K_{M_{red},1}$, $K_{M_{red},2}$, and $K_{M_{red},4}$ scale proportionally with $C_{tot}$. Developing methods to experimentally measure intracellular electron carrier concentrations in mixed denitrifying cultures would reduce the need for assumptions and improve parameter identifiability.
+
+
+
+
+------
+
+**Gemini 3.1 Pro:**
+
+- Calibration and validation of the model using other cultures receiving different carbon sources.
+- Integration of the developed model with a nitrifier-N2O model to estimate overall N2O emissions.
+
+
+
+------
+
+**Gemini 3.0 Pro:**
+
+The authors identify several areas for future research and model improvement:
+
+- **Different Carbon Sources:** The current model was validated with methanol; it needs to be tested with other carbon sources common in wastewater.
+- **Full-Scale Application:** Validation is needed using mixed culture sludge from full-scale wastewater treatment plants, rather than just enriched lab cultures.
+- **Integration:** The model should be integrated with nitrifier-$N_2O$ models to provide a comprehensive tool for predicting overall $N_2O$ emissions from wastewater treatment systems.
+- **Parameter Refinement:** The parameters for NO reduction ($r_{NO,max}$ and $K_{Mred,3}$) were estimated based on the absence of NO accumulation; direct measurement of NO kinetics would refine these values.
+
+</TabItem >
+
+<TabItem value="summary" label="Summary" >
+
+**Q: Summarize the main points of the paper.**
+
+
+
+------
+
+**Claude Sonnet 4.6:**
+
+
+This paper presents a novel mathematical model for heterotrophic denitrification that explicitly incorporates **electron competition among the four sequential denitrification steps** to predict $N_2O$ accumulation in wastewater treatment. The key contributions and findings are:
+
+### 1. Identification of the Limitation of Existing Models
+- Existing multi-step denitrification models (including ASMN) directly couple carbon oxidation and nitrogen oxide reduction, ignoring the possibility that electron supply can be a rate-limiting step.
+- These models cannot predict $N_2O$ accumulation under carbon-limiting conditions because they do not model electron competition.
+
+### 2. New Model Structure with Electron Carriers
+- The model decouples carbon oxidation (R1, R2) from nitrogen oxide reduction (R3–R6) by introducing lumped electron carrier variables $M_{red}$ and $M_{ox}$.
+- Carbon oxidation produces $M_{red}$; each of the four nitrogen oxide reduction steps consumes $M_{red}$ and regenerates $M_{ox}$.
+- The total carrier pool is conserved: $S_{M_{red}} + S_{M_{ox}} = C_{tot}$.
+
+### 3. Electron Competition Modeled via Differential Affinity Constants
+- Four affinity constants ($K_{M_{red},1}$, $K_{M_{red},2}$, $K_{M_{red},3}$, $K_{M_{red},4}$) for $M_{red}$ are introduced for the four reductases (Nar, Nir, Nor, Nos).
+- Calibrated values show $K_{M_{red},2}$ (Nir) is ~10× smaller than $K_{M_{red},1}$ (Nar) and $K_{M_{red},4}$ (Nos), indicating nitrite reductase has the highest electron affinity and preferentially captures electrons under electron-limited conditions.
+
+### 4. Model Calibration and Validation
+- The model contains 17 parameters; 6 calibrated, 6 from literature, 5 assumed with sensitivity analysis.
+- Calibrated using 14 batch/fed-batch tests; validated against 21 additional tests.
+- Model predictions match experimental $NO_3^-$, $NO_2^-$, and $N_2O$ profiles well across all 35 tests and 5 methanol supply schemes.
+
+### 5. Key Mechanistic Insight: $N_2O$ Accumulation Mechanism
+- When electron supply is limiting (low carbon loading rate), $S_{M_{red}}$ decreases, intensifying competition.
+- Nitrite reductase (Nir) outcompetes $N_2O$ reductase (Nos) for electrons, leading to preferential $NO_2^-$ reduction and $N_2O$ accumulation.
+- The fraction of electrons distributed to Nos decreases as carbon loading rate decreases, which was correctly reproduced by the model.
+
+### 6. Practical Implications
+- The model provides a tool to predict and potentially mitigate $N_2O$ emissions from biological nitrogen removal processes.
+- Integration with nitrifier-$N_2O$ models is proposed as a future direction for comprehensive $N_2O$ emission estimation in full-scale wastewater treatment plants.
+
+
+
+
+------
+
+**Gemini 3.1 Pro:**
+
+- A new denitrification model incorporating electron competition is proposed.
+- The model successfully describes N2O accumulation by separating carbon oxidation and nitrogen reduction via electron carriers.
+- Different affinity constants are assigned to model the competitiveness of different reduction steps.
+
+
+
+------
+
+
+**Gemini 3.0 Pro:**
+
+- **New Model Structure:** A denitrification model was developed that separates carbon oxidation and nitrogen reduction, linked by an electron carrier pool ($M_{red}/M_{ox}$).
+- **Electron Competition:** The model successfully describes electron competition by using different affinity constants ($K_{Mred}$) for each reduction step.
+- **Key Finding:** Calibration showed that nitrite reductase has a significantly higher affinity for electrons (lower $K_{Mred}$) than nitrate and $N_2O$ reductases. This explains why $N_2O$ accumulates when electron supply is limited (nitrite reduction wins the competition).
+- **Validation:** The model accurately predicted $NO_3^-$, $NO_2^-$, and $N_2O$ profiles under a wide range of carbon loading rates and nitrogen oxide combinations, significantly outperforming standard coupled models (like ASMN).
+
+</TabItem>
+
+<TabItem value="related" label="Related" >
+
+**Q: What are the relevant studies?**
+
+
+------
+
+**Claude Sonnet 4.6:**
+
+- Pan et al. (2013) — **"Electron competition among nitrogen oxides reduction during methanol-utilizing denitrification in wastewater treatment"** *Water Res.*, 47(10), 3273–3281.
+  *(The primary experimental study whose data are used for model calibration and validation in this paper)*
+- Hiatt et al. (2008) — **"An updated process model for carbon oxidation, nitrification, and denitrification"** *Water Environ. Res.*, 80(11), 2145–2156.
+  *(Proposed the four-step ASMN model; used as a benchmark comparison in this paper)*
+- Ni et al. (2011) — **"Modeling nitrous oxide production during biological nitrogen removal via nitrification and denitrification: Extensions to the general ASM models"** *Environ. Sci. Technol.*, 45(18), 7768–7776.
+  *(Proposed four-step denitrification model extensions; parameter values adopted in this work)*
+- Ni et al. (2013) — **"Mathematical modeling of nitrous oxide ($N_2O$) emissions from full-scale wastewater treatment plants"** *Environ. Sci. Technol.*, 47(14), 7795–7803.
+  *(Applied nitrifier-$N_2O$ model to full-scale plants; relevant to integration discussion)*
+- Henze et al. (2000) — **"Activated sludge models ASM1, ASM2, ASM2d, and ASM3"** *IWA Scientific and Technical Report No. 9*, IWA Publishing, London.
+  *(Foundation ASM models; basis for comparison of denitrification modeling approaches)*
+- Kampschreur et al. (2012) — **"Metabolic modeling of denitrification in Agrobacterium tumefaciens: A tool to study inhibiting and activating compounds for the denitrification pathway"** *Front. Microbiol.*, 3(370), 00370.
+  *(Proposed four-step denitrification model; cited as a recent multistep model)*
+- Richardson et al. (2009) — **"Mitigating release of the potent greenhouse gas $N_2O$ from the nitrogen cycle - Could enzymic regulation hold the key?"** *Trends Biotechnol.*, 27(7), 388–397.
+  *(Key reference on electron competition and enzymatic regulation in denitrification)*
+- Pan et al. (2012) — **"Effect of pH on $N_2O$ reduction and accumulation during denitrification by methanol utilizing denitrifiers"** *Water Res.*, 46(15), 4832–4840.
+  *(Demonstrated pH effects on $N_2O$ accumulation and interaction with electron competition)*
+- Pan et al. (2013) — **"Effect of $H_2S$ on $N_2O$ reduction and accumulation during denitrification by methanol utilizing denitrifiers"** *Environ. Sci. Technol.*, 47(15), 8408–8415.
+  *(Demonstrated sulfide effects on $N_2O$ accumulation during denitrification)*
+- Zumft et al. (1997) — **"Cell biology and molecular basis of denitrification"** *Microbiol. Mol. Biol. Rev.*, 61(4), 533–616.
+  *(Comprehensive reference on denitrification biochemistry and enzyme systems)*
+- Itokawa et al. (2001) — **"Nitrous oxide production in high-loading biological nitrogen removal process under low COD/N ratio condition"** *Water Res.*, 35(3), 657–664.
+  *(Demonstrated $N_2O$ accumulation at low COD/N ratios, relevant to electron competition)*
+- Lu et al. (2010) — **"Factors promoting emissions of nitrous oxide and nitric oxide from denitrifying sequencing batch reactors operated with methanol and ethanol as electron donors"** *Biotechnol. Bioeng.*, 106(3), 390–398.
+  *(Studied $N_2O$ and NO emissions under different carbon sources)*
+- von Schulthess et al. (1996) — **"Release of nitrous oxide ($N_2O$) from denitrifying activated sludge: Verification and application of a mathematical model"** *Water Res.*, 30(3), 521–530.
+  *(Early three-step denitrification model for $N_2O$ prediction)*
+- Ni et al. (2008) — **"An approach for modeling two-step denitrification in activated sludge systems"** *Chem. Eng. Sci.*, 63(6), 1449–1459.
+  *(Two-step denitrification model with nitrite as intermediate)*
+- Kampschreur et al. (2009) — **"Nitrous oxide emission during wastewater treatment"** *Water Res.*, 43(17), 4093–4103.
+  *(Review of $N_2O$ emissions from wastewater treatment; relevant background)*
+- Law et al. (2012) — **"Nitrous oxide emissions from wastewater treatment processes"** *Philos. Trans. R. Soc. Lond., B*, 367(1593), 1265–1277.
+  *(Review of $N_2O$ emission pathways in wastewater treatment)*
+- Sipkema et al. (2000) — **"NADH-regulated metabolic model for growth of Methylosinus trichosporium OB3b. Model presentation, parameter estimation, and model validation"** *Biotechnol. Prog.*, 16(2), 176–188.
+  *(Provided the concept and parameter values for NADH/NAD$^+$ electron carrier modeling)*
+- Picioreanu et al. (2007) — **"A computational model for biofilm-based microbial fuel cells"** *Water Res.*, 41(13), 2921–2940.
+  *(Introduced the concept of reduced/oxidized mediator ($M_{red}$/$M_{ox}$) in bioelectrochemical modeling)*
+
+
+
+
+------
+
+**Gemini 3.1 Pro:**
+
+- Zumft (1997) Cell biology and molecular basis of denitrification.
+- Pan et al. (2013) Electron competition among nitrogen oxides reduction during methanol-utilizing denitrification in wastewater treatment.
+- Hiatt and Grady (2008) An updated process model for carbon oxidation, nitrification, and denitrification.
+
+
+
+------
+
+
+**Gemini 3.0 Pro:**
+
+- **Pan et al. (2013)**: *Electron competition among nitrogen oxides reduction during methanol utilizing denitrification in wastewater treatment* (Source of experimental data).
+- **Hiatt and Grady (2008)**: *An updated process model for carbon oxidation, nitrification, and denitrification* (ASMN model reference).
+- **Ni et al. (2011)**: *Modeling nitrous oxide production during biological nitrogen removal via nitrification and denitrification: Extensions to the general ASM models* (Previous $N_2O$ modeling attempts).
+- **Henze et al. (2000)**: *Activated sludge models ASM1, ASM2, ASM2d, and ASM3* (Standard ASM models).
+
+</TabItem >
+
+</Tabs>
+

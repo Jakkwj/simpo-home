@@ -599,6 +599,8 @@ const sidebars = {
           },
           items: [
             'CaseStudy/NiYu2008',
+            'CaseStudy/NiFang2008',
+            'CaseStudy/PanNi2013',
             'CaseStudy/Xu2016',
             'CaseStudy/Deng2021',
           ],

@@ -3,7 +3,8 @@ slug: /10.1021/es402348n
 title: Modeling Electron Competition among Nitrogen Oxides Reduction and N2O Accumulation in Denitrification
 ---
 
-import config from "@generated/docusaurus.config";
+import PaperCatalog from '@site/src/components/PaperCatalog';
+import model from '@site/src/data/panNi2013Model.json';
 import Tabs from "@theme/Tabs";
 import TabItem from "@theme/TabItem";
 
@@ -29,20 +30,16 @@ import TabItem from "@theme/TabItem";
 ----
 
 
-[SIMPO Dashboard](https://dash.simpowater.com/dashboard/biomodels/public/name/10.1021-es402348n/id/851/did/848):
+[图 1 和图 S2–S5 的复现案例](/docs/CaseStudy/PanNi2013)采用<a href={model.url}>电子竞争模型 #{model.id} v{model.version}</a>，固定表 2 的 17 项参数，对照 35 个工况下的 61 条原模拟线。选择工况可查看各组分的纳什效率系数（NSE）并重跑项目。
 
-<iframe
-src="https://dash.simpowater.com/dashboard/biomodels/iframe/public/name/10.1021-es402348n/id/851/did/848"
+[查看模型、35 份参考数据集和 35 个公开项目](/resource/Catalog?doi=10.1021%2Fes402348n)
 
-width="100%"
-height="400"
-style={{ border: 'none', marginBottom: '0.8rem' }}
-></iframe>
+<PaperCatalog
+  doi="10.1021/es402348n"
+  modelPreview={model.url.replace('/biomodels/public/', '/biomodels/iframe/public/')}
+/>
 
-
-
-
-这个 Public version 的主要修订内容包括：
+[早期模型 #851 v3](https://dash.simpowater.com/dashboard/biomodels/public/name/10.1021-es402348n/id/851/did/848) 也保留在资料库中。
 
     {/* - `0.57` 替换为 `8/14`。 */}
     {/* - `2.29` 替换为 `32/14`。 */}
@@ -65,7 +62,7 @@ style={{ border: 'none', marginBottom: '0.8rem' }}
 
 
 
-1. 为了保证`ThOD`和`N`的平衡，我们补充了一个组分`S_N2`（氮气），并且补充了它在矩阵中的计量学系数。
+该版本为核算理论需氧量（ThOD）和氮收支，在反应矩阵中补充了氮气组分 `S_N2` 及其计量系数。
 
 
 

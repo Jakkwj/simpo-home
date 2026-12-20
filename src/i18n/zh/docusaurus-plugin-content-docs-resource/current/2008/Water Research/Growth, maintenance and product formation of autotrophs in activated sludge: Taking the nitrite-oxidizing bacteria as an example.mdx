@@ -3,7 +3,7 @@ slug: /10.1016/j.watres.2008.06.024
 title: Growth, maintenance and product formation of autotrophs in activated sludge-Taking the nitrite-oxidizing bacteria as an example
 ---
 
-import config from "@generated/docusaurus.config";
+import PaperCatalog from '@site/src/components/PaperCatalog';
 import Tabs from "@theme/Tabs";
 import TabItem from "@theme/TabItem";
 
@@ -30,27 +30,14 @@ import TabItem from "@theme/TabItem";
 ----
 
 
-[SIMPO Dashboard](https://dash.simpowater.com/dashboard/biomodels/public/name/10.1016-j.watres.2008.06.024/id/792/did/665):
+[图 3–5 复现案例](/docs/CaseStudy/NiFang2008)比较了[表 2 原式 H](https://dash.simpowater.com/dashboard/biomodels/public/name/NiFang2008_NOB_H/id/2280/did/2278)和[维持项改用 Monod 的 M](https://dash.simpowater.com/dashboard/biomodels/public/name/NiFang2008_NOB_M/id/2281/did/2279)。两版均保留论文的耗氧系数 1.14。M 用于检验式（3）与正文表述的差异。[早期模型 #792 v2](https://dash.simpowater.com/dashboard/biomodels/public/name/10.1016-j.watres.2008.06.024/id/792/did/665) 在收支核算中采用 16/14。
 
-<iframe
-src="https://dash.simpowater.com/dashboard/biomodels/iframe/public/name/10.1016-j.watres.2008.06.024/id/792/did/665"
+[查看论文对应的模型、5 份数据集和 10 个公开项目](/resource/Catalog?doi=10.1016%2Fj.watres.2008.06.024)
 
-width="100%"
-height="400"
-style={{ border: 'none', marginBottom: '0.8rem' }}
-></iframe>
-
-这个 Public version 的主要修订内容包括：
-
-1. 为了准确进行Balance核算，将计量学矩阵中的:
-    {/* - `0.57` 替换为 `8/14`。 */}
-    - `1.14` 替换为 `16/14`。
-    {/* - `1.72` 替换为 `24/14`。 */}
-    {/* - `2.29` 替换为 `32/14`。 */}
-    {/* - `2.86` 替换为 `40/14`。 */}
-    {/* - `3.43` 替换为 `48/14`。 */}
-    {/* - `4.57` 替换为 `64/14`。 */}
-    {/* - `6.85` 替换为 `96/14`。 */}
+<PaperCatalog
+  doi="10.1016/j.watres.2008.06.024"
+  modelPreview="https://dash.simpowater.com/dashboard/biomodels/iframe/public/name/NiFang2008_NOB_H/id/2280/did/2278"
+/>
 
 ------
 
