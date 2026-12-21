@@ -1,0 +1,159 @@
+---
+title: Nitrification, heterotrophic growth and predation
+sidebar_label: Nitrification and predation
+description: Compare eight AQUASIM curves in Figure 5 of Moussa et al. (2005) with SIMPO and test how initial nitrifier biomass and oxygen transfer affect nitrogen conversion and oxygen uptake at two sludge ages.
+---
+
+import projectLinks from '@site/src/data/moussa2005ProjectLinks.json';
+import dataSetLinks from '@site/src/data/moussa2005DataSetLinks.json';
+import CurveComparison, {Nse} from '@site/src/components/Moussa2005';
+import styles from '@site/src/components/CurveMetrics/styles.module.css';
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment';
+
+<PreviewFragment />
+
+# Nitrification, heterotrophic growth and predation
+
+> Moussa, M. S., Hooijmans, C. M., Lubberding, H. J., Gijzen, H. J., & van Loosdrecht, M. C. M. (2005). [Modelling nitrification, heterotrophic growth and predation in activated sludge](https://doi.org/10.1016/j.watres.2005.09.038). *Water Research, 39*(20), 5080–5098. DOI 10.1016/j.watres.2005.09.038
+
+Ammonia oxidizers convert ammonium to nitrite. Nitrite oxidizers then convert nitrite to nitrate. Nitrite accumulates when the first step outpaces the second. Moussa et al. (2005) modelled both groups of nitrifiers alongside heterotrophs and predators in two sequencing batch reactors (SBRs) with sludge retention times (SRTs) of 30 and 100 days.
+
+:::info[SIMPO library · Moussa et al. (2005)]
+
+- The [paper and BioModel overview](/resource/10.1016/j.watres.2005.09.038) describes the experiment and the [earlier model #668 v1](https://dash.simpowater.com/dashboard/biomodels/public/name/10.1016-j.watres.2005.09.038/id/668/did/667). The [Figure 5 model #2286 v1](https://dash.simpowater.com/dashboard/biomodels/public/name/Moussa2005_Fig5/id/2286/did/2285) uses the predation rates in Appendix A and adds an oxygen uptake rate (OUR) output.
+- The [Figure 5 resources](/resource/Catalog?doi=10.1016%2Fj.watres.2005.09.038) include two reference DataSets and four public projects. Each pair of projects tests two sets of initial nitrifier concentrations at the same SRT.
+
+:::
+
+**Can the steady-state biomass in Table 3 reproduce all eight simulated curves in Figure 5?** Starting from those concentrations slows ammonium removal in both reactors. Estimating two biomass multipliers at 30 days and applying them at both SRTs brings the three nitrogen curves close to the published lines. Oxygen uptake still falls too quickly in both reactors. **Reproducing Figure 5 requires additional assumptions and gives only an approximate match.**
+
+| Figure | What we could reproduce | Key evidence |
+| --- | --- | --- |
+| [Figure 5, left · 30 d](#fig5-30) | Close agreement for nitrogen after estimating biomass | The nitrite peak rises from 19.67 to 29.92 mg N/L. The published peak is 31.88 mg N/L. |
+| [Figure 5, right · 100 d](#fig5-100) | The same multipliers capture the smaller peak | With the change in oxygen half-saturation constant specified in the paper, nitrite peaks at 7.91 mg N/L against 8.76 mg N/L. OUR at minute 105 is still about half the published value. |
+
+[Summary and analysis](#summary) · [Why the simulations differ](#reproduction-gaps) · [Public Dash projects and instructions](#replay) · [Time series CSV](/files/moussa-2005/curves.csv) · [Initial states CSV](/files/moussa-2005/initial.csv) · [Curve metrics CSV](/files/moussa-2005/metrics.csv)
+
+## How to read the plots {#comparison}
+
+The references are the **eight AQUASIM curves labelled Model** in Figure 5 on p. 5087. Each column shows ammonium, nitrite, nitrate and oxygen uptake. The three initial nitrogen concentrations come from the corresponding intercepts. We used 28 experimental OUR markers at 30 days to estimate biomass. All comparisons below score the published simulations and exclude the experimental markers.
+
+We extracted 1,086 vertices from the PDF, interpolated linearly between consecutive vertices and compared the results with SIMPO at one-minute intervals. We applied no time shifts or smoothing. Estimated reading uncertainties are about 2 mg N/L, 5 mg O₂/(L·h) and 0.02 h. Uncertainty at a given time can be larger during steep transitions.
+
+**RMSE** is the root mean square error in the units of the vertical axis. Nitrogen comparisons cover minutes 0–240. The published OUR curves have a vertical segment at time zero, so the OUR plots and RMSE cover minutes 1–240. **NSE** is the Nash–Sutcliffe efficiency from the public Dash report. Values closer to 1 indicate closer agreement. The report also includes the first OUR vertex at time zero, 100.879 and 58.039 mg O₂/(L·h) for 30 and 100 days, respectively.
+
+Move the pointer over a plot, drag the slider or use the arrow keys to inspect all four variables at the same time. Select **SIMPO · Table 3 biomass** to compare the two initial conditions. Follow the SIMPO or Table 3 links under a plot to open the corresponding public result.
+
+## Figure 5, left · How much nitrite accumulates at 30 days? {#fig5-30}
+
+Table 3 gives steady-state biomass with predators but leaves the sampling time within the cycle unspecified. Select the Table 3 comparison and move the cursor to minute 79. The published ammonium concentration is down to 14.96 mg N/L. The Table 3 run still has 37.31 mg N/L. Slower ammonia oxidation leaves less nitrite to accumulate.
+
+<CurveComparison figure="5_30" />
+
+At **minute 110**, the published OUR is **81.42 mg O₂/(L·h)**. SIMPO gives **40.02** with the estimated biomass and **208.80** with Table 3. Ammonium is near zero in the published and estimated runs. The Table 3 run still has 5.63 mg N/L.
+
+The published nitrite curve stays at 31.88 mg N/L from minutes 73 to 83. With the estimated biomass, nitrite peaks at 29.92 mg N/L at minute 79, within that plateau. With Table 3, it reaches only 19.67 mg N/L.
+
+## Figure 5, right · Do the same biomass multipliers work at 100 days? {#fig5-100}
+
+We applied both multipliers to the **100-day biomass in Table 3** without refitting. Following Section 4.3.1, we increased the oxygen half-saturation constant for ammonia oxidizers, `KO_A`, from 1 to 3 mg O₂/L. This lowers the relative ammonia oxidation rate at a given dissolved oxygen concentration.
+
+<CurveComparison figure="5_100" />
+
+At **minute 105**, the published OUR is **98.62 mg O₂/(L·h)**. SIMPO gives **47.28** with the same multipliers and **225.18** with Table 3. The published ammonium concentration is still 1.92 mg N/L, compared with 0.49 mg N/L in the run with the multipliers.
+
+The nitrite panels have different vertical scales. At 100 days, the published curve stays at 8.76 mg N/L from minutes 38 to 71. With the multipliers, nitrite peaks at 7.91 mg N/L at minute 55. With Table 3, it peaks at 5.08 mg N/L. At both SRTs, the SIMPO peak with the multipliers falls within the published plateau. The clearest difference is peak height.
+
+## How to run these cases in SIMPO {#replay}
+
+You can view the saved public Dash results without signing in. The projects in each row share a reference DataSet and a BioModel. Only the initial concentrations of the two groups of nitrifiers differ. Check the versions used by each project in the [library catalogue](/resource/Catalog?doi=10.1016%2Fj.watres.2005.09.038).
+
+| Figure | Estimated biomass | Table 3 biomass | Reference DataSet |
+| --- | --- | --- | --- |
+| [Figure 5, left · 30 d](#fig5-30) | <a href={projectLinks['30']}>NH₄–N · #5149</a> | <a href={projectLinks['30_base']}>NH₄–N · #5151</a> | <a href={dataSetLinks['30']}>Reference curves · #4657</a> |
+| [Figure 5, right · 100 d](#fig5-100) | <a href={projectLinks['100']}>NH₄–N · #5150</a> | <a href={projectLinks['100_base']}>NH₄–N · #5152</a> | <a href={dataSetLinks['100']}>Reference curves · #4658</a> |
+
+**Measured in the Dash legend refers to the published simulations.** For the four targets, `Measured` contains readings from the published curves and Predicted displays `SBR.Predicted`. Under `SBR`, switch between `S_NH4`, `S_NO2`, `S_NO3` and `OUR`. Dissolved oxygen has a single assumed initial value and zero weight. Blank rows between reference readings specify output times.
+
+1. Sign in to Dash, open a project above and [clone it to your library](../Tutorials/Project/Create.mdx). The copy includes the selected biomass values. There is no need to estimate them again.
+2. Check `X_A`, `X_N`, `KO_A` and `KLa_reaction` in `Variable.Value` against the [initial conditions](#parameters) and [initial states CSV](/files/moussa-2005/initial.csv). Keep all 17 processes active, with no inflow, outflow or concentration constraints.
+3. Run a [dynamic simulation (SIM)](../Tutorials/Project/Calculation/Simulation.mdx) with Previous input interpolation, Forward Euler, **0.01%** relative step tolerance (0.0001 in the CLI) and **100%** output resolution. The four-hour run yields 1,441 times at ten-second intervals.
+4. Select `OUR` under `SBR`. Multiply the hours shown in Dash by 60 to get minutes. For example, project #5149 at 1 h 50 min should match the reading of 40.02 mg O₂/(L·h) at minute 110 in [Figure 5, left](#fig5-30).
+
+### Parameters and assumptions {#parameters}
+
+<span id="model" />The SBR cycle includes 10 minutes of filling, four hours of reaction, 80 minutes of settling and 30 minutes of decanting. Figure 5 starts at the end of filling. We simulate only the four-hour reaction in a completely mixed 2.5 L tank at 30 °C. The volume stays constant with no inflow, outflow or sludge wasting. SRT determines the initial solids composition and `KO_A`.
+
+| Initial state | SRT 30 d | SRT 100 d | Basis |
+| --- | ---: | ---: | --- |
+| NH₄–N / NO₂–N / NO₃–N (mg N/L) | 131.442 / 1.960 / 79.695 | 119.052 / 1.920 / 80.008 | Intercepts of the published curves |
+| Ammonia oxidizers `X_A` (mg COD/L) | 265 → 346.74 | 290 → 379.45 | Table 3 with predators → multiply by 1.308464 |
+| Nitrite oxidizers `X_N` (mg COD/L) | 127 → 143.19 | 153 → 172.51 | Table 3 with predators → multiply by 1.127510 |
+| Heterotrophs / predators / inert solids (mg COD/L) | 129 / 97 / 960 | 142 / 121 / 3570 | Table 3 |
+| Available substrate (mg COD/L) | 6 | 6 | Feed COD of 10 × 1.5/2.5, assuming no carryover or consumption during filling |
+| Dissolved oxygen (mg O₂/L) | 0.3 | 0.3 | Assumed residual oxygen, then free to change |
+| Nitrogen gas (mg N/L) | 0 | 0 | Net production from zero |
+
+- **Biomass estimation** used only the 28 experimental OUR markers at 30 days. We used SciPy’s LSODA and least squares offline, weighting the markers equally and bounding each multiplier at 0.5–1.6. We tried three starting guesses and kept the solution with the smallest sum of squared errors. The published simulation curves were excluded from the fit. We saved the initial states and ran all four projects in SIMPO without using Dash Estimation.
+- **Oxygen transfer** uses an assumed constant `KLa` of 150 h⁻¹, equivalent to `KLa_reaction` of 3,600 d⁻¹. The reference temperature is 30 °C, θ = 1 and freshwater oxygen saturation is about 7.56 mg O₂/L. The reported airflow of 120 L/h alone cannot determine the diffusive link between the AQUASIM gas and liquid compartments.
+
+<details>
+<summary>How do the library model, the appendix and the Figure 5 model differ?</summary>
+
+Model #2286 has 11 dynamic states, 17 biological processes and one algebraic output. One literal reading of the printed equations gave final OUR values of −33.50 and −42.86 mg O₂/(L·h). The following choices draw on the text and stoichiometry. The original AQUASIM project would be needed to confirm them.
+
+- The aerobic and anoxic switches in rows 3 and 4 of Appendix A follow rows 7 and 8. We use `-1/Y_H` for organic substrate in rows 9 and 10 and `1-1/Y_H` for oxygen in row 9. The oxygen equivalents are 48/14, 16/14 and 40/14.
+- Predation and predator decay follow the daily rates of 0.01 and 0.15 d⁻¹ in the text. Appendix B labels them per hour. We assume a heterotroph decay rate of 0.8 d⁻¹ and convert maintenance coefficients from mg/g to g/g.
+- In rows 14–16, the earlier model #668 multiplies each prey fraction by predator concentration. All four projects use #2286, which multiplies each fraction by the corresponding prey concentration as printed in Appendix A.
+- `S_OUR` multiplies the rate of each process per second by its oxygen coefficient, sums the contributions and multiplies by −3600 to give hourly biological oxygen uptake. The dissolved oxygen balance accounts separately for oxygen supplied by aeration.
+
+</details>
+
+<details>
+<summary>How did we check oxygen uptake and the material balances?</summary>
+
+Nitrogen and theoretical oxygen demand (ThOD) balances close in all four public projects. The inventory report marks `S_OUR` as `incomplete` because it is a rate. Summing the oxygen contributions from individual processes gives the same result as the algebraic output. The model omits explicit acid and base dosing and alkalinity, so it cannot verify the charge balance.
+
+</details>
+
+## Summary and analysis {#summary}
+
+**Nitrite shows the largest change in error relative to its range at both SRTs.** With the Table 3 biomass, ammonium first falls to 1 mg N/L or less 23 minutes later than the published curve in both the [30-day](#fig5-30) and [100-day](#fig5-100) reactors. With the estimated multipliers, it reaches that threshold 3 and 4 minutes earlier, respectively.
+
+To compare curves with different units, we divide the full-curve RMSE by the range of the published curve (maximum minus minimum). The table shows **the variable with the largest ratio in each project**. Nitrite ranks first in all four. The [curve metrics CSV](/files/moussa-2005/metrics.csv) includes every variable.
+
+**Weighted NSE** comes from the Dash report, with equal weights on the three nitrogen species and OUR. **Target NSE** scores one variable. Select the score to open its public result.
+
+| Case | Weighted NSE | Variable | Full-curve RMSE | RMSE / range | Target NSE |
+| --- | ---: | --- | ---: | ---: | ---: |
+| [30 d · Estimated](#fig5-30) | 0.99436 | NO₂–N | 1.47 mg N/L | 4.61% | <Nse project="30" target="S_NO2"/> |
+| [30 d · Table 3](#fig5-30) | 0.87381 | NO₂–N | 6.30 mg N/L | 19.78% | <Nse project="30_base" target="S_NO2"/> |
+| [100 d · Same multipliers](#fig5-100) | 0.99393 | NO₂–N | 0.48 mg N/L | 5.47% | <Nse project="100" target="S_NO2"/> |
+| [100 d · Table 3](#fig5-100) | 0.85790 | NO₂–N | 1.96 mg N/L | 22.37% | <Nse project="100_base" target="S_NO2"/> |
+
+### Why the simulations differ {#reproduction-gaps}
+
+Each row shows the time of the **largest absolute error** for one curve with the estimated multipliers. Higher and lower refer to SIMPO relative to the published simulation at the same time, using unrounded values. Select the figure to revisit the plots or the target NSE to open that variable in Dash.
+
+<div className={styles.gaps}>
+
+| Figure and variable | Target NSE | Difference from the published curve | Explanation and evidence |
+| --- | ---: | --- | --- |
+| [Figure 5, left · 30 d](#fig5-30)<br/>Ammonium | <Nse project="30" target="S_NH4"/> | 2.32 mg N/L lower at minute 92. | The published curve still shows 3.93 mg N/L. With more initial ammonia oxidizers, SIMPO reaches low concentrations earlier and has only 1.61 mg N/L left. |
+| [Figure 5, left · 30 d](#fig5-30)<br/>Nitrite | <Nse project="30" target="S_NO2"/> | 4.70 mg N/L lower at minute 102. | The largest gap comes after the peak. Nitrate is 4.54 mg N/L higher at the same time, consistent with earlier conversion of nitrite to nitrate. |
+| [Figure 5, left · 30 d](#fig5-30)<br/>Nitrate | <Nse project="30" target="S_NO3"/> | 4.78 mg N/L higher at minute 100. | Ammonium and nitrite are 0.86 and 4.04 mg N/L lower. The sums of the three nitrogen concentrations differ by only about 0.11 mg N/L. |
+| [Figure 5, left · 30 d](#fig5-30)<br/>Oxygen uptake | <Nse project="30" target="OUR"/> | 41.40 mg O₂/(L·h) lower at minute 110. | Ammonium is near zero in both runs, but nitrite still measures 10.91 and 8.98 mg N/L in the two simulations. Checking only the time of ammonium depletion would miss this gap in oxygen uptake. |
+| [Figure 5, right · 100 d](#fig5-100)<br/>Ammonium | <Nse project="100" target="S_NH4"/> | 3.03 mg N/L lower at minute 92. | The published curve still shows 9.73 mg N/L and SIMPO has 6.70 mg N/L. The same multipliers again bring ammonium to low concentrations earlier. |
+| [Figure 5, right · 100 d](#fig5-100)<br/>Nitrite | <Nse project="100" target="S_NO2"/> | 1.25 mg N/L lower at minute 71. | The published curve remains at 8.76 mg N/L while SIMPO has fallen to 7.51 mg N/L. The difference is within the estimated reading uncertainty. |
+| [Figure 5, right · 100 d](#fig5-100)<br/>Nitrate | <Nse project="100" target="S_NO3"/> | 3.32 mg N/L higher at minute 98. | Ammonium and nitrite are both lower, by about 2.59 mg N/L in total. Nitrate accumulates more quickly than in the published simulation. |
+| [Figure 5, right · 100 d](#fig5-100)<br/>Oxygen uptake | <Nse project="100" target="OUR"/> | 51.34 mg O₂/(L·h) lower at minute 105. | Ammonium and nitrite are both below 0.5 mg N/L in SIMPO. The published curves still show 1.92 and 0.96 mg N/L, respectively, and oxygen uptake declines later. |
+
+</div>
+
+**Why inspect the decline if the OUR scores exceed 0.99?** The 31 readings from minutes 90 to 120 account for **89.5% and 94.8%** of the total squared OUR error at 30 and 100 days. The long periods of high and low uptake make this short interval easy to miss in a full-curve score.
+
+**Can these data determine the initial biomass uniquely?** Repeating the offline fit with `KLa` set to 80, 150 and 300 h⁻¹ gives initial ammonia oxidizer concentrations of 389.96, 346.74 and 334.96 mg COD/L at 30 days. The corresponding RMSE values against the 28 experimental OUR markers are close at 16.71, 16.15 and 16.02 mg O₂/(L·h). These errors describe the sensitivity of the biomass estimate to oxygen transfer.
+
+Separating the effects of oxygen transfer and biomass would require the actual transfer settings, dissolved oxygen records during reaction and active biomass concentrations after filling. Figure 5 tests four hours of reaction from given initial conditions. It cannot establish whether repeated cycles would reach the published steady state.
+
+For another way to check oxygen uptake, see [Figure 5 in Ni et al. (2008)](./NiFang2008.mdx#oxygen-balance). That case compares the area under the OUR curve with the oxygen demand inferred from changes in substrate and products.

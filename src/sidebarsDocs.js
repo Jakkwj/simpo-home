@@ -597,12 +597,14 @@ const sidebars = {
             type: 'generated-index',
             description: 'Compare SIMPO simulations with the curves published in the original papers.',
           },
+          // Newest publication year first.
           items: [
+            'CaseStudy/Deng2021',
+            'CaseStudy/Xu2016',
+            'CaseStudy/PanNi2013',
             'CaseStudy/NiYu2008',
             'CaseStudy/NiFang2008',
-            'CaseStudy/PanNi2013',
-            'CaseStudy/Xu2016',
-            'CaseStudy/Deng2021',
+            'CaseStudy/Moussa2005',
           ],
         },
       ],
