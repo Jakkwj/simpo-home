@@ -32,6 +32,33 @@ function Flowsheet() {
   );
 }
 
+function TreatmentPlant() {
+  return (
+    <svg
+      className={styles.art}
+      viewBox="0 0 90 58"
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinejoin="round"
+      strokeLinecap="round"
+    >
+      <path d="M10 32V15L33 6v9l22-9v26Z" fill="var(--tank)" />
+      <path d="M17 21h5m6 0h5m6 0h5" strokeWidth="3" />
+      <path d="M3 47h82" />
+      <g stroke="var(--aqua)">
+        <path d="M30 30v10a27 8 0 0 0 54 0V30" fill="var(--water)" />
+        <ellipse cx="57" cy="30" rx="27" ry="8" fill="var(--top)" />
+        <ellipse cx="57" cy="30" rx="21" ry="4.5" fill="var(--water)" />
+        <path d="M57 22v8l25 2M57 30l-24-3" />
+        <circle cx="57" cy="30" r="2.3" fill="var(--top)" />
+      </g>
+      <path d="M4 33q4-4 8 0t8 0t8 0M4 39q4-4 8 0t8 0t8 0" stroke="var(--aqua)" />
+    </svg>
+  );
+}
+
 function Curves() {
   return (
     <svg
@@ -83,7 +110,21 @@ export default function CaseBanner() {
           </strong>
           <span>
             <Translate id="home.cases.bsm1.text">
-              Compare effluent quality with and without feedback control.
+              Compare open- and closed-loop effluent quality.
+            </Translate>
+          </span>
+        </span>
+        <FiChevronRight aria-hidden="true" />
+      </Link>
+      <Link className={styles.item} to="/docs/category/wwtp">
+        <TreatmentPlant />
+        <span>
+          <strong>
+            <Translate id="home.cases.wwtp">WWTP</Translate>
+          </strong>
+          <span>
+            <Translate id="home.cases.wwtp.text">
+              Compare simulations with plant measurements.
             </Translate>
           </span>
         </span>

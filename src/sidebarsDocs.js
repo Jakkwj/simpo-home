@@ -563,17 +563,19 @@ const sidebars = {
       link: {
         type: 'generated-index',
         slug: '/category/case-study',
-        description: 'Use SIMPO to work through modelling exercises, run the BSM1 benchmark, and reproduce published results.',
+        description: 'Explore modelling exercises, the BSM1 benchmark, wastewater treatment plants and paper reproductions in SIMPO.',
       },
       items: [
         {
           type: 'category',
           label: 'AQUASIM',
+          collapsed: false,
           items: ['CaseStudy/AQUASIM/T2P17'],
         },
         {
           type: 'category',
           label: 'Biological Wastewater Treatment: Examples and Exercises',
+          collapsed: false,
           className: 'case-textbook',
           items: [
             'CaseStudy/Biological Wastewater Treatment: Examples and Exercises/BWTEE 2.3.4',
@@ -582,11 +584,25 @@ const sidebars = {
         {
           type: 'category',
           label: 'BSM1',
+          collapsed: false,
           link: { type: 'doc', id: 'CaseStudy/BSM1' },
           items: [
             'CaseStudy/BSM1/Setup',
             'CaseStudy/BSM1/Assessment',
             'CaseStudy/BSM1/Results',
+          ],
+        },
+        {
+          type: 'category',
+          label: 'WWTP',
+          collapsed: false,
+          link: {
+            type: 'generated-index',
+            slug: '/category/wwtp',
+            description: 'Compare wastewater treatment plant (WWTP) simulations with measurements from full-scale plants.',
+          },
+          items: [
+            'CaseStudy/Loaiza2007',
           ],
         },
         {
@@ -597,8 +613,8 @@ const sidebars = {
             type: 'generated-index',
             description: 'Compare SIMPO simulations with the curves published in the original papers.',
           },
-          // Newest publication year first.
           items: [
+            // Newest publication year first.
             'CaseStudy/Deng2021',
             'CaseStudy/Xu2016',
             'CaseStudy/PanNi2013',

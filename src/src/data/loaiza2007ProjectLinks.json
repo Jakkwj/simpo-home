@@ -1,0 +1,5 @@
+{
+  "steady": "https://dash.simpowater.com/dashboard/projects/public/name/Loaiza2007_Noreste_Steady/id/9480/did/9474?result=simulation&tank=C1_10&target=COD",
+  "hour": "https://dash.simpowater.com/dashboard/projects/public/name/Loaiza2007_Noreste_Hourly/id/9481/did/9475?result=simulation&tank=C1_10&target=COD",
+  "day": "https://dash.simpowater.com/dashboard/projects/public/name/Loaiza2007_Noreste_Daily/id/9482/did/9476?result=simulation&tank=C1_10&target=COD"
+}

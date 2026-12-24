@@ -1,0 +1,130 @@
+---
+title: Reproducing GPS-X results for the Noreste plant with ASM1
+sidebar_label: Noreste plant · ASM1
+description: Compare SIMPO and GPS-X at the Noreste wastewater treatment plant using steady-state results, 24 hourly grab samples and seven daily composites. Check both simulations against field measurements.
+---
+
+import projectLinks from '@site/src/data/loaiza2007ProjectLinks.json';
+import dataSetLinks from '@site/src/data/loaiza2007DataSetLinks.json';
+import PublicResultLink from '@site/src/components/PublicResultLink';
+import styles from '@site/src/components/CurveMetrics/styles.module.css';
+import Comparison, {Results} from '@site/src/components/Loaiza2007';
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment';
+
+<PreviewFragment />
+
+# Reproducing GPS-X results for the Noreste plant with ASM1
+
+> Loaiza Navía, J. L. (2007). [Modelación del Proceso de Lodos Activados en la Planta de Tratamiento de Aguas Residuales Noreste, del Área Metropolitana de Monterrey, NL](https://ri.uaemex.mx/handle/20.500.11799/94531). Doctoral thesis, Universidad Autónoma del Estado de México.
+
+Train B at the Noreste wastewater treatment plant in Monterrey, Mexico has two parallel biological treatment lines feeding a shared clarifier. Loaiza Navía (2007) modelled train B in GPS-X and reported steady-state results, seven daily composites and hourly grab samples from one day of that week.
+
+:::info[SIMPO library · Loaiza Navía (2007)]
+
+[ASM1 BioModel #2199 v2](https://dash.simpowater.com/dashboard/biomodels/public/name/ASM1/id/2199/did/34?lang=en-US) · [Three public Projects, DataSets and replay steps](#replay)
+
+:::
+
+**Can one ASM1 layout reproduce the published GPS-X effluent curves?** All four steady-state concentrations are within 1 mg/L of GPS-X. The daily COD and hourly solids profiles agree closely. Differences are larger for hourly COD and ammonia.
+
+| Figure or table | Agreement with GPS-X | Key condition |
+| --- | --- | --- |
+| [Table 9.12 · Steady state](#table9-12) | COD differs by 0.25 mg/L and TSS by 0.03 mg/L | Infer the equivalent feed layer from the separate clarifier tests in Table 9.5. |
+| [Figure 9.8 · Seven days](#fig9-8) | COD NSE of 0.898 | Use the weekly soluble COD fraction and combine six samples per day. |
+| [Figures 9.13–9.17 · Hourly](#fig9-13) | TSS and VSS NSE of 0.901 and 0.875 | Use influent concentrations from Appendix A1 and flow factors from Table 9.15. |
+
+[Summary](#summary) · [Differences and causes](#reproduction-gaps) · [Parameters and assumptions](#parameters) · [Public Dash Projects and replay steps](#replay)
+
+## How to read the figures {#comparison}
+
+GPS-X curves are estimates digitized from Figures 9.8 and 9.13–9.17. Measurements come from Table 6.3 and Appendix A1. Move the cursor below each group to compare all variables at the same time. Select **SIMPO** beneath a plot to open the corresponding effluent variable in Dash.
+
+**Nash–Sutcliffe efficiency (NSE)** approaches 1 as the curves agree. A negative score means a larger sum of squared errors than predicting the reference mean throughout. We calculate NSE separately against GPS-X and against measurements. The daily scores require composites of the simulated values. Pointwise scores at the window ends in Dash answer a different question.
+
+## Table 9.12 · How does clarifier feed depth affect steady state? {#table9-12}
+
+The model follows wastewater from the grit removal outlet to the secondary clarifier outlet. The measurements represent combined plant effluent before disinfection and serve as a proxy for train B. The table compares steady-state results with the same week's means in mg/L, or mg N/L for nitrogen.
+
+| Effluent | SIMPO | Published GPS-X | Measured mean |
+| --- | ---: | ---: | ---: |
+| Total COD | <PublicResultLink project={projectLinks.steady} target="COD" panel="Table 9.12" label="69.37"/> | 69.12 | 71.23 |
+| TSS | <PublicResultLink project={projectLinks.steady} target="TSS" panel="Table 9.12" label="22.53"/> | 22.50 | 22.65 |
+| Ammonia nitrogen | <PublicResultLink project={projectLinks.steady} target="S_NHx" panel="Table 9.12" label="21.94"/> | 21.00 | 23.61 |
+| TKN | <PublicResultLink project={projectLinks.steady} target="TKN" panel="Table 9.12" label="23.84"/> | 23.10 | 27.63 |
+
+The thesis does not specify the feed layer. In a separate ten-layer Takács clarifier test at both conditions in Table 9.5, feeding the fourth layer from the bottom gave effluent TSS of 17.76 and 22.42 mg/L. The table reports 17.77 and 22.42 mg/L. Feeding the sixth layer gave 24.60 and 31.15 mg/L. All three projects use the fourth layer as an inferred equivalent position.
+
+## Figure 9.8 · Did both models capture the measured COD minimum? {#fig9-8}
+
+For 29–30 November, SIMPO predicted **67.03 mg/L** of effluent COD. The GPS-X curve reads about **67.12 mg/L**. Both models put the weekly minimum on the day the plant recorded its maximum of **73.46 mg/L**.
+
+<Comparison period="day"/>
+
+From 27 November to 4 December, hold each day's influent concentrations from 06:00 and use the weekly mean flow. The plant used flow-weighted samples. Individual flows were unavailable, so average simulated values at hours 4, 8, 12, 16, 20 and 24 equally. Match GPS-X days 1–8 to SIMPO days 0–7 using the influent steps in Figure 9.7. Conflicting years in the thesis limit the labels to month and day.
+
+- The daily GPS-X TSS range of 0.045 mg/L is smaller than a single pixel in Figure 9.8 (0.272 mg/L). The model-to-model NSE is omitted.
+- Figure 9.8 labels a curve as TKN, but every NTK value in Table 9.14 matches the ammonia column in Table 6.3. This leaves daily nitrogen ambiguous. A separate daily VSS curve was unavailable. TKN excludes nitrate and nitrite.
+
+## Figures 9.13–9.17 · Which hourly patterns agree? {#fig9-13}
+
+SIMPO predicts peak TSS, VSS and COD at 18:00, one hour before GPS-X. Both models place peak ammonia and total Kjeldahl nitrogen (TKN) at 18:00. Move the cursor to 03:00 the next day to see both ammonia predictions below the measured 22 mg N/L.
+
+<Comparison period="hour"/>
+
+The 24 samples from 07:00 on 30 November to 06:00 on 1 December include the initial point. Take concentrations from Appendix A1 and multiply flow factors in Table 9.15 by 602.08 L/s. Interpolate inputs linearly and sample on the hour. Both dynamic runs use forward Euler with a 1% step tolerance.
+
+## How to rerun the case in SIMPO {#replay}
+
+| Figure or table | Public Dash Project | Public DataSet | Calculation settings |
+| --- | --- | --- | --- |
+| [Table 9.12](#table9-12) | <PublicResultLink project={projectLinks.steady} target="COD" panel="Table 9.12" label="Steady · #9480"/> | <a href={dataSetLinks.steady + "?lang=en-US"} target="_blank" rel="noopener noreferrer">Weekly mean · #8986</a> | Steady state, previous-value averaging |
+| [Fig. 9.8](#fig9-8) | <PublicResultLink project={projectLinks.day} target="COD" panel="Fig. 9.8" label="Seven days · #9482"/> | <a href={dataSetLinks.day + "?lang=en-US"} target="_blank" rel="noopener noreferrer">7 composites · #8988</a> | Dynamic, 168 h, previous |
+| [Figs. 9.13–9.17](#fig9-13) | <PublicResultLink project={projectLinks.hour} target="COD" panel="Figs. 9.13–9.17" label="Hourly · #9481"/> | <a href={dataSetLinks.hour + "?lang=en-US"} target="_blank" rel="noopener noreferrer">24 grab samples · #8987</a> | Dynamic, 23 h, linear |
+
+1. Sign in to Dash and [clone the selected Project to your library](../Tutorials/Project/Create.mdx). Keep its saved initial state, eight DO constraints and influent settings.
+2. Run [Simulation (SIM)](../Tutorials/Project/Calculation/Simulation.mdx) with the mode and interpolation in the table. Select Forward Euler, **1%** step tolerance (0.01 in the CLI) and **100%** output resolution.
+3. Read the outlet at the top layer, `C1_10`. For the hourly comparison, select the 24 full hours from 1,381 output times. For the seven-day run, select 42 samples from 1,687 times and form daily composites.
+
+### Parameters and assumptions {#parameters}
+
+Two parallel lines of completely mixed tanks in series discharge to a shared clarifier. The combined biological volume of 22,470 m³ gives a nominal retention time of 10.66 hours at the mean influent flow.
+
+| Unit | Volume or flow | Constraints and assumptions |
+| --- | --- | --- |
+| Five central tanks | 2,180 + 4 × 3,912.5 m³ | Fixed DO of 0.160, 0.431, 0.567, 0.634 and 0.786 mg/L in sequence |
+| Three side tanks | 3,040 + 800 + 800 m³ | DO of 0.255, 0.620 and 0.620 mg/L. Recycle of 6,288 m³/d from the second to the first tank based on Figure 8.7 |
+| Clarifier | 2,791.31 m² and 6,970 m³ | Calibrated return and waste sludge flows of 32,000 and 2,200 m³/d |
+| Train B influent | Weekly mean of 50,569 m³/d | Fixed side flow of 12,353.65 m³/d. The central line takes all hourly variation |
+
+ASM1 v2 uses a heterotrophic decay rate of 0.20 d⁻¹ and a maximum autotrophic growth rate of 0.40 d⁻¹. The recorded temperature was 24.3 °C. These rate expressions apply no automatic temperature correction. Nitrifier biomass reached zero at steady state and remained there throughout both dynamic runs. This week cannot identify nitrification kinetics.
+
+1. **Fractionate the influent.** Use the soluble share of total COD from Table 9.2, 127.08/580.44. Following Table 9.11, assign 32% of soluble COD to the inert fraction and initially assign 40% of particulate COD to the biodegradable fraction. Where organic nitrogen is insufficient, shift the excess inert particulate COD to biodegradable particles. This preserves total COD, ammonia and TKN at each sample. Use filtered TKN for daily inputs and the weekly soluble share of biodegradable organic nitrogen for hourly samples where filtered TKN is missing.
+2. **Calculate the initial state.** A search over 25 pairs weighted ammonia and TKN NSE equally from 07:00 to 23:00. It gave `q_OHO_am = 0.020` and `iNXi = 0.038` with `iNSi = 0.010`. Recalculate the weekly mean steady state with these settings and start each dynamic run independently from the same 234 values. The separate steady-state comparison uses an ammonification coefficient of 0.080. Substituting its final state changes the curves.
+
+## Summary and interpretation {#summary}
+
+The last three columns give the Nash–Sutcliffe efficiency (NSE) relative to the series named after “vs”. A score of 1 means exact agreement. Negative scores indicate a larger sum of squared errors than predicting the reference mean throughout. Mean absolute differences between the models are in mg/L, or mg N/L for nitrogen.
+
+<Results />
+
+The daily COD score against GPS-X is **0.898**. The mean absolute difference corresponds to about one pixel on the published graph. Hourly TSS and VSS peak one hour earlier in SIMPO. Against measurements, both models have negative NSE for daily COD, hourly ammonia and hourly total Kjeldahl nitrogen (TKN). The hourly samples fall within the same monitoring week, so this comparison cannot establish predictive performance in another period.
+
+### Differences and causes {#reproduction-gaps}
+
+The table shows the largest absolute differences between SIMPO and GPS-X at matching times. The records leave some operating conditions uncertain and cannot isolate a single cause for each difference.
+
+<div className={styles.gaps}>
+
+| Figure and variable | NSE | SIMPO deviation | Evidence and limitations |
+| --- | ---: | --- | --- |
+| [Fig. 9.8 · COD](#fig9-8) | 0.898 | 0.92 mg/L lower on day 1 | The first input step in Figure 9.7 resembles the last day. The preceding influent history remains uncertain. |
+| [Fig. 9.8 · TSS](#fig9-8) | — | 0.10 mg/L higher on day 7 | The difference is smaller than the resolution of the graph. |
+| [Fig. 9.13 · TSS](#fig9-13) | 0.901 | 2.03 mg/L higher at 11:00 | Peak times differ by one hour. |
+| [Fig. 9.14 · VSS](#fig9-13) | 0.875 | 1.80 mg/L higher at 11:00 | VSS varies with TSS and depends on the conversion from particulate COD to solids. |
+| [Fig. 9.15 · TKN](#fig9-13) | 0.677 | 1.85 mg N/L higher at 10:00 | Without hourly filtered TKN, organic nitrogen was partitioned using the weekly soluble fraction. |
+| [Fig. 9.16 · Ammonia](#fig9-13) | 0.374 | 1.39 mg N/L lower at 03:00 | The ammonification parameter was selected on 07:00–23:00 data. Overnight predictions remain low. |
+| [Fig. 9.17 · COD](#fig9-13) | 0.391 | 7.30 mg/L higher at 11:00 | The soluble fraction was fixed because hourly filtered COD was unavailable. |
+
+</div>
+
+The model lacks a separate nitrogen gas pathway and may issue elemental balance warnings. The original balances exceeded tolerance for hourly `X_OHO` and daily `S_NOx` and `X_B_Org_N`. After independently integrating the influent and estimating particle redistribution in the clarifier, maximum residuals were about 0.037% and 0.00143% of the reported inputs plus outputs, respectively. This diagnostic left the predictions unchanged.

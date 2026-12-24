@@ -76,8 +76,16 @@
     "description": "The label for category Case Study in sidebar cases"
   },
   "sidebar.cases.category.Case Study.link.generated-index.description": {
-    "message": "用 SIMPO 完成建模练习、运行 BSM1 基准测试并复现论文结果。",
+    "message": "用 SIMPO 完成建模练习、运行 BSM1 基准测试、模拟实际污水厂并复现论文结果。",
     "description": "The generated-index page description for category Case Study in sidebar cases"
+  },
+  "sidebar.cases.category.WWTP": {
+    "message": "WWTP",
+    "description": "The label for category WWTP in sidebar cases"
+  },
+  "sidebar.cases.category.WWTP.link.generated-index.description": {
+    "message": "将污水处理厂（WWTP）的模拟结果与水厂实测数据对照。",
+    "description": "The generated-index page description for category WWTP in sidebar cases"
   },
   "sidebar.cases.category.Paper Reproductions": {
     "message": "论文复现",

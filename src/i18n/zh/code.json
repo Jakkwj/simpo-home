@@ -346,13 +346,19 @@
     "message": "BSM1 基准测试"
   },
   "home.cases.bsm1.text": {
-    "message": "比较开环与闭环控制下的出水水质"
+    "message": "比较开环与闭环出水水质"
+  },
+  "home.cases.wwtp": {
+    "message": "WWTP"
+  },
+  "home.cases.wwtp.text": {
+    "message": "对比污水厂实测与模拟值"
   },
   "home.cases.papers": {
     "message": "论文复现"
   },
   "home.cases.papers.text": {
-    "message": "将模拟曲线与论文结果逐一对照"
+    "message": "对照模拟曲线与论文结果"
   },
   "Quick Start": {
     "message": "快速入门"

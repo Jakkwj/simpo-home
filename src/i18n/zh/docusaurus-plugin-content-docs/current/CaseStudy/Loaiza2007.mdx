@@ -1,0 +1,130 @@
+---
+title: 用 ASM1 复现 Noreste 污水厂的 GPS-X 模拟
+sidebar_label: Noreste 污水厂
+description: 对照蒙特雷 Noreste 污水厂的稳态结果、24 个小时单样和 7 个日混合样，比较 SIMPO 与 GPS-X 的出水曲线，并分别核查两者与实测的差距。
+---
+
+import projectLinks from '@site/src/data/loaiza2007ProjectLinks.json';
+import dataSetLinks from '@site/src/data/loaiza2007DataSetLinks.json';
+import PublicResultLink from '@site/src/components/PublicResultLink';
+import styles from '@site/src/components/CurveMetrics/styles.module.css';
+import Comparison, {Results} from '@site/src/components/Loaiza2007';
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment';
+
+<PreviewFragment />
+
+# 用 ASM1 复现 Noreste 污水厂的 GPS-X 模拟
+
+> Loaiza Navía, J. L. (2007). [Modelación del Proceso de Lodos Activados en la Planta de Tratamiento de Aguas Residuales Noreste, del Área Metropolitana de Monterrey, NL](https://ri.uaemex.mx/handle/20.500.11799/94531). Universidad Autónoma del Estado de México，博士论文。
+
+墨西哥蒙特雷 Noreste 污水厂的 B 侧有两条并联生化处理线，共用二沉池。Loaiza Navía（2007）用 GPS-X 模拟了 B 侧半厂，并给出了稳态结果、一周的日混合样和其中一天的逐时单样。
+
+:::info[SIMPO 资料库 · Loaiza Navía（2007）]
+
+[生化模型 ASM1 #2199 v2](https://dash.simpowater.com/dashboard/biomodels/public/name/ASM1/id/2199/did/34?lang=zh-CN) · [三组公开项目、数据集与重跑步骤](#replay)
+
+:::
+
+**能否用同一套 ASM1 和池体布置复现原文的 GPS-X 出水曲线？** 稳态四项出水与原文相差均小于 1 mg/L。七日 COD 和逐时悬浮物的走势接近，逐时 COD 和氨氮的偏差较大。
+
+| 原图或表 | 可复现程度 | 决定结果的条件 |
+| --- | --- | --- |
+| [表 9.12 · 稳态](#table9-12) | COD 相差 0.25 mg/L，TSS 相差 0.03 mg/L | 用表 9.5 的单池工况确定等效进泥层。 |
+| [图 9.8 · 七日](#fig9-8) | COD 的 NSE 为 0.898 | 按周均比例拆分进水 COD，每天合成六次取样。 |
+| [图 9.13–9.17 · 逐时](#fig9-13) | TSS、VSS 的 NSE 分别为 0.901、0.875 | 逐时采用附表 A1 的进水浓度和表 9.15 的流量系数。 |
+
+[汇总比较与分析](#summary) · [复现偏差与原因](#reproduction-gaps) · [模型参数与假设](#parameters) · [Dash 公开项目与重跑步骤](#replay)
+
+## 怎样读这些图？ {#comparison}
+
+GPS-X 曲线来自论文图 9.8 和图 9.13–9.17 的读图值，实测点取自表 6.3 和附表 A1。拖动每组下方的时间游标，可以同时查看各指标在相同采样时刻的数值。点击图下的 **SIMPO** 可在 Dash 打开相应出水指标。
+
+**纳什效率系数（NSE）** 越接近 1，曲线越接近参照。负值表示预测误差平方和超过直接采用参照序列均值的结果。下文分别以 GPS-X 和实测为参照，由配对数据重算 NSE。日样经过合成，不能用 Dash 的窗末瞬时值直接评分。
+
+## 表 9.12 · 稳态出水为什么对进泥层敏感？ {#table9-12}
+
+建模范围从沉砂后进水到二沉池出水。论文出水样取自消毒前的全厂混合出水，作为 B 侧的近似参照。下表为同周稳态对照，浓度单位为 mg/L，氮以 mg N/L 计。
+
+| 出水 | SIMPO | 论文 GPS-X | 实测周均 |
+| --- | ---: | ---: | ---: |
+| 总 COD | <PublicResultLink project={projectLinks.steady} target="COD" panel="表 9.12" label="69.37"/> | 69.12 | 71.23 |
+| TSS | <PublicResultLink project={projectLinks.steady} target="TSS" panel="表 9.12" label="22.53"/> | 22.50 | 22.65 |
+| 氨氮 | <PublicResultLink project={projectLinks.steady} target="S_NHx" panel="表 9.12" label="21.94"/> | 21.00 | 23.61 |
+| 凯氏氮 | <PublicResultLink project={projectLinks.steady} target="TKN" panel="表 9.12" label="23.84"/> | 23.10 | 27.63 |
+
+论文未给出二沉池的进水层号。按表 9.5 的两组工况单独计算十层 Takács 二沉池，从底部第 4 层进水得到 17.76 和 22.42 mg/L 的出水 TSS，与原表 17.77 和 22.42 mg/L 接近。若用第 6 层，结果升至 24.60 和 31.15 mg/L。因此三个方案都采用底起第 4 层作为等效位置。
+
+## 图 9.8 · 七日 COD 的低谷与实测一致吗？ {#fig9-8}
+
+11 月 29 日至 30 日，SIMPO 算出的出水 COD 为 **67.03 mg/L**，论文的 GPS-X 曲线约为 **67.12 mg/L**。两个模型都在这一天给出全周最低值，实测却是全周最高的 **73.46 mg/L**。
+
+<Comparison period="day"/>
+
+从 11 月 27 日至 12 月 4 日，每天 06 时起保持当天进水浓度和周均流量。原文按流量混合，缺各次实测流量，模拟按窗内第 4、8、12、16、20、24 小时的六次出水等权平均。按图 9.7 进水阶梯的顺序，将 GPS-X 第 1–8 天与 SIMPO 第 0–7 天对齐。论文对年份的记载有冲突，仅标月日。
+
+- 日 TSS 的 GPS-X 读图极差只有 0.045 mg/L，小于图 9.8 一个像素对应的 0.272 mg/L，模型间趋势一栏留空。
+- 图 9.8 标注凯氏氮（TKN），表 9.14 的 NTK 列却与表 6.3 的氨氮逐项相同。日氮指标含义无法确认，日 VSS 也缺少独立曲线。凯氏氮不等于总氮。
+
+## 图 9.13–9.17 · 哪些指标能重现逐时变化？ {#fig9-13}
+
+SIMPO 的悬浮物、挥发性悬浮物和 COD 都在 18 时达到峰值，比 GPS-X 早一小时。两模型的氨氮和凯氏氮（TKN）都在 18 时达到峰值。把游标拖到次日 03 时，两条氨氮曲线都低于实测的 22 mg N/L。
+
+<Comparison period="hour"/>
+
+11 月 30 日 07 时至次日 06 时共 24 个单样，含初始点。浓度取附表 A1，流量按表 9.15 系数乘以 602.08 L/s。进水线性插值，整点取出水。两组动态均用前向欧拉法，步长容差 1%。
+
+## 如何在 SIMPO 中重跑？ {#replay}
+
+| 原图或表 | Dash 公开项目 | 公开数据集 | 计算设置 |
+| --- | --- | --- | --- |
+| [表 9.12](#table9-12) | <PublicResultLink project={projectLinks.steady} target="COD" panel="表 9.12" label="稳态 · #9480"/> | <a href={dataSetLinks.steady + "?lang=zh-CN"} target="_blank" rel="noopener noreferrer">周均 · #8986</a> | 稳态，前值保持平均 |
+| [图 9.8](#fig9-8) | <PublicResultLink project={projectLinks.day} target="COD" panel="图 9.8" label="七日 · #9482"/> | <a href={dataSetLinks.day + "?lang=zh-CN"} target="_blank" rel="noopener noreferrer">7 个混合样 · #8988</a> | 动态 168 h，前值保持 |
+| [图 9.13–9.17](#fig9-13) | <PublicResultLink project={projectLinks.hour} target="COD" panel="图 9.13–9.17" label="逐时 · #9481"/> | <a href={dataSetLinks.hour + "?lang=zh-CN"} target="_blank" rel="noopener noreferrer">24 个单样 · #8987</a> | 动态 23 h，线性插值 |
+
+1. 登录 Dash，打开上表项目并[克隆到个人资源库](../Tutorials/Project/Create.mdx)。保留已保存的初值、八个 DO 约束和进水设置。
+2. 选择[模拟（SIM）](../Tutorials/Project/Calculation/Simulation.mdx)，按表选择模式和插值。求解器为 Forward Euler，步长容差 **1%**（CLI 取 0.01），输出分辨率 **100%**。
+3. 查看二沉池顶层 `C1_10` 的出水。逐时结果在 1,381 个时刻中取 24 个整点，七日结果在 1,687 个时刻中取 42 个分样，再按日合成。
+
+### 采用了哪些参数和假设？ {#parameters}
+
+中央线和侧线并联，各自用串联完全混合池表示。两路混合液汇入共用二沉池，生化池总容积为 22,470 m³。按原水流量计算的名义水力停留时间为 10.66 小时。
+
+| 单元 | 容积或流量 | 约束和假设 |
+| --- | --- | --- |
+| 中央线 5 池 | 2,180 + 4 × 3,912.5 m³ | 依次固定 DO 为 0.160、0.431、0.567、0.634、0.786 mg/L |
+| 侧线 3 池 | 3,040 + 800 + 800 m³ | DO 为 0.255、0.620、0.620 mg/L。按图 8.7 从第二池回到第一池 6,288 m³/d |
+| 二沉池 | 2,791.31 m²，6,970 m³ | 回流污泥 32,000 m³/d，排泥 2,200 m³/d，均取论文校准值 |
+| B 侧进水 | 周均 50,569 m³/d | 侧线固定 12,353.65 m³/d，小时流量变化均分配至中央线 |
+
+采用 ASM1 v2，异养菌衰减速率为 0.20 d⁻¹，自养菌最大生长速率为 0.40 d⁻¹。记录水温 24.3 ℃，该版本速率式未自动作温度修正。稳态及动态计算中硝化菌浓度均为零，该周数据不足以识别硝化动力学参数。
+
+1. **分配进水。** 按表 9.2 取总 COD 的 127.08/580.44 作为可溶部分。按表 9.11 将可溶部分的 32% 分给惰性 COD，颗粒部分的 40% 先分给可降解 COD。若剩余有机氮不足，等量把部分惰性颗粒 COD 转入可降解颗粒，逐点保持总 COD、氨氮和 TKN。日样使用过滤 TKN，小时样缺此项，按周均可降解有机氮的溶解比例分配。
+2. **重算初值。** 在 25 组参数中，按 07–23 时的氨氮与凯氏氮 NSE 等权选出氨化系数 `q_OHO_am = 0.020` 和惰性颗粒含氮系数 `iNXi = 0.038`，并取 `iNSi = 0.010`。用这组设置重新求周均稳态，两个动态方案从同一组 234 个初值独立启动。展示用稳态方案的氨化系数为 0.080，直接接续其终值会改变结果。
+
+## 汇总比较与分析 {#summary}
+
+表中最后三列为纳什效率系数（NSE），列名中“对”后面的一组数据是计算基准。1 表示完全一致，负值表示误差平方和超过直接采用参照序列均值的结果。两模型平均绝对差的单位为 mg/L，氮指标以 mg N/L 计。
+
+<Results />
+
+七日 COD 以 GPS-X 为参照的 NSE 为 **0.898**，两条曲线平均相差约一个图像像素。逐时 TSS 和 VSS 的峰值都比 GPS-X 早一小时。对实测而言，两模型的七日 COD、逐时氨氮和凯氏氮 NSE 都为负。小时样来自同一监测周，这组数据无法检验模型对其他时段的预测能力。
+
+### 复现偏差与原因 {#reproduction-gaps}
+
+下表按同一时刻比较 SIMPO 与 GPS-X，列出各指标的最大绝对差。部分运行条件只能从论文推断，现有数据无法把偏差归因于某一个参数。
+
+<div className={styles.gaps}>
+
+| 原图与指标 | NSE | 复现偏差 | 原因与依据 |
+| --- | ---: | --- | --- |
+| [图 9.8 · COD](#fig9-8) | 0.898 | 首日低 0.92 mg/L | 图 9.7 首段进水与末日相符。两模型启动前的进水历史无法完全核对。 |
+| [图 9.8 · TSS](#fig9-8) | — | 末日高 0.10 mg/L | 小于图线的读数分辨率。 |
+| [图 9.13 · TSS](#fig9-13) | 0.901 | 11 时高 2.03 mg/L | 两模型的出水悬浮物峰值相差一小时。 |
+| [图 9.14 · VSS](#fig9-13) | 0.875 | 11 时高 1.80 mg/L | VSS 随 TSS 同时变化，依赖颗粒 COD 到固体的换算。 |
+| [图 9.15 · TKN](#fig9-13) | 0.677 | 10 时高 1.85 mg N/L | 缺逐时过滤 TKN，溶解有机氮按周均比例分配。 |
+| [图 9.16 · 氨氮](#fig9-13) | 0.374 | 次日 03 时低 1.39 mg N/L | 氨化参数只用 07–23 时数据筛选，夜间持续偏低。 |
+| [图 9.17 · COD](#fig9-13) | 0.391 | 11 时高 7.30 mg/L | 缺逐时过滤 COD，采用固定可溶比例。 |
+
+</div>
+
+原模型缺少独立的氮气通道，加载时可能出现元素平衡警告。原始收支报告中，逐时方案的 `X_OHO` 和七日方案的 `S_NOx`、`X_B_Org_N` 超差。重新对进水积分并估算二沉池颗粒重分配后，最大残差占原报告总输入和总输出之和的比例分别约为 0.037% 和 0.00143%。这项复核只用于诊断，模拟值保持不变。
