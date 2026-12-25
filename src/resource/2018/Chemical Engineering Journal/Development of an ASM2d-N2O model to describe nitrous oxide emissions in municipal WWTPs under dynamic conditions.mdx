@@ -20,7 +20,7 @@ By Theoni Maria Massara, Borja Solís, Albert Guisasola, Evina Katsou and Juan A
 
 [A later application at the Girona wastewater treatment plant (Solís et al., 2022)](/docs/CaseStudy/Solis2022#parameters) draws on these reactions. The two studies use different layouts, influents and parameter values.
 
-[BioModel #2294 v1](https://dash.simpowater.com/dashboard/biomodels/public/name/Massara2018_ASM2d_N2O/id/2294/did/2293?lang=en-US) · [Download workbook](/files/massara-2018/Massara2018_ASM2d_N2O.xlsx) · <a href="/files/massara-2018/Massara2018_ASM2d_N2O.json" download>Download JSON</a> · [Accepted manuscript](https://bura.brunel.ac.uk/handle/2438/18297)
+[Paper catalog](/resource/Catalog?doi=10.1016%2Fj.cej.2017.10.119) · [BioModel #2294 v1](https://dash.simpowater.com/dashboard/biomodels/public/name/Massara2018_ASM2d_N2O/id/2294/did/2293?lang=en-US) · [Download workbook](/files/massara-2018/Massara2018_ASM2d_N2O.xlsx) · <a href="/files/massara-2018/Massara2018_ASM2d_N2O.json" download>Download JSON</a> · [Accepted manuscript](https://bura.brunel.ac.uk/handle/2438/18297)
 
 This model includes **24 components, 40 processes and 99 parameters**. Account for gas transfer separately in the plant simulation.
 
@@ -35,7 +35,7 @@ This model includes **24 components, 40 processes and 99 parameters**. Account f
 
 <TabItem value="abstract" label="Abstract">
 
-**Why would N₂O emissions rise and then fall after a sudden increase in influent ammonium?** In the authors’ A²/O simulation, ammonia-oxidizing bacteria (AOB) respond to the new load faster than nitrite-oxidizing bacteria (NOB). Nitrite accumulates, driving N₂O production through nitrifier denitrification. As the NOB population grows, nitrite oxidation catches up and emissions decline.
+In the authors’ A²/O simulation, N₂O emissions rise and then fall after a sudden increase in influent ammonium. In this system, ammonia-oxidizing bacteria (AOB) respond to the new load faster than nitrite-oxidizing bacteria (NOB). Nitrite accumulates, driving N₂O production through nitrifier denitrification. As the NOB population grows, nitrite oxidation catches up and emissions decline.
 
 Massara et al. retained the carbon, nitrogen and phosphorus conversions in ASM2d and added three N₂O production pathways. They tracked consumption by denitrification, gas stripping and the dissolved load leaving in the effluent. In Figure 6, the same ammonium step at two dissolved oxygen (DO) setpoints led to peak total emission factors of about **3.1%** and **9.6%**.
 
@@ -45,15 +45,23 @@ The authors used a typical influent composition from the Manresa wastewater trea
 
 <TabItem value="objective" label="Objective">
 
-**Can reducing aeration also lower N₂O emissions?** Lower DO can limit nitrite oxidation and increase N₂O production in the liquid. Weaker stripping can also leave more dissolved N₂O available for internal recycle and subsequent reduction to N₂ in the anoxic tank.
+**Q: What problem does this paper attempt to solve?**
+
+A reduction in aeration can reduce gas emissions while sending more dissolved N₂O into the effluent. The authors asked when total emissions increase and how long elevated emissions persist after a sudden increase in ammonium load.
+
+Lower DO can limit nitrite oxidation and increase N₂O production in the liquid. Weaker stripping can also leave more dissolved N₂O available for internal recycle and subsequent reduction to N₂ in the anoxic tank.
 
 The authors varied aerobic DO, influent ammonium and stripping effectivity (SE). They tracked whether nitrification went to completion, how much N₂O escaped to the air and how much left in the effluent. Comparing emission factors requires knowing whether they include the dissolved effluent load.
 
 </TabItem>
 
-<TabItem value="solution" label="Model">
+<TabItem value="solution" label="Solution">
 
-**How do the three pathways contribute?**
+**Q: How the paper solves this problem?**
+
+The authors extended ASM2d to track ammonia and nitrite oxidizers separately. They divided denitrification into four steps linking NO₃⁻, NO₂⁻, NO, N₂O and N₂. They then used the liquid-phase balance to calculate the loads lost through stripping and the effluent.
+
+**Contributions of the three production pathways**
 
 Sections iv–vi of the supplement list 24 components and 40 processes. Let $\rho_j$ denote the volumetric rate of process $j$. Multiplying it by the corresponding coefficient in the `S_N2O` row of the stoichiometric matrix gives the signed N₂O-N rate $r_j$. The table uses the paper’s process numbers.
 
@@ -79,7 +87,15 @@ Using each load separately in the numerator gives the other two curves in Figure
 
 </TabItem>
 
-<TabItem value="experiment" label="Simulations">
+<TabItem value="experiment" label="Experiment">
+
+**Q: What experiments were done for the paper?**
+
+The authors ran three numerical experiments using a typical Manresa influent.
+
+1. **Steady-state comparisons (Figures 3–5).** They varied aerobic DO, influent ammonium and stripping effectivity, comparing nitrification and emission factors for two sets of NOB parameters.
+2. **Step response (Figures 6 and 7).** They raised influent ammonium on day 10, tracked emissions in six aeration and stripping scenarios and compared how quickly AOB and NOB responded.
+3. **Local sensitivity analysis (Table 2).** They evaluated the effects of 104 parameters on the emission factor at DO setpoints of 1 and 3 mg O₂/L.
 
 **Layout and baseline influent (Figure 1 and Table 1)**
 
@@ -108,9 +124,13 @@ Figure 7 tracks the biomass in scenarios a and b. AOB grew faster than NOB in bo
 
 </TabItem>
 
-<TabItem value="exploration" label="Limitations">
+<TabItem value="exploration" label="Exploration">
 
-**What else is needed to rerun the plant?** The paper gives retention times and recycle ratios but omits absolute flow, tank volumes, clarifier area, initial tank compositions and DO controller tuning. The supplementary workbook provides a stoichiometric continuity check. It contains no plant simulation code.
+**Q: What are the points that can be explored further?**
+
+A field test could track a single ammonium load change using synchronized records of aerobic DO, nitrite, gaseous N₂O flux and dissolved effluent N₂O. Compare peak magnitude, peak timing and cumulative loads for each outlet separately. This would help distinguish errors in nitrification rates from errors in gas transfer.
+
+**Additional inputs for a plant simulation.** The paper gives retention times and recycle ratios but omits absolute flow, tank volumes, clarifier area, initial tank compositions and DO controller tuning. The supplementary workbook provides a stoichiometric continuity check. It contains no plant simulation code.
 
 **Check the influent COD fractions.** Section 2.1 assigns 7%, 11%, 60% and 40% of total COD to $S_I$, $X_I$, $X_S$ and $S_F$. These sum to 118%. Applied directly to Table 1, they give 495.6 mg/L, exceeding the listed COD by 75.6 mg/L. The choice of fractions also affects the nitrogen load in Equation (2). Document any adjustments when rerunning the scenarios.
 
@@ -133,18 +153,27 @@ Figure 7 tracks the biomass in scenarios a and b. AOB grew faster than NOB in bo
 
 <TabItem value="summary" label="Summary">
 
+**Q: Summarize the main points of the paper.**
+
+In the simulated A²/O plant, nitrite accumulation increased N₂O emissions. Assessing an aeration change requires accounting for N₂O in both the gas and the effluent.
+
 - **Figures 3 and 4** show a rise in the emission factor when partial nitrification allows nitrite to accumulate. In Figure 4, the peak total emission factor of about 22% occurs at 40 mg N/L influent ammonium, SE of 1 and aerobic DO near 1.1 mg/L. The peak depends on the influent and parameter set.
 - **Figure 5** compares six stripping conditions at 40 mg N/L influent ammonium. As SE increased from 0 to 1, the maximum gas emission factor rose from 0 to about 21.1%. The maximum total factor rose from 6.3% to about 22%. The dissolved effluent load accounts for the difference.
 - **Table 2** reports the leading parameters from a local sensitivity analysis of 104 parameters at DO of 1 and 3 mg/L. The anoxic growth factor, maximum N₂O production rate via nitrifier denitrification, PAO yield and AOB yield ranked among the top ten at both setpoints. The conclusions list heterotrophic yield in place of AOB yield. In Table 2, heterotrophic yield ranks 11th at 1 mg/L and 18th at 3 mg/L.
+- **Figures 6 and 7** show that the same ammonium step led to peak total emission factors of about 3.1% on day 12 at 3.0 mg O₂/L and 9.6% on day 17 at 1.5 mg O₂/L.
 
 </TabItem>
 
-<TabItem value="related" label="Related studies">
+<TabItem value="related" label="Related">
 
-- [Pocquet et al. (2016)](https://doi.org/10.1016/j.watres.2015.11.029) described the two AOB pathways for N₂O production.
-- [Hiatt and Grady (2008)](https://doi.org/10.2175/106143008X304776) separated heterotrophic denitrification into four reduction steps. Massara et al. extended these reactions to PAOs.
-- [Pan et al. (2013)](/resource/10.1021/es402348n) examined how competition for electrons among nitrogen oxides affects N₂O accumulation during denitrification.
-- [The Girona case study based on Solís et al. (2022)](/docs/CaseStudy/Solis2022) applies related reactions at full scale. Its measurements, seven biological tanks and calibrated parameters belong to the later study.
+**Q: What are the relevant studies?**
+
+- **Henze et al. (2000)**. *Activated Sludge Models ASM1, ASM2, ASM2d, and ASM3*. Describes the carbon, nitrogen and phosphorus conversions in ASM2d.
+- **Pocquet et al. (2016)**. [A two pathway model for N₂O emissions by ammonium oxidizing bacteria supported by the NO/N₂O variation](https://doi.org/10.1016/j.watres.2015.11.029). Describes the two ammonia oxidizer pathways used in processes 34 and 35.
+- **Hiatt & Grady (2008)**. [An updated process model for carbon oxidation, nitrification, and denitrification](https://doi.org/10.2175/106143008X304776). Separates heterotrophic denitrification into four steps. Massara et al. also applied the steps to phosphate-accumulating organisms.
+- **Jubany et al. (2008)**. [Start-up of a nitrification system with automatic control to treat highly concentrated ammonium wastewater: Experimental results and modeling](https://doi.org/10.1016/j.cej.2008.02.010). Provides the alternative NOB growth and decay coefficients in Figure 4.
+- **Pan et al. (2013)**. [Modeling electron competition among nitrogen oxides reduction and N₂O accumulation in denitrification](/resource/10.1021/es402348n). Examines how competition for electrons among nitrogen oxides affects N₂O accumulation.
+- **Ni et al. (2014)**. [Modeling of Nitrous Oxide Production by Autotrophic Ammonia-Oxidizing Bacteria with Multiple Production Pathways](https://doi.org/10.1021/es405592h). Offers another model for comparing multiple routes of N₂O production by ammonia oxidizers.
 
 </TabItem>
 

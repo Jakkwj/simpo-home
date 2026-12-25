@@ -22,7 +22,7 @@ DOI [10.1016/j.cej.2017.10.119](https://doi.org/10.1016/j.cej.2017.10.119)
 
 [后续应用 · Girona 污水处理厂（Solís 等，2022）](/docs/CaseStudy/Solis2022#parameters) 使用了这项研究的反应式。两篇论文的流程、进水和参数各有不同。
 
-[BioModel #2294 v1](https://dash.simpowater.com/dashboard/biomodels/public/name/Massara2018_ASM2d_N2O/id/2294/did/2293?lang=zh-CN) · [下载模型工作簿](/files/massara-2018/Massara2018_ASM2d_N2O.xlsx) · <a href="/files/massara-2018/Massara2018_ASM2d_N2O.json" download>下载模型 JSON</a> · [作者稿](https://bura.brunel.ac.uk/handle/2438/18297)
+[论文目录](/resource/Catalog?doi=10.1016%2Fj.cej.2017.10.119) · [BioModel #2294 v1](https://dash.simpowater.com/dashboard/biomodels/public/name/Massara2018_ASM2d_N2O/id/2294/did/2293?lang=zh-CN) · [下载模型工作簿](/files/massara-2018/Massara2018_ASM2d_N2O.xlsx) · <a href="/files/massara-2018/Massara2018_ASM2d_N2O.json" download>下载模型 JSON</a> · [作者稿](https://bura.brunel.ac.uk/handle/2438/18297)
 
 该模型包含 **24 个组分、40 个反应过程和 99 个参数**。气液传质需在工艺模拟中另行计算。
 
@@ -37,7 +37,7 @@ DOI [10.1016/j.cej.2017.10.119](https://doi.org/10.1016/j.cej.2017.10.119)
 
 <TabItem value="abstract" label="摘要">
 
-**进水氨氮突然升高，为什么 N₂O 排放会先上升，随后回落？** 在作者模拟的 A²/O 系统中，氨氧化菌（AOB）比亚硝酸盐氧化菌（NOB）更快响应负荷变化。亚硝酸盐暂时积累，促进 AOB 通过硝化菌反硝化生成 N₂O。随着 NOB 逐步恢复亚硝酸盐氧化能力，排放回落。
+在作者模拟的 A²/O 系统中，进水氨氮突然升高后，N₂O 排放先升高再回落。氨氧化菌（AOB）比亚硝酸盐氧化菌（NOB）更快响应负荷变化。亚硝酸盐暂时积累，促进 AOB 通过硝化菌反硝化生成 N₂O。随着 NOB 逐步恢复亚硝酸盐氧化能力，排放回落。
 
 作者在 ASM2d 的碳、氮、磷转化基础上加入三条 N₂O 生成途径，并分别计算反硝化消耗、曝气吹脱和出水携带量。图 6 中，同一次氨氮阶跃使总排放因子的峰值在两个溶解氧（DO）设定值下分别达到约 **3.1%** 和 **9.6%**。
 
@@ -47,15 +47,23 @@ DOI [10.1016/j.cej.2017.10.119](https://doi.org/10.1016/j.cej.2017.10.119)
 
 <TabItem value="objective" label="目标">
 
-**降低曝气量能否同时减少 N₂O 排放？** 降低 DO 可能让亚硝酸盐氧化受限，增加液相 N₂O 的生成。曝气减弱又会减少气液传质，让更多溶解态 N₂O 随内回流进入缺氧池，被进一步还原成 N₂。
+**Q：这篇论文试图解决什么问题？**
+
+污水厂降低曝气量后，气相排放可能减少，但随出水流失的溶解态 N₂O 可能增加。作者要判断在什么条件下总排放会升高，以及进水氨氮突增后排放峰值会持续多久。
+
+降低 DO 可能让亚硝酸盐氧化受限，增加液相 N₂O 的生成。曝气减弱又会减少气液传质，让更多溶解态 N₂O 随内回流进入缺氧池，被进一步还原成 N₂。
 
 作者分别改变好氧池 DO、进水氨氮和吹脱有效系数（SE），观察硝化能否完成、有多少 N₂O 逸出水面，以及有多少随出水离开。比较结果时要先确认排放因子是否包含出水中的溶解态 N₂O。
 
 </TabItem>
 
-<TabItem value="solution" label="模型">
+<TabItem value="solution" label="解决">
 
-**三条途径如何计量？**
+**Q：论文如何解决这个问题？**
+
+作者在 ASM2d 中分别描述氨氧化菌和亚硝酸盐氧化菌的生长，将反硝化拆成四步，逐步追踪 NO₃⁻、NO₂⁻、NO、N₂O 和 N₂。模型先计算液相中 N₂O 的生成与消耗，再计算曝气吹脱和出水携带的负荷。
+
+**三条生成途径的计量**
 
 补充材料第 iv–vi 节列出 24 个组分和 40 个过程。用 $\rho_j$ 表示过程 $j$ 的体积反应速率，$r_j$ 表示该速率乘以化学计量矩阵中 `S_N2O` 的对应系数，正值表示生成。下表沿用原文过程编号。
 
@@ -81,7 +89,15 @@ DOI [10.1016/j.cej.2017.10.119](https://doi.org/10.1016/j.cej.2017.10.119)
 
 </TabItem>
 
-<TabItem value="experiment" label="情景模拟">
+<TabItem value="experiment" label="实验">
+
+**Q：论文做了哪些实验？**
+
+作者以 Manresa 的典型进水为基础做了三组数值实验。
+
+1. **稳态对比（图 3–5）**。改变好氧池 DO、进水氨氮和吹脱有效系数，比较两组 NOB 参数下的硝化程度与排放因子。
+2. **动态阶跃（图 6、7）**。第 10 天增加进水氨氮，跟踪六种曝气与吹脱情景下的排放变化，并比较 AOB 和 NOB 的响应速度。
+3. **局部敏感性分析（表 2）**。在 DO 为 1 和 3 mg O₂/L 时，分别考察 104 个参数对排放因子的影响。
 
 **流程与基准进水（图 1、表 1）**
 
@@ -110,9 +126,13 @@ DOI [10.1016/j.cej.2017.10.119](https://doi.org/10.1016/j.cej.2017.10.119)
 
 </TabItem>
 
-<TabItem value="exploration" label="使用限制">
+<TabItem value="exploration" label="探索">
 
-**复算整厂还需要哪些输入？** 原文给了停留时间和回流比，但没有给出绝对流量、各池容积、二沉池面积、各池初始组分和 DO 控制器整定参数。补充材料中的工作簿可用于核对计量守恒，未附整厂动态求解代码。
+**Q：有什么可以进一步探索的点？**
+
+可以用同一次氨氮负荷变化前后的实测数据检验模型。同步记录好氧池 DO、亚硝酸盐、气相 N₂O 通量和出水溶解态 N₂O，分别比较气相与出水负荷的峰值、峰值出现时间和累计排放量。这样能区分硝化速率偏差和气液传质偏差。
+
+**整厂复算需要补充的输入。** 原文给了停留时间和回流比，但没有给出绝对流量、各池容积、二沉池面积、各池初始组分和 DO 控制器整定参数。补充材料中的工作簿可用于核对计量守恒，未附整厂动态求解代码。
 
 **进水 COD 分组需要核对。** 原文第 2.1 节给出的 $S_I$、$X_I$、$X_S$、$S_F$ 分别为总 COD 的 7%、11%、60%、40%。四项合计 118%，按表 1 直接换算会得到 495.6 mg/L，比表列 COD 高 75.6 mg/L。这还会改变式（2）的进水氮负荷。复算时应注明采用的分组假设。
 
@@ -135,18 +155,27 @@ DOI [10.1016/j.cej.2017.10.119](https://doi.org/10.1016/j.cej.2017.10.119)
 
 <TabItem value="summary" label="总结">
 
+**Q： 总结一下论文的主要内容。**
+
+在作者模拟的 A²/O 系统中，亚硝酸盐积累会提高 N₂O 排放。判断曝气调整的效果时，需要同时核算气相和出水中的 N₂O。
+
 - **图 3、4** 显示，部分硝化期间亚硝酸盐积累，排放因子升高。图 4 中进水氨氮为 40 mg N/L、SE 为 1、好氧池 DO 约为 1.1 mg/L 时，总排放因子最高约为 22%。该峰值对应特定进水和参数。
 - **图 5** 比较了六种吹脱条件。进水氨氮为 40 mg N/L 时，SE 从 0 增至 1，气相排放因子的最大值从 0 增至约 21.1%，总排放因子的最大值从 6.3% 增至约 22%。两者之差来自出水中的溶解态 N₂O。
 - 作者在 DO 为 1 和 3 mg/L 时分别对 104 个参数做局部敏感性分析，**表 2** 列出排名靠前的参数。按表中排名，两种工况的前十项都包含缺氧生长因子、硝化菌反硝化最大产 N₂O 速率、聚磷菌产率和 AOB 产率。正文结论将最后一项写成了异养菌产率，后者在表中分列第 11 和第 18。
+- **图 6、7** 中，同样的进水氨氮阶跃使 DO 为 3.0 和 1.5 mg O₂/L 时的总排放因子分别在第 12 天和第 17 天达到约 3.1% 和 9.6%。
 
 </TabItem>
 
-<TabItem value="related" label="相关研究">
+<TabItem value="related" label="相关">
 
-- [Pocquet 等（2016）](https://doi.org/10.1016/j.watres.2015.11.029) 描述了 AOB 的两条 N₂O 生成途径。
-- [Hiatt 和 Grady（2008）](https://doi.org/10.2175/106143008X304776) 将异养反硝化分成四个还原步骤。Massara 等把这套分步反应扩展到聚磷菌。
-- [Pan 等（2013）](/resource/10.1021/es402348n) 研究反硝化中不同氮氧化物对电子的竞争，可用于比较 N₂O 积累的机理解释。
-- [Solís 等（2022）的 Girona 污水处理厂案例](/docs/CaseStudy/Solis2022) 将相关反应式用于另一项全规模研究。该案例的实测点、七池流程和校准参数属于后续研究。
+**Q： 有哪些相关研究？**
+
+- **Henze et al. (2000)**. *Activated Sludge Models ASM1, ASM2, ASM2d, and ASM3*。提供 ASM2d 的碳、氮、磷转化框架。
+- **Pocquet et al. (2016)**. [A two pathway model for N₂O emissions by ammonium oxidizing bacteria supported by the NO/N₂O variation](https://doi.org/10.1016/j.watres.2015.11.029)。给出氨氧化菌生成 N₂O 的两条途径，对应 P34 和 P35。
+- **Hiatt & Grady (2008)**. [An updated process model for carbon oxidation, nitrification, and denitrification](https://doi.org/10.2175/106143008X304776)。将异养反硝化分为四步。Massara 等把分步反应扩展到聚磷菌。
+- **Jubany et al. (2008)**. [Start-up of a nitrification system with automatic control to treat highly concentrated ammonium wastewater: Experimental results and modeling](https://doi.org/10.1016/j.cej.2008.02.010)。提供图 4 对照组的 NOB 生长和衰减速率。
+- **Pan et al. (2013)**. [Modeling electron competition among nitrogen oxides reduction and N₂O accumulation in denitrification](/resource/10.1021/es402348n)。解释不同氮氧化物之间的电子竞争如何影响 N₂O 积累。
+- **Ni et al. (2014)**. [Modeling of Nitrous Oxide Production by Autotrophic Ammonia-Oxidizing Bacteria with Multiple Production Pathways](https://doi.org/10.1021/es405592h)。可用于比较多途径模型对氨氧化菌产 N₂O 的预测。
 
 </TabItem>
 
