@@ -34,6 +34,11 @@ resource/
 !/src/resource/2016/Water Research/
 /src/resource/2016/Water Research/*
 !/src/resource/2016/Water Research/Mathematical modeling of autotrophic denitriﬁcation (AD) process with sulphide as electron donor.mdx
+!/src/resource/2018/
+/src/resource/2018/*
+!/src/resource/2018/Chemical Engineering Journal/
+/src/resource/2018/Chemical Engineering Journal/*
+!/src/resource/2018/Chemical Engineering Journal/Development of an ASM2d-N2O model to describe nitrous oxide emissions in municipal WWTPs under dynamic conditions.mdx
 !/src/resource/2021/
 /src/resource/2021/*
 !/src/resource/2016/

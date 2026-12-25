@@ -35,6 +35,10 @@ function generateSidebarItems(folderPath) {
         collapsed: false,  // 默认展开
         "link": {
           "type": "generated-index",
+          // Keep the existing 2016 and 2023 journal URLs when adding Massara (2018).
+          ...(filePath === join(docsFolder, '2018', 'Chemical Engineering Journal')
+            ? {slug: '/category/chemical-engineering-journal-2018'}
+            : {}),
           "description": "Catalog."
         },
         items: generateSidebarItems(filePath),

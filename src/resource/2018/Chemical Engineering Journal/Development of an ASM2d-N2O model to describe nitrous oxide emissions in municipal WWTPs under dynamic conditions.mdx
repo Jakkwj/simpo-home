@@ -1,0 +1,151 @@
+---
+slug: /10.1016/j.cej.2017.10.119
+title: Development of an ASM2d-N2O model to describe nitrous oxide emissions in municipal WWTPs under dynamic conditions
+description: Explore the 24 components, 40 processes and three N₂O production pathways of Massara et al. (2018). Download the SIMPO model and compare the published scenarios.
+---
+
+import PaperCatalog from '@site/src/components/PaperCatalog';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# [Development of an ASM2d-N2O model to describe nitrous oxide emissions in municipal WWTPs under dynamic conditions](https://doi.org/10.1016/j.cej.2017.10.119)
+
+:::info[Massara et al. (2018) · Chemical Engineering Journal 335, 185–196]
+
+DOI [10.1016/j.cej.2017.10.119](https://doi.org/10.1016/j.cej.2017.10.119)
+
+By Theoni Maria Massara, Borja Solís, Albert Guisasola, Evina Katsou and Juan Antonio Baeza.
+
+:::
+
+[A later application at the Girona wastewater treatment plant (Solís et al., 2022)](/docs/CaseStudy/Solis2022#parameters) draws on these reactions. The two studies use different layouts, influents and parameter values.
+
+[BioModel #2294 v1](https://dash.simpowater.com/dashboard/biomodels/public/name/Massara2018_ASM2d_N2O/id/2294/did/2293?lang=en-US) · [Download workbook](/files/massara-2018/Massara2018_ASM2d_N2O.xlsx) · <a href="/files/massara-2018/Massara2018_ASM2d_N2O.json" download>Download JSON</a> · [Accepted manuscript](https://bura.brunel.ac.uk/handle/2438/18297)
+
+This model includes **24 components, 40 processes and 99 parameters**. Account for gas transfer separately in the plant simulation.
+
+**Why does the preview show a symbolic balance warning?** All 200 checks pass at the published defaults `fSI = 0` and `nG = 1`. Recheck the 12 flagged processes when changing either parameter.
+
+<PaperCatalog
+  doi="10.1016/j.cej.2017.10.119"
+  modelPreview="https://dash.simpowater.com/dashboard/biomodels/iframe/public/name/Massara2018_ASM2d_N2O/id/2294/did/2293"
+/>
+
+<Tabs>
+
+<TabItem value="abstract" label="Abstract">
+
+**Why would N₂O emissions rise and then fall after a sudden increase in influent ammonium?** In the authors’ A²/O simulation, ammonia-oxidizing bacteria (AOB) respond to the new load faster than nitrite-oxidizing bacteria (NOB). Nitrite accumulates, driving N₂O production through nitrifier denitrification. As the NOB population grows, nitrite oxidation catches up and emissions decline.
+
+Massara et al. retained the carbon, nitrogen and phosphorus conversions in ASM2d and added three N₂O production pathways. They tracked consumption by denitrification, gas stripping and the dissolved load leaving in the effluent. In Figure 6, the same ammonium step at two dissolved oxygen (DO) setpoints led to peak total emission factors of about **3.1%** and **9.6%**.
+
+The authors used a typical influent composition from the Manresa wastewater treatment plant in Spain. The results below come from their simulations. The paper provides no concurrent plant emission series for point-by-point validation.
+
+</TabItem>
+
+<TabItem value="objective" label="Objective">
+
+**Can reducing aeration also lower N₂O emissions?** Lower DO can limit nitrite oxidation and increase N₂O production in the liquid. Weaker stripping can also leave more dissolved N₂O available for internal recycle and subsequent reduction to N₂ in the anoxic tank.
+
+The authors varied aerobic DO, influent ammonium and stripping effectivity (SE). They tracked whether nitrification went to completion, how much N₂O escaped to the air and how much left in the effluent. Comparing emission factors requires knowing whether they include the dissolved effluent load.
+
+</TabItem>
+
+<TabItem value="solution" label="Model">
+
+**How do the three pathways contribute?**
+
+Sections iv–vi of the supplement list 24 components and 40 processes. Let $\rho_j$ denote the volumetric rate of process $j$. Multiplying it by the corresponding coefficient in the `S_N2O` row of the stoichiometric matrix gives the signed N₂O-N rate $r_j$. The table uses the paper’s process numbers.
+
+| Pathway | Reaction and organisms | N₂O-N production rate |
+| --- | --- | --- |
+| Hydroxylamine oxidation (NN) | AOB couple hydroxylamine oxidation to NO reduction | $r_{34}=4\rho_{34}$ |
+| Nitrifier denitrification (ND) | AOB use hydroxylamine as the electron donor. Free nitrous acid and DO affect the rate. | $r_{35}=2\rho_{35}$ |
+| Heterotrophic denitrification (DEN) | Ordinary heterotrophs and phosphorus-accumulating organisms (PAOs) reduce NO to N₂O | $r_9+r_{13}+r_{21}+r_{26}$ |
+
+For DEN, define $c(Y)=(1-Y\eta_G)/[(4/7)Y\eta_G]$. The coefficients are $c(Y_H)$ for processes 9 and 13, $Y_{PHA}/(4/7)$ for process 21 and $c(Y_{PAO})$ for process 26.
+
+A pathway’s **share of production** is its rate divided by the sum of the three production rates. Shares are undefined when total production is zero. To obtain the net biological rate, add the negative contributions of processes 10, 14, 22 and 27, which reduce N₂O to N₂.
+
+**From dissolved N₂O to an emission factor**
+
+Equations (1.1)–(5) express all loads as nitrogen. Let $C$ be the dissolved N₂O-N concentration in the aerobic tank, $V$ its volume and $Q_{in}$ the influent flow. The authors use the aerobic tank concentration to estimate the effluent concentration.
+
+- The stripped load is $L_{gas}=SE\, k_La_{N_2O} V C$. At 20 °C, $k_La_{N_2O}=k_La_{O_2}\sqrt{2.11/2.01}$.
+- The effluent load is $L_{eff}=Q_{in} C$. Both loads are in g N/d for $C$ in g N/m³.
+- The total emission factor in percent is $EF_{total}=100(L_{gas}+L_{eff})/L_{in}$. Equation (2) calculates the influent nitrogen load from ammonium, nitrate and organic nitrogen in the four COD fractions.
+
+Using each load separately in the numerator gives the other two curves in Figure 6. The paper calculates stripping separately from its 40 processes, using the aerobic volume and oxygen transfer coefficient.
+
+</TabItem>
+
+<TabItem value="experiment" label="Simulations">
+
+**Layout and baseline influent (Figure 1 and Table 1)**
+
+Three completely mixed tanks in series provide nominal retention times of 1.6 h anaerobic, 1.6 h anoxic and 5.0 h aerobic. The secondary clarifier adds 2.9 h. The authors used a settling model based on Takács et al. Mixed liquor returns to the anoxic tank and settled sludge returns to the anaerobic tank. Internal recycle, return sludge and waste sludge flows are 2, 1/3 and 0.007 times the influent flow, respectively.
+
+| Condition | Paper setting |
+| --- | --- |
+| Temperature and pH | 20 °C and pH 7 |
+| Organics and solids | COD 420, BOD₅ 170 and TSS 189 mg/L |
+| Nitrogen and phosphorus | Ammonium 20, nitrate 2.6, TKN 33 and total nitrogen 35 mg N/L, orthophosphate 9 mg P/L |
+| Steady-state calculation | MATLAB ode15s, 200 d with constant influent composition |
+
+**Ammonium step (Figures 6 and 7)**
+
+On day 10, influent ammonium rose from 20 to 30 mg N/L. The table reports the authors’ total emission factors. DO is in mg O₂/L.
+
+| Figure 6 | DO | SE | Published simulation |
+| --- | --- | --- | --- |
+| a | 3.0 | 1 | From 1.4% to about 3.1% by day 12, settling near 2.1% after day 30 |
+| b | 1.5 | 1 | From 4.5% to about 9.6% by day 17, settling near 7.5% after day 40 |
+| c, d | 3.0, 1.5 | 0.1 | Lower gas emissions and a larger effluent share than in a and b |
+| e | 1.2 | 0.1 | NOB washout and a total emission factor above 9% |
+| f | Uncontrolled | 1 | DO fell as the load rose. Elevated emissions persisted longer. |
+
+Figure 7 tracks the biomass in scenarios a and b. AOB grew faster than NOB in both simulations, and the final emission factor remained above its initial value.
+
+</TabItem>
+
+<TabItem value="exploration" label="Limitations">
+
+**What else is needed to rerun the plant?** The paper gives retention times and recycle ratios but omits absolute flow, tank volumes, clarifier area, initial tank compositions and DO controller tuning. The supplementary workbook provides a stoichiometric continuity check. It contains no plant simulation code.
+
+**Check the influent COD fractions.** Section 2.1 assigns 7%, 11%, 60% and 40% of total COD to $S_I$, $X_I$, $X_S$ and $S_F$. These sum to 118%. Applied directly to Table 1, they give 495.6 mg/L, exceeding the listed COD by 75.6 mg/L. The choice of fractions also affects the nitrogen load in Equation (2). Document any adjustments when rerunning the scenarios.
+
+**How do the parameters map to the paper?** Of the 104 listed parameters, the matrix and composition use 22 and the rates use 76. The rate laws omit `uH_Den`, `KI3NO`, `KI5NO`, `KNO2_P`, `KPO4_P` and `nNO2_P`. SIMPO adds the temperature- and pH-dependent factor `fFNA` for a total of 99. The first NOB set in the table below is the default.
+
+**Check the free nitrous acid convention.** Process 35 on page 13 of the supplement uses 47/14 to convert nitrogen mass to HNO₂ mass. Page 5 labels the half-saturation constant on a nitrogen basis. The model preserves the printed expression and the numerical value 0.004. At 20 °C and pH 7, `fFNA` is approximately 0.000861. Recalculate it if either condition changes. The inhibition term in processes 9, 13, 21 and 26 uses squared nitric oxide concentration, written as `S_NO**2`.
+
+**Balance and depletion checks.** We checked 960 reaction coefficients and 120 composition coefficients against the authors’ workbook. Changing `fSI` can affect N and P balances in processes 1–4. Changing `nG` can affect N and P in processes 7–10 and COD in processes 24–27. Processes 31, 33 and 34 can continue to consume alkalinity at zero, and process 36 can still assimilate ammonium. Check for negative concentrations at low levels.
+
+**Keep each NOB parameter set together.** Figure 4 compares two sets. In addition to growth and decay rates, Part D of Section iii in the supplement gives a different oxygen half-saturation coefficient for each set.
+
+| Source | Maximum growth rate (d⁻¹) | Decay rate (d⁻¹) | Oxygen half-saturation coefficient (mg O₂/L) |
+| --- | --- | --- | --- |
+| Hiatt and Grady | 0.78 | 0.096 | 1.20 |
+| Jubany et al. | 1.02 | 0.17 | 1.75 |
+
+**Check how aeration responds.** Scenarios 6a–e control DO, while 6f allows it to vary with load. A plant comparison requires simultaneous records of aeration, DO, nitrite and gas emissions. Gas-only measurements should be compared with the gas component of the emission factor.
+
+</TabItem>
+
+<TabItem value="summary" label="Summary">
+
+- **Figures 3 and 4** show a rise in the emission factor when partial nitrification allows nitrite to accumulate. In Figure 4, the peak total emission factor of about 22% occurs at 40 mg N/L influent ammonium, SE of 1 and aerobic DO near 1.1 mg/L. The peak depends on the influent and parameter set.
+- **Figure 5** compares six stripping conditions at 40 mg N/L influent ammonium. As SE increased from 0 to 1, the maximum gas emission factor rose from 0 to about 21.1%. The maximum total factor rose from 6.3% to about 22%. The dissolved effluent load accounts for the difference.
+- **Table 2** reports the leading parameters from a local sensitivity analysis of 104 parameters at DO of 1 and 3 mg/L. The anoxic growth factor, maximum N₂O production rate via nitrifier denitrification, PAO yield and AOB yield ranked among the top ten at both setpoints. The conclusions list heterotrophic yield in place of AOB yield. In Table 2, heterotrophic yield ranks 11th at 1 mg/L and 18th at 3 mg/L.
+
+</TabItem>
+
+<TabItem value="related" label="Related studies">
+
+- [Pocquet et al. (2016)](https://doi.org/10.1016/j.watres.2015.11.029) described the two AOB pathways for N₂O production.
+- [Hiatt and Grady (2008)](https://doi.org/10.2175/106143008X304776) separated heterotrophic denitrification into four reduction steps. Massara et al. extended these reactions to PAOs.
+- [Pan et al. (2013)](/resource/10.1021/es402348n) examined how competition for electrons among nitrogen oxides affects N₂O accumulation during denitrification.
+- [The Girona case study based on Solís et al. (2022)](/docs/CaseStudy/Solis2022) applies related reactions at full scale. Its measurements, seven biological tanks and calibrated parameters belong to the later study.
+
+</TabItem>
+
+</Tabs>

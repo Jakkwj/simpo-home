@@ -107,7 +107,7 @@ Denitrification (DEN) accounts for a larger share in AER3, averaging 46.7% in th
 | Recycles and dosing | Internal recycle follows the records for stream C from AER3 to ANX1. After an assumed waste flow of 540 m³/d, the rest of the underflow returns to ANA1. The plant doses sodium aluminate. The model uses a metal hydroxide equivalent of 184 kg/d per line. |
 | Aeration | The four DO profiles use [monitoring records from the same period](https://hdl.handle.net/10803/667738). Probe C for AER1 averages 1.21 mg/L, below the paper’s 1.8 mg/L. The mapping between probes and the modelled line remains uncertain. |
 
-The extended ASM2d–N₂O reactions draw on supplementary Tables S5–S6 and [Massara et al. (2018)](https://doi.org/10.1016/j.cej.2017.10.119). All three Projects use the four calibrated values from Section 3.6 of the paper. These are 0.674 d⁻¹ for `uNOB`, 5.517 g N/(g COD·d) for `qAOB_AMO`, 0.126 mg O₂/L for `KO2_NOB` and 0.126 mg N/L for `KNO2_NOB`.
+The extended ASM2d–N₂O reactions draw on supplementary Tables S5–S6 and [the original model by Massara et al. (2018)](/resource/10.1016/j.cej.2017.10.119) ([paper](https://doi.org/10.1016/j.cej.2017.10.119)). All three Projects use the four calibrated values from Section 3.6 of the paper. These are 0.674 d⁻¹ for `uNOB`, 5.517 g N/(g COD·d) for `qAOB_AMO`, 0.126 mg O₂/L for `KO2_NOB` and 0.126 mg N/L for `KNO2_NOB`.
 
 **Each Project replays one fixed scenario.** An external BDF solver supplied the initial conditions and time-dependent stripping coefficients for each run. Recalculate both inputs when changing flow, tank volume, aeration or kinetics.
 
