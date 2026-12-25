@@ -1,0 +1,155 @@
+---
+title: Reproducing WEST++ results for the Zele plant with ASM1
+sidebar_label: Zele plant · ASM1
+description: Trace the return flow with lithium and compare six days of SIMPO ASM1 predictions with WEST++ and measurements at the Zele wastewater treatment plant.
+---
+
+import projectLinks from '@site/src/data/petersen2002ProjectLinks.json';
+import dataSetLinks from '@site/src/data/petersen2002DataSetLinks.json';
+import PublicResultLink from '@site/src/components/PublicResultLink';
+import styles from '@site/src/components/CurveMetrics/styles.module.css';
+import Results from '@site/src/components/Petersen2002/Results';
+import Comparison, {Flowsheet} from '@site/src/components/Petersen2002';
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment';
+
+<PreviewFragment />
+
+# Reproducing WEST++ results for the Zele plant with ASM1
+
+> Petersen, B., Gernaey, K., Henze, M. & Vanrolleghem, P. A. (2002). [Evaluation of an ASM1 model calibration procedure on a municipal–industrial wastewater treatment plant](https://doi.org/10.2166/hydro.2002.0003). *Journal of Hydroinformatics*, 4(1), 15–38.
+
+The Zele plant in Belgium received about 40% domestic and 60% industrial wastewater. The researchers traced the water with a lithium chloride pulse and used measurements from 18–23 November 1998 to calibrate Activated Sludge Model No. 1 (ASM1) in WEST++. The DataSet below shows the process used for the six-day simulation.
+
+<Flowsheet alt="Zele six-day DataSet. Twenty-four reactors feed channels L1 and L2 and clarifier Sec. Underflow splits between waste sludge and the return through R1–R5 to A01." />
+
+:::info[SIMPO library · Petersen et al. (2002)]
+
+[ASM1 BioModel #2199 v2](https://dash.simpowater.com/dashboard/biomodels/public/name/ASM1/id/2199/did/34?lang=en-US) · [Lithium tracer #2290 v1](https://dash.simpowater.com/dashboard/biomodels/public/name/Petersen2002_Zele_RTD_Li/id/2290/did/2289?lang=en-US) · [Public Projects, DataSets and replay steps](#replay)
+
+:::
+
+**How closely do the models agree, and how well do they explain the measurements?** For effluent oxidized nitrogen, SIMPO achieves an NSE of **0.992** against WEST++ and **0.219** against the measurements. The two models follow much the same trajectory but miss some of the variation at the plant.
+
+| Paper figures | Agreement | Key condition |
+| --- | --- | --- |
+| [Fig. 4 · Lithium tracer](#fig4) | The main peak is about five minutes late. The return signal rises early. | The reported 2.6 h residence time sets the constant flow. The return path includes a 1,000 m³ buffer. |
+| [Figs. 16–18 · Six days of effluent](#fig16-18) | NSE against WEST++ is 0.796, 0.905 and 0.992, respectively. | During rain the allocation of organic nitrogen varies with biodegradable COD in each interval. |
+| [Figs. 8–9 · Field data](#fig8-9) | Soluble COD and total nitrogen means agree more closely than the peaks and troughs. | Effluent COD helped determine influent fractions. A fixed coefficient represents inert nitrogen. |
+
+[Summary and analysis](#summary) · [Reproduction gaps and causes](#reproduction-gaps) · [Parameters and assumptions](#parameters) · [Public Dash Projects and replay](#replay)
+
+## How to read the plots {#comparison}
+
+Figure 4 covers a separate tracer test. Figures 8–9 and 16–18 draw on one six-day campaign with the [inputs in Figures 3 and 5–7](#inputs). Time zero is specific to each experiment. Lines and markers were digitized from the vector figures and carry reading uncertainty.
+
+Drag the time slider to compare values at the same instant. Select **SIMPO** below a plot to open that tank and variable in Dash. Download the plotted series below each group or get all paired values below the [summary table](#summary). Missing samples are blank.
+
+**Nash–Sutcliffe efficiency (NSE)** approaches 1 as predictions approach the reference. A negative NSE means squared error exceeds that of predicting the reference mean. The comparisons use the WEST++ trajectories and the paper markers as separate references.
+
+## Figure 4 · Why does a second peak appear? {#fig4}
+
+The researchers injected lithium chloride where primary effluent mixed with return sludge. They sampled at L2, just upstream of the secondary clarifiers. After travelling through 24 aeration compartments and two channel sections, some lithium returned with the sludge and passed L2 again, producing a smaller second peak.
+
+<Flowsheet tracer alt="Tracer DataSet. The split after sampling point L2 directs return liquid through a 1,000 m³ buffer and five channel sections back to A01." />
+
+The paper does not specify the dose or give the flow history for the tracer test. We assumed a pulse of 1 kg as lithium. Dividing 2,600 m³ by the reported 2.6 h gives an assumed main flow of 1,000 m³/h. We borrowed the return ratio of 0.55 from Figure 3. We divided each curve and the observations by their respective maxima to compare shape and timing. Equation 6 in the paper uses injected mass divided by volume.
+
+<Comparison panel="hydraulic" />
+
+With the main flow held constant, removing the return eliminated the second peak. Bypassing only the 1,000 m³ buffer produced a second peak **20.5%** as high as the first. Restoring the buffer reduced it to **9.2%**. The highest late sample was **7.3%** of the measured maximum. Eight late samples are too sparse to locate the second peak precisely.
+
+SIMPO scores 0.936 across all 31 samples. Between hours 5 and 10, its NSE falls to −0.116, compared with 0.623 for WEST++. Fitting the flow to the first five hours gave 1,045 m³/h. A separate run at that flow raised the overall NSE to 0.971 but lowered the late NSE to −0.681. The plots retain the 1,000 m³/h estimate based on the published residence time.
+
+## Figures 16–18 · Six days of effluent predictions {#fig16-18}
+
+The six-day model starts at the primary effluent and samples the secondary effluent at `Sec_Outlet`. SIMPO uses [influent fractionation A](#fractionation). Rain affected the first 48 hours. Set the cursor to hour 28 to compare all three effluent signals near the ammonia peak.
+
+<Comparison panel="effluent" />
+
+**The rise in ammonia during rain is especially difficult to capture.** In the first 48 hours, WEST++ peaks at 8.23 mg N/L at hour 28.08. SIMPO peaks at 8.88 mg N/L at hour 28.25. At hour 20 the measured value was already 7.00 mg N/L, while SIMPO gave 4.53 mg N/L. The peak times agree more closely than the rising limbs.
+
+Figure 10 reports nitrate alone. ASM1 combines nitrate and nitrite nitrogen in `S_NOx`, so the comparison uses Figure 18. The readily biodegradable soluble COD denoted by Sₛ in Figure 17 corresponds to `S_F`.
+
+## Figures 8–9 · Do similar mean soluble COD values imply similar peaks? {#fig8-9}
+
+The paper gives sample markers for these variables without corresponding WEST++ trajectories. There are 49 points each for total and soluble COD and 48 for total nitrogen. The ammonia points in Figure 9 also appear in Figure 16.
+
+<Comparison panel="field" />
+
+Mean total COD was 75.48 mg/L in SIMPO and 65.45 mg/L in the samples. The corresponding soluble COD means were 55.76 and 55.72 mg/L. Subtracting the soluble fraction places nearly all the 10 mg/L mean discrepancy in particulate COD. Predicted and observed total nitrogen averaged 12.90 and 13.04 mg N/L, but the dynamic NSE was only 0.035.
+
+## How to replay the simulations in SIMPO {#replay}
+
+| Paper figures | Public Dash Project | Public DataSet | Simulation settings |
+| --- | --- | --- | --- |
+| [Fig. 4](#fig4) | <PublicResultLink project={projectLinks.rtd} target="Li_rel" panel="Fig. 4" label="Tracer · #9504"/> | <a href={dataSetLinks.rtd + "?lang=en-US"} target="_blank" rel="noopener noreferrer">Lithium pulse · #9010</a> | Dynamic only, 12 h, step tolerance 0.01% |
+| [Figs. 8–9](#fig8-9) and [16–18](#fig16-18) | <PublicResultLink project={projectLinks.asm} target="S_NHx" panel="Fig. 16" label="Six-day ASM1 · #9503"/> | <a href={dataSetLinks.asm + "?lang=en-US"} target="_blank" rel="noopener noreferrer">Two-hour inputs · #9009</a> | Steady state followed by 144 h dynamic, step tolerance 1% |
+
+1. Sign in to Dash, open a Project in the table and [clone it to your library](../Tutorials/Project/Create.mdx). Keep the saved initial values. The tracer run starts immediately after injection. A steady-state run would wash out the pulse.
+2. Choose [Simulation (SIM)](../Tutorials/Project/Calculation/Simulation.mdx) with the mode and tolerance above. Select Forward Euler, use `previous` for dynamic inputs and set output resolution to **100%**. For the six-day run, also select `previous` for steady input averaging and keep the 31 dissolved oxygen (DO) constraints.
+3. At `L2`, read `Li_rel` for the relative peak height and `S_Li` for the lithium balance. In the six-day model, select `Sec_Outlet`. To compare with WEST++, use the 1,729 five-minute timestamps out of 1,800 outputs. Omit the 71 additional samples one second before the input changes.
+
+### Parameters and assumptions {#parameters}
+
+Both models have 24 aeration compartments of 100 m³, two transfer sections of 100 m³ and five return sections of 80 m³. **The 1,000 m³ buffer in Figure 4 is on the return path. The 3,500 m³ volume in Figure 14 is on the effluent path.** The two volumes apply to different experiments.
+
+| Setting | Lithium tracer · Fig. 4 | Six-day ASM1 · Fig. 14 |
+| --- | --- | --- |
+| Clarifier | Equal lithium concentrations at the flow split after L2. The return passes through a 1,000 m³ buffer. | Point settler with 3,500 m³ nonreactive effluent volume, assumed 20 m³ blanket and settling factor 0.9977 |
+| Initial state | Only A01 contains lithium at 10 mg/L. Subsequent influent contains none. | Start from the last state of a steady run with duration-weighted inputs. The solver did not confirm steady-state convergence. |
+| Operating conditions | Net inflow 645.16 m³/h and return 354.84 m³/h. All reactions disabled. | 10.5 °C. Assumed DO constraints of 3.0 mg/L in the main path and 0.57 mg/L in the return channel |
+| Outputs | Recalculate the conversion for `Li_rel` from the new L2 peak if dose, volume or flow changes. | `S_NHx`, `S_F`, `S_NOx`, `COD`, `SCOD` and `TN` |
+
+In ASM1 v2 the six-day run uses maximum growth rates of 2.8 and 0.31 d⁻¹ for heterotrophs and autotrophs, respectively. Their decay rates are 0.50 and 0.02 d⁻¹. Tightening the step tolerance from 1% to 0.1% left the ammonia NSE against WEST++ at approximately 0.796.
+
+### Figures 3 and 5–7 · How did the influent vary? {#inputs}
+
+The six days comprise 72 two-hour intervals. Mean influent and waste sludge flows read from Figure 3 are 12,546 and 243 m³/d. Table 2 reports 12,559 and 248 m³/d. The clarifier underflow is 55% of influent flow. Subtracting wastage gives the flow returned to the first compartment.
+
+<Comparison panel="influent" />
+
+### How does fractionation affect ammonia during rain? {#fractionation}
+
+- **Carbon**. Total minus soluble COD estimates inert particulate COD. Respirometry supplies readily biodegradable COD. Soluble inert COD is estimated from effluent soluble COD minus 8.75% of effluent total COD. The remainder is slowly biodegradable.
+- **Nitrogen**. Scenario A preserves measured TKN and ammonia. In the first 48 hours it redistributes inert particulate nitrogen according to biodegradable COD in each interval while retaining the cumulative inert particulate nitrogen load. The soluble fraction of total COD determines the soluble share of biodegradable organic nitrogen. The final 96 hours retain the original biodegradable nitrogen inputs.
+- **Effect**. With the initial fixed wet-weather fractions, ammonia peaked at hour 33.58 and scored 0.102 against WEST++. Changing just the amount of biodegradable organic nitrogen per interval raised NSE to 0.754. Splitting that amount between soluble and particulate forms gave the 0.796 shown here.
+
+Scenario A fills gaps in the paper. The authors’ actual inputs for each interval remain unknown.
+
+## Summary and analysis {#summary}
+
+The final three columns show NSE against the reference named after “vs”. Figures 16–18 compare both models at 1,729 five-minute timestamps. The marker columns use only the sampling times. A dash indicates that the paper provides no corresponding simulation curve or that the comparison was omitted. Select a variable to open its public result.
+
+<Results />
+
+The download contains 322 pairs. The tracer test contributes 31, including the eight late samples counted once. The six-day run contributes 291 across 49 sample times. The 49 substrate values were inferred by the authors.
+
+**The two simulations agreed most closely on oxidized nitrogen.** Their mean absolute difference was 0.189 mg N/L, yet at hour 42 SIMPO was 3.40 mg N/L below the measured value. The mean absolute differences between the simulations for ammonia and substrate were 0.434 mg N/L and 0.290 mg COD/L, respectively. Effluent COD from the same period helped determine influent fractions, limiting the comparison to a calibration-period replay.
+
+### Reproduction gaps and causes {#reproduction-gaps}
+
+The table shows the largest absolute difference at matched times. Higher and lower describe SIMPO relative to WEST++ in Figures 16–18 and relative to field measurements in Figures 4 and 8–9. Lithium differences are in percentage points of each series’ own peak.
+
+<div className={styles.gaps}>
+
+| Figure and variable | NSE | Largest difference | Reasons and evidence |
+| --- | ---: | --- | --- |
+| [Fig. 4 · Lithium](#fig4) | 0.936 | 22.53 percentage points higher at 2.83 h | SIMPO falls more slowly after the peak. We used constant flow because the tracer-day flow history was unavailable. |
+| [Fig. 4 · 5–10 h](#fig4) | −0.116 | 4.07 percentage points higher at 7.08 h | The return signal rises too soon. The recycle ratio comes from Figure 3, and the late window has only eight markers. |
+| [Fig. 16 · Ammonia](#fig16-18) | 0.796 | 1.56 mg N/L lower at 76 h | Adjusting wet-weather nitrogen fractions improved peak timing in the first 48 hours. The largest difference occurs later. |
+| [Fig. 17 · Sₛ](#fig16-18) | 0.905 | 2.80 mg COD/L lower at 46.33 h | Both peak near 46.17 h. SIMPO falls faster. Two-hour inputs cannot resolve changes within each interval. |
+| [Fig. 18 · Oxidized N](#fig16-18) | 0.992 | 0.61 mg N/L higher at 49.50 h | The models differ in the depth of the trough after rain. Compartment DO values were assumed. |
+| [Fig. 8 · Total COD](#fig8-9) | −0.429 | 40.11 mg/L higher at 56 h | The measured trough is deeper. Particulate COD accounts for most of the mean discrepancy. The component split is unknown. |
+| [Fig. 8 · Soluble COD](#fig8-9) | 0.036 | 31.78 mg/L lower at 46 h | The means agree, but SIMPO misses the measured peak near the end of the wet period. |
+| [Fig. 9 · Total nitrogen](#fig8-9) | 0.035 | 4.79 mg N/L higher at 112 h | A fixed inert nitrogen coefficient cannot capture all changes in that fraction. |
+
+</div>
+
+<details>
+<summary>How to check the two mass balances</summary>
+
+The assumed pulse contained 1 kg of elemental lithium. After 12 h, about 0.85565 kg had left the system and 0.14435 kg remained. Return flow is internal. Check the mass balance for `S_Li` in Dash. The dimensionless `Li_rel` is used only for curve comparisons.
+
+All 20 dynamic balances in the six-day run were within tolerance. The dissolved oxygen and theoretical oxygen demand balances include oxygen supply inferred from DO constraints. Closing those balances does not establish the actual oxygen supply at the plant or verify the predicted concentrations.
+
+</details>

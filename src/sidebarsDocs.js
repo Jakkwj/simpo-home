@@ -603,6 +603,7 @@ const sidebars = {
           },
           items: [
             'CaseStudy/Loaiza2007',
+            'CaseStudy/Petersen2002',
           ],
         },
         {
