@@ -1,0 +1,36 @@
+.choice {
+  padding: .24rem .45rem;
+  border: 1px solid var(--rule);
+  border-radius: .3rem;
+  color: var(--ifm-font-color-base);
+  background: var(--paper);
+  font: inherit;
+  cursor: pointer;
+}
+.choice:focus-visible {outline: 2px solid var(--ref); outline-offset: 2px;}
+
+.band {fill: var(--sim); opacity: .12;}
+i.band {display: inline-block; width: 1.35rem; height: .78rem; background: var(--sim);}
+
+.sources {
+  margin: 0;
+  padding: .52rem .9rem;
+  font-size: .78rem;
+  color: var(--muted);
+  border-top: 1px solid var(--rule);
+}
+.sources summary {cursor: pointer;}
+.sources > div {display: flex; align-items: baseline; gap: .3rem .75rem; flex-wrap: wrap; margin-top: .4rem;}
+
+.footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: .6rem;
+  padding: .35rem .9rem;
+  border-top: 1px solid var(--rule);
+  font-size: .76rem;
+  color: var(--muted);
+}
+.footer button {margin: 0 0 0 auto; font-size: .78rem;}

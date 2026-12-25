@@ -602,6 +602,7 @@ const sidebars = {
             description: 'Compare wastewater treatment plant (WWTP) simulations with measurements from full-scale plants.',
           },
           items: [
+            'CaseStudy/Solis2022',
             'CaseStudy/Loaiza2007',
             'CaseStudy/Petersen2002',
           ],

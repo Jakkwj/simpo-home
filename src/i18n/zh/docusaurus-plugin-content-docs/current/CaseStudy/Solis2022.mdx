@@ -1,0 +1,151 @@
+---
+title: 用扩展 ASM2d 复现 Girona 污水厂的 N₂O 排放
+sidebar_label: Girona 污水厂
+description: 对照 Girona 污水厂三天的 N₂O 排放和七个生化池的氮浓度，比较 SIMPO、论文模拟线与现场实测点，并检验两条处理线分流不均时的总排放。
+---
+
+import projectLinks from '@site/src/data/solis2022ProjectLinks.json';
+import dataSetLinks from '@site/src/data/solis2022DataSetLinks.json';
+import PublicResultLink from '@site/src/components/PublicResultLink';
+import styles from '@site/src/components/CurveMetrics/styles.module.css';
+import Results from '@site/src/components/Solis2022/Results';
+import Comparison, {Flowsheet} from '@site/src/components/Solis2022';
+import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment';
+
+<PreviewFragment />
+
+# 用扩展 ASM2d 复现 Girona 污水厂的 N₂O 排放
+
+> Solís, B., Guisasola, A., Pijuan, M., Corominas, L. & Baeza, J. A. (2022). [Systematic calibration of N₂O emissions from a full-scale WWTP including a tracer test and a global sensitivity approach](https://doi.org/10.1016/j.cej.2022.134733). *Chemical Engineering Journal*, 435, 134733.
+
+西班牙 Girona 污水厂有两条并联的五段 Bardenpho 处理线。2017 年 7 月 18–20 日，研究人员在其中一条线的七个生化池取水样，并在前三个好氧池收集气体，测量氧化亚氮（N₂O）排放。下面是 SIMPO 中单条处理线的 DataSet 流程图。
+
+<Flowsheet alt="Girona 单线流程。初沉出水依次通过 ANA1、ANX1、AER1 至 AER3、ANX2 和 AER4 后进入二沉池 Sec。AER3 的混合液回流至 ANX1，二沉池底流分为排泥和返回 ANA1 的污泥。" />
+
+:::info[SIMPO 资料库 · Solís 等（2022）]
+
+[生化模型 ASM2d–N₂O #2292 v1](https://dash.simpowater.com/dashboard/biomodels/public/name/Solis2022_Girona_ASM2d_N2O/id/2292/did/2291?lang=zh-CN) · [三组公开项目、数据集与重跑步骤](#replay)
+
+:::
+
+**能重现论文里的排放曲线，就能解释现场变化吗？** 前三个好氧池 72 h 累计排放按氮计，SIMPO 算得 **7.62 kg**，比作者模拟线的 **8.05 kg** 低约 5.4%。但在第 24–36 h，现场排放几乎为零，两套模型都高估了这段时间的排放。
+
+| 原图 | 可复现程度 | 决定结果的条件 |
+| --- | --- | --- |
+| [图 6 · 排放速率](#fig6) | AER2 最接近作者曲线，对作者的 NSE 为 0.823，对实测为 0.460。 | 用 112 个原采样点核对排放，保留低排放时段。 |
+| [图 7 · 进水分配](#fig7) | 分流从 50/50 改为 40/60 后，双线合计变化约 1%。 | 假定供氧充足，两条线都能维持原有溶解氧（DO）时序。 |
+| [图 5 · 池内水质](#fig5) | 前三个好氧池的氨氮走势接近作者曲线，硝酸盐氮偏低。 | 进水氨氮、回流和各池 DO 均按同期记录重建。 |
+| [补图 S8 · 生成途径](#figs8) | AER1 中硝化菌反硝化的平均贡献接近，逐时变化有偏差。 | 比较各途径在液相 N₂O 总生成速率中的占比。 |
+
+[汇总比较与分析](#summary) · [复现偏差与原因](#reproduction-gaps) · [模型参数与假设](#parameters) · [Dash 公开项目与重跑步骤](#replay)
+
+## 怎样读这些图？ {#comparison}
+
+作者模拟线来自[论文原图](https://ddd.uab.cat/pub/artpub/2022/256264/1-s2.0-S1385894722002418-main.pdf)和 [Solís 的博士论文](https://hdl.handle.net/10803/674425)。排放实测点取自图 6，水质实测点取自[补充材料](https://ars.els-cdn.com/content/image/1-s2.0-S1385894722002418-mmc1.docx)的图 S2–S4。读图值有误差。图 7 和补图 S8 只有模拟结果。
+
+拖动时间游标，查看各池在同一时刻的数值。图 5 和图 6 可以切换实测点的显示，点击池名对应的 SIMPO 结果链接可在 Dash 查看单池曲线。各组图下方可下载当前曲线，[汇总表](#summary)下方可下载全部配对数据。
+
+**纳什效率系数（NSE）** 越接近 1，曲线越接近参照。负值表示预测的平方误差超过直接采用参照序列均值的误差。两条模拟线每 5 分钟取值，按 0–72 h 的 73 个整点计算 NSE。对实测评分时，只比较同一池、同一指标在采样时刻的值。
+
+## 图 6 · 哪个好氧池的排放最接近原文？ {#fig6}
+
+研究人员用三个集气罩轮流接入同一台分析仪。AER1、AER2、AER3 分别有 37、37、38 个实测点，各池采样时间不同。图中速率按 N₂O 中氮的质量计，单位为 kg N₂O-N/d。
+
+<Comparison panel="emissions" />
+
+**AER2 的两条模拟线最接近。** 在该池的 37 个实测点上，SIMPO 和作者模拟的 NSE 分别为 0.460、0.434。移到第 24–36 h，可以看到三池共有 30 个实测点，逐点均值只有约 0.019 kg N₂O-N/d，作者模拟和 SIMPO 在对应时刻的均值分别为 0.765 和 0.735 kg N₂O-N/d。
+
+这 30 个点全部参与评分。仪器故障造成的空白时段没有补点。第 0 h 只展示两条模拟线的起始值。72 h 累计排放由三条速率曲线积分后相加，现场采样无法给出同样完整的累计值。
+
+## 图 7 · 分流不均会增加全厂排放吗？ {#fig7}
+
+把单线进水份额从 50% 提高到 60%，该线负荷和排放随之上升。另一条线只承担 40% 的进水，排放也随之下降。图中默认显示双线合计，可切换到单线排放，查看各自的变化。
+
+<Comparison panel="split" />
+
+按四个好氧池合计，SIMPO 的双线日均排放从 **6.55** 变为 **6.62 kg N₂O-N/d**，作者曲线从约 **6.31** 变为 **6.37 kg N₂O-N/d**。论文正文把两组总量都概括为约 6.3。考虑到读图误差，能复现的结论是总量变化很小，前提是鼓风机有能力维持原有 DO。
+
+作者未说明图 7 是否计入 AER4。只计前三池时，SIMPO 双线日均值从 5.08 变为 5.12 kg N₂O-N/d。两种算法都支持同一趋势，但无法用图 7 减去图 6 来推算 AER4。排放因子按每个时刻的双线排放速率除以同期进水凯氏氮（TKN）负荷，换算为百分数。
+
+## 图 5 · 氨氮吻合，硝酸盐氮也吻合吗？ {#fig5}
+
+切换七个池，分别对照氨氮、硝酸盐氮和亚硝酸盐氮。以 AER2 为例，SIMPO 对作者氨氮曲线的 NSE 为 0.866，对硝酸盐氮曲线则为 −0.275。
+
+<Comparison panel="water" />
+
+AER2 的硝酸盐氮在采样时刻平均为 2.78 mg N/L，作者模拟为 4.67 mg N/L，SIMPO 为 3.93 mg N/L。**SIMPO 低于作者曲线，但两者都高于实测。** 换到第二缺氧池 ANX2，10 个亚硝酸盐氮实测点的均值仅为 0.025 mg N/L，作者模拟和 SIMPO 分别为 0.351 和 0.570 mg N/L。
+
+## 补图 S8 · N₂O 通过哪些途径生成？ {#figs8}
+
+水中的 N₂O 可以随混合液进入下一个池，也可以继续被还原或随曝气逸出。图 6 比较逸出水面的量，补图 S8 则追踪池内的生成过程。这里将每条途径的正向生成速率除以同一时刻的总生成速率。图 5–7 采用 Dash 保存的动态输出。补图 S8 基于同一工况在本地运行 SIMPO 时保存的反应速率。
+
+<Comparison panel="pathways" />
+
+AER1 以硝化菌反硝化（ND）为主。对图中占比按时间求平均，作者曲线约为 **74.0%**，SIMPO 约为 **74.4%**。第 14 h 两者却相差约 71 个百分点。正文报告的 82% 无法由图上的时间均值核实。
+
+在 AER3，反硝化（DEN）的贡献增加，作者曲线的时间均值约为 46.7%，SIMPO 约为 37.1%。这里的 DEN 包括异养菌和聚磷菌的反硝化。硝化菌硝化（NN）在三个池中的平均贡献都较小。
+
+## 如何在 SIMPO 中重跑？ {#replay}
+
+| 论文图号 | Dash 公开项目 | 公开数据集 | 72 h 动态输出 |
+| --- | --- | --- | --- |
+| [图 5](#fig5)、[6](#fig6)、[7](#fig7)、[S8](#figs8) | <PublicResultLink project={projectLinks.q50} target="E_N2O" panel="图 6" label="单线 50% · #9511"/> | <a href={dataSetLinks.q50 + "?lang=zh-CN"} target="_blank" rel="noopener noreferrer">进水 50% · #9018</a> | 977 个时刻，含 112 个实测时刻 |
+| [图 7](#fig7) | <PublicResultLink project={projectLinks.q40} target="E_N2O" panel="图 7" label="单线 40% · #9510"/> | <a href={dataSetLinks.q40 + "?lang=zh-CN"} target="_blank" rel="noopener noreferrer">进水 40% · #9016</a> | 865 个时刻，无对应实测 |
+| [图 7](#fig7) | <PublicResultLink project={projectLinks.q60} target="E_N2O" panel="图 7" label="单线 60% · #9512"/> | <a href={dataSetLinks.q60 + "?lang=zh-CN"} target="_blank" rel="noopener noreferrer">进水 60% · #9017</a> | 865 个时刻，无对应实测 |
+
+1. 登录 Dash，打开上表中的项目并[克隆到个人资源库](../Tutorials/Project/Create.mdx)。每个项目已保存该工况预热 300 天后的初值。保留初值，直接启动动态模拟。
+2. 选择[模拟（SIM）](../Tutorials/Project/Calculation/Simulation.mdx)，设为 72 h、前向欧拉法（Forward Euler）、线性插值、步长容差 **0.02%**、输出分辨率 **100%**。保留四个好氧池的 DO 约束及各池的吹脱系数等输入。排放实测点只用于对照。
+3. 选择各好氧池的 `E_N2O` 查看排放速率。水质指标选 `S_NH4`、`S_NO3` 和 `S_NO2`。50% 项目含 865 个整五分钟时刻和 112 个排放采样时刻。三个项目都取相同的 865 个时刻绘图和积分，再从第 0 h 起每小时取值，计算对作者的 NSE。
+
+### 采用了哪些参数和假设？ {#parameters}
+
+| 设置 | 论文依据与 SIMPO 处理 |
+| --- | --- |
+| 生化池 | 单线七个完全混合池共 14,361 m³。ANA1 为 1,335 m³，ANX1 为 4,554 m³，AER1–3 各 1,929 m³，ANX2 为 1,276 m³，AER4 为 1,409 m³。水温取 24.4 °C。 |
+| 二沉池 | 原厂两线共用三座 5,332 m³ 二沉池。作者在示踪试验中用五个串联池描述水流。这里将一半总容积分给单线，用两区点沉淀池近似，出水区 6,398.4 m³，污泥区 1,599.6 m³，颗粒分离系数 0.9999。 |
+| 进水 | 示踪试验估计第一条线承接 49.33% 的进水，基准工况按 50% 计算。流量和 COD 取自图 S6，COD 分组参考表 S1。根据前 48 h 的 10 组配对样，将同期在线氨氮读数乘以 0.751185。 |
+| 回流与投药 | 采用 C 路内回流记录，混合液从 AER3 返回 ANX1。二沉池排泥暂取 540 m³/d，其余底流返回 ANA1。厂内投加铝酸钠，模型以金属氢氧化物等效量 184 kg/d 表示单线投药。 |
+| 曝气 | 按[同期监测记录](https://hdl.handle.net/10803/667738)重建四池 DO。AER1 采用 C 探头，均值约 1.21 mg/L，低于论文的 1.8 mg/L。尚无法确认各探头与原项目处理线的对应关系。 |
+
+扩展 ASM2d–N₂O 的反应式参考补充材料表 S5–S6 和 [Massara 等（2018）](https://doi.org/10.1016/j.cej.2017.10.119)。三个项目都沿用原文第 3.6 节的四个校准值。`uNOB` 为 0.674 d⁻¹，`qAOB_AMO` 为 5.517 g N/(g COD·d)，`KO2_NOB` 为 0.126 mg O₂/L，`KNO2_NOB` 为 0.126 mg N/L。
+
+**这三个项目只适用于给定工况。** 每组初值和动态吹脱系数都用外部 BDF 求解器预先计算。更改流量、池容、曝气或动力学参数时，需要重新计算这两项输入。
+
+## 汇总比较与分析 {#summary}
+
+下表后三列均为 NSE。第一列评分以作者模拟线为参照，后两列评分以相同的现场采样点为参照。作者曲线插值到采样时刻，SIMPO 取该时刻的动态输出。点击指标名可查看公开结果。
+
+<Results />
+
+共 411 组配对，含图 6 的 112 个排放点和图 5 的 299 个水质点。按图 6 的实测点重算作者曲线的均方根误差（RMSE），三池分别为 1.141、0.603、0.401 kg N₂O-N/d，与[原文表 3](https://ddd.uab.cat/pub/artpub/2022/256264/1-s2.0-S1385894722002418-main.pdf#page=10)一致。表 3 的 R² 按论文式 7 计算，定义与本页的 NSE 不同。
+
+### 复现偏差与原因 {#reproduction-gaps}
+
+以下 NSE 以作者曲线为参照，按 73 个整点计算。最大偏差在全部 865 个整五分钟时刻中查找，方向为 SIMPO 减去作者模拟值。图 7 采用双线 40/60、每线四个好氧池。
+
+<div className={styles.gaps}>
+
+| 原图与指标 | NSE | 最大偏差 | 原因与依据 |
+| --- | ---: | --- | --- |
+| [图 6 · AER1 排放](#fig6) | 0.676 | 0 h 高 1.03 kg N₂O-N/d | 作者曲线从零起步，SIMPO 保留预热终态。初始时刻没有排放实测值。 |
+| [图 6 · AER2 排放](#fig6) | 0.823 | 70 h 高 0.74 kg N₂O-N/d | 作者曲线降至 0.58 kg N₂O-N/d，SIMPO 仍为 1.32。最近的实测点在 70.25 h，约为 1.23。 |
+| [图 6 · AER3 排放](#fig6) | 0.708 | 22.17 h 低 0.43 kg N₂O-N/d | 第一天末尾，SIMPO 更接近低排放区间的实测值。 |
+| [图 7 · 双线合计](#fig7) | 0.725 | 14.17 h 低 4.88 kg N₂O-N/d | 这个时刻的四池合计仍低于作者曲线。原文未注明是否计入 AER4。 |
+| [图 5 · AER2 硝酸盐氮](#fig5) | −0.275 | 14.92 h 低 1.58 mg N/L | SIMPO 的全段均值比作者低 0.78 mg N/L。回流和 DO 仍有不确定性。 |
+| [图 5 · ANX2 亚硝酸盐氮](#fig5) | −13.106 | 19.33 h 高 0.33 mg N/L | 作者曲线波动小，持续高估会使 NSE 很低。采样时刻两套模型都高于实测均值。 |
+| [补图 S8 · AER1 的 ND](#figs8) | −0.542 | 14 h 低 70.96 个百分点 | 此时作者曲线约为 73.2%，SIMPO 仅为 2.2%。短时变化被时间平均掩盖。 |
+
+</div>
+
+<details>
+<summary>怎样从单池结果核对排放和生成途径？</summary>
+
+- **单池排放**　`E_N2O` 根据过程 P41 的液相吹脱速率和池容换算，单位为 kg N/d。`S_N2O` 是液相浓度。图 6 只取 AER1–3。
+- **双线合计**　先对所选好氧池求和。50/50 取 50% 项目的两倍，40/60 在每个时刻将 40% 和 60% 项目相加。
+- **生成途径**　各反应速率乘以 N₂O 的化学计量系数。ND 取 P35，NN 取 P34，DEN 汇总 P09、P13、P21 和 P26。分母只计正向生成，消耗和吹脱单独核算。
+
+**质量平衡核查**　计入约束项后，三组工况的氮、磷总量均通过动态平衡检查。按进水 40%、50%、60% 排列，溶解 N₂O 的相对残差为 0.072%、0.031%、0.103%，最后一组略超 0.1% 的容差。一氧化氮（`S_NO`）分别为 0.532%、0.586%、0.735%，均超出容差。解读短时生成途径时需留意这些偏差。
+
+</details>
+
+本案例只复算了 **2017 年 7 月的校准时段和分流情景**。示踪参数辨识、全局敏感性分析和重新寻优均未纳入本次复现。补充材料第 S8 节另用 2016 年 11 月的数据验证 AER2（图 S10），本页的补图 S8 只涉及生成途径。当前结果尚未经过该时段的独立验证。
