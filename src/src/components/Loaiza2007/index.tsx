@@ -1,4 +1,5 @@
 import React, {useId, useState} from 'react';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import PublicResultLink from '@site/src/components/PublicResultLink';
 import styles from '@site/src/components/NiYu2008/styles.module.css';
@@ -141,6 +142,18 @@ function Plot({k, index, select, showField, zh}: {
       <span>{zh ? 'SIMPO 对实测' : 'SIMPO vs data'}</span><strong>NSE {current.field}</strong>
     </div>
   </section>;
+}
+
+export function Flowsheet({alt}: {alt: string}) {
+  const src = useBaseUrl('/img/noreste/flowsheet.png');
+  const zh = useDocusaurusContext().i18n.currentLocale.startsWith('zh');
+  return (
+    <p className={local.flowsheet}>
+      <img src={src} alt={alt} width={2924} height={1030} />
+      <a href={src} target="_blank" rel="noopener noreferrer"
+        aria-label={zh ? '在新标签页打开流程图原图' : 'Open the full-size flowsheet in a new tab'} />
+    </p>
+  );
 }
 
 export default function Comparison({period}: {period: Period}) {

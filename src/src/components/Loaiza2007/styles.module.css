@@ -1,3 +1,11 @@
+.flowsheet {position: relative;}
+.flowsheet img {display: block; width: 100%; height: auto;}
+.flowsheet a {position: absolute; inset: 0; pointer-events: none;}
+/* The site zoom reserves 65px on either side, shrinking full-width images on phones. */
+@media (max-width: 996px) {
+  .flowsheet a {pointer-events: auto;}
+}
+
 .row + .row {border-top: 1px solid var(--rule);}
 
 .observed {
