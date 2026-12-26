@@ -109,6 +109,10 @@ AER1 以硝化菌反硝化（ND）为主。对图中占比按时间求平均，�
 
 扩展 ASM2d–N₂O 的反应式参考补充材料表 S5–S6 和 [Massara 等（2018）的原始模型](/resource/10.1016/j.cej.2017.10.119)（[论文](https://doi.org/10.1016/j.cej.2017.10.119)）。三个项目都沿用原文第 3.6 节的四个校准值。`uNOB` 为 0.674 d⁻¹，`qAOB_AMO` 为 5.517 g N/(g COD·d)，`KO2_NOB` 为 0.126 mg O₂/L，`KNO2_NOB` 为 0.126 mg N/L。
 
+[计量修订版 #2296 v2](https://dash.simpowater.com/dashboard/biomodels/public/name/Solis2022_Girona_ASM2d_N2O/id/2296/did/2291?lang=zh-CN) · [下载修订版工作簿](/files/massara-2018/Solis2022_Girona_ASM2d_N2O_v2.xlsx) · <a href="/files/massara-2018/Solis2022_Girona_ASM2d_N2O_v2.json" download>下载修订版 JSON</a>
+
+**计量修订对本案例的影响。** 三个公开项目均采用 BioModel #2292 v1，取 `fSI = 0`、`nG = 1`。在这组参数下，Massara 模型的三组计量修订不改变 Girona 的计量系数，因此本页的模拟曲线和 NSE 保持不变。
+
 **这三个项目只适用于给定工况。** 每组初值和动态吹脱系数都用外部 BDF 求解器预先计算。更改流量、池容、曝气或动力学参数时，需要重新计算这两项输入。
 
 ## 汇总比较与分析 {#summary}

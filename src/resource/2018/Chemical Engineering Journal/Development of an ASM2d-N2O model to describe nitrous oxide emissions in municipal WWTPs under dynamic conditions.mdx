@@ -20,16 +20,26 @@ By Theoni Maria Massara, Borja Solís, Albert Guisasola, Evina Katsou and Juan A
 
 [A later application at the Girona wastewater treatment plant (Solís et al., 2022)](/docs/CaseStudy/Solis2022#parameters) draws on these reactions. The two studies use different layouts, influents and parameter values.
 
-[Paper catalog](/resource/Catalog?doi=10.1016%2Fj.cej.2017.10.119) · [BioModel #2294 v1](https://dash.simpowater.com/dashboard/biomodels/public/name/Massara2018_ASM2d_N2O/id/2294/did/2293?lang=en-US) · [Download workbook](/files/massara-2018/Massara2018_ASM2d_N2O.xlsx) · <a href="/files/massara-2018/Massara2018_ASM2d_N2O.json" download>Download JSON</a> · [Accepted manuscript](https://bura.brunel.ac.uk/handle/2438/18297)
+[Paper catalog](/resource/Catalog?doi=10.1016%2Fj.cej.2017.10.119) · [BioModel #2295 v2](https://dash.simpowater.com/dashboard/biomodels/public/name/Massara2018_ASM2d_N2O/id/2295/did/2293?lang=en-US) · [Download revised workbook](/files/massara-2018/Massara2018_ASM2d_N2O_v2.xlsx) · <a href="/files/massara-2018/Massara2018_ASM2d_N2O_v2.json" download>Download revised JSON</a> · [Accepted manuscript](https://bura.brunel.ac.uk/handle/2438/18297)
 
 This model includes **24 components, 40 processes and 99 parameters**. Account for gas transfer separately in the plant simulation.
 
-**Why does the preview show a symbolic balance warning?** All 200 checks pass at the published defaults `fSI = 0` and `nG = 1`. Recheck the 12 flagged processes when changing either parameter.
+**Previous release** · [BioModel #2294 v1](https://dash.simpowater.com/dashboard/biomodels/public/name/Massara2018_ASM2d_N2O/id/2294/did/2293?lang=en-US) · [Download v1 workbook](/files/massara-2018/Massara2018_ASM2d_N2O.xlsx) · <a href="/files/massara-2018/Massara2018_ASM2d_N2O.json" download>Download v1 JSON</a>
 
 <PaperCatalog
   doi="10.1016/j.cej.2017.10.119"
-  modelPreview="https://dash.simpowater.com/dashboard/biomodels/iframe/public/name/Massara2018_ASM2d_N2O/id/2294/did/2293"
+  modelPreview="https://dash.simpowater.com/dashboard/biomodels/iframe/public/name/Massara2018_ASM2d_N2O/id/2295/did/2293"
 />
+
+**SIMPO stoichiometric corrections**
+
+The revised files address three inconsistencies in the authors’ supplementary workbook, on the `Continuity check` sheet. SIMPO retains the 40 rate expressions and all 99 parameter values. In v1, the symbolic balance check flagged 12 processes.
+
+1. **P01–P04 · Hydrolysis.** The v1 coefficients omit nitrogen and phosphorus retained in soluble inert COD (`S_I`). Subtract `fSI*iNSI` from the `S_NH4` coefficient and `fSI*iPSI` from the `S_PO4` coefficient. Recalculate alkalinity (`S_ALK`).
+2. **P07–P10 · Anoxic heterotrophic growth.** The substrate coefficient uses the anoxic yield, but v1 credits nitrogen and phosphorus using the aerobic yield. Replace `1/YH` with `1/(YH*nG)` in the nutrient terms for `S_F` and recalculate `S_ALK`.
+3. **P24–P27 · Anoxic growth of phosphorus-accumulating organisms.** Change the `X_PHA` coefficient from `-1/YPAO` to `-1/(YPAO*nG)` and recalculate `X_TSS`. The later model in [Solís’s doctoral thesis, Table A2.5](https://ddd.uab.cat/pub/tesis/2021/hdl_10803_674425/bsd1de1.pdf#page=192) uses the same PHA coefficient.
+
+**When does the change matter?** All 960 coefficients match v1 at the published defaults. Setting only `nG = 0.9`, as in Section 2.5 of the paper, leaves 12 failed checks across eight processes in v1. The revised model passes all 200 symbolic checks for theoretical oxygen demand, nitrogen, phosphorus, charge and suspended solids.
 
 <Tabs>
 
@@ -138,7 +148,7 @@ A field test could track a single ammonium load change using synchronized record
 
 **Check the free nitrous acid convention.** Process 35 on page 13 of the supplement uses 47/14 to convert nitrogen mass to HNO₂ mass. Page 5 labels the half-saturation constant on a nitrogen basis. The model preserves the printed expression and the numerical value 0.004. At 20 °C and pH 7, `fFNA` is approximately 0.000861. Recalculate it if either condition changes. The inhibition term in processes 9, 13, 21 and 26 uses squared nitric oxide concentration, written as `S_NO**2`.
 
-**Balance and depletion checks.** We checked 960 reaction coefficients and 120 composition coefficients against the authors’ workbook. Changing `fSI` can affect N and P balances in processes 1–4. Changing `nG` can affect N and P in processes 7–10 and COD in processes 24–27. Processes 31, 33 and 34 can continue to consume alkalinity at zero, and process 36 can still assimilate ammonium. Check for negative concentrations at low levels.
+**Balance and depletion checks.** We checked 960 reaction coefficients and 120 composition coefficients at the defaults in the authors’ workbook. Both versions retain the original rate laws. Processes 31, 33 and 34 can continue to consume alkalinity at zero, and process 36 can still assimilate ammonium at zero ammonium concentration. Check for negative concentrations at low levels.
 
 **Keep each NOB parameter set together.** Figure 4 compares two sets. In addition to growth and decay rates, Part D of Section iii in the supplement gives a different oxygen half-saturation coefficient for each set.
 

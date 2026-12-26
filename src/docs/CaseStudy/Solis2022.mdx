@@ -109,6 +109,10 @@ Denitrification (DEN) accounts for a larger share in AER3, averaging 46.7% in th
 
 The extended ASM2d–N₂O reactions draw on supplementary Tables S5–S6 and [the original model by Massara et al. (2018)](/resource/10.1016/j.cej.2017.10.119) ([paper](https://doi.org/10.1016/j.cej.2017.10.119)). All three Projects use the four calibrated values from Section 3.6 of the paper. These are 0.674 d⁻¹ for `uNOB`, 5.517 g N/(g COD·d) for `qAOB_AMO`, 0.126 mg O₂/L for `KO2_NOB` and 0.126 mg N/L for `KNO2_NOB`.
 
+[Corrected BioModel #2296 v2](https://dash.simpowater.com/dashboard/biomodels/public/name/Solis2022_Girona_ASM2d_N2O/id/2296/did/2291?lang=en-US) · [Download v2 workbook](/files/massara-2018/Solis2022_Girona_ASM2d_N2O_v2.xlsx) · <a href="/files/massara-2018/Solis2022_Girona_ASM2d_N2O_v2.json" download>Download v2 JSON</a>
+
+**Effect of the stoichiometric corrections.** All three public Projects use BioModel #2292 v1 with `fSI = 0` and `nG = 1`. At these values, the three corrections to the Massara model leave the Girona coefficients unchanged, so the simulated curves and NSE scores on this page stay the same.
+
 **Each Project replays one fixed scenario.** An external BDF solver supplied the initial conditions and time-dependent stripping coefficients for each run. Recalculate both inputs when changing flow, tank volume, aeration or kinetics.
 
 ## Summary and analysis {#summary}

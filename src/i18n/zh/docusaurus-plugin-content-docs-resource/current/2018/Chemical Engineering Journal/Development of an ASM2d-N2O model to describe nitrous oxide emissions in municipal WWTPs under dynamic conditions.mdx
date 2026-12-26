@@ -22,16 +22,26 @@ DOI [10.1016/j.cej.2017.10.119](https://doi.org/10.1016/j.cej.2017.10.119)
 
 [后续应用 · Girona 污水处理厂（Solís 等，2022）](/docs/CaseStudy/Solis2022#parameters) 使用了这项研究的反应式。两篇论文的流程、进水和参数各有不同。
 
-[论文目录](/resource/Catalog?doi=10.1016%2Fj.cej.2017.10.119) · [BioModel #2294 v1](https://dash.simpowater.com/dashboard/biomodels/public/name/Massara2018_ASM2d_N2O/id/2294/did/2293?lang=zh-CN) · [下载模型工作簿](/files/massara-2018/Massara2018_ASM2d_N2O.xlsx) · <a href="/files/massara-2018/Massara2018_ASM2d_N2O.json" download>下载模型 JSON</a> · [作者稿](https://bura.brunel.ac.uk/handle/2438/18297)
+[论文目录](/resource/Catalog?doi=10.1016%2Fj.cej.2017.10.119) · [BioModel #2295 v2](https://dash.simpowater.com/dashboard/biomodels/public/name/Massara2018_ASM2d_N2O/id/2295/did/2293?lang=zh-CN) · [下载修订版工作簿](/files/massara-2018/Massara2018_ASM2d_N2O_v2.xlsx) · <a href="/files/massara-2018/Massara2018_ASM2d_N2O_v2.json" download>下载修订版 JSON</a> · [作者稿](https://bura.brunel.ac.uk/handle/2438/18297)
 
 该模型包含 **24 个组分、40 个反应过程和 99 个参数**。气液传质需在工艺模拟中另行计算。
 
-**如何看预览中的守恒警告？** 在原文默认值 `fSI = 0`、`nG = 1` 下，200 项守恒检查均通过。符号守恒提示涉及 12 个过程，调整这两个参数时需重新核对。
+**保留原版供核对** · [BioModel #2294 v1](https://dash.simpowater.com/dashboard/biomodels/public/name/Massara2018_ASM2d_N2O/id/2294/did/2293?lang=zh-CN) · [下载 v1 工作簿](/files/massara-2018/Massara2018_ASM2d_N2O.xlsx) · <a href="/files/massara-2018/Massara2018_ASM2d_N2O.json" download>下载 v1 JSON</a>
 
 <PaperCatalog
   doi="10.1016/j.cej.2017.10.119"
-  modelPreview="https://dash.simpowater.com/dashboard/biomodels/iframe/public/name/Massara2018_ASM2d_N2O/id/2294/did/2293"
+  modelPreview="https://dash.simpowater.com/dashboard/biomodels/iframe/public/name/Massara2018_ASM2d_N2O/id/2295/did/2293"
 />
+
+**SIMPO 计量修订说明**
+
+SIMPO 根据作者补充工作簿的 `Continuity check` 表修订了三组计量系数，保留全部 40 条速率式和 99 个参数值。 在 v1 中，符号守恒检查标记了 12 个过程。
+
+1. **P01–P04 水解。** v1 漏算了溶解性惰性有机物 `S_I` 携带的氮和磷。将 `S_NH4` 和 `S_PO4` 的系数分别减去 `fSI*iNSI` 和 `fSI*iPSI`，并重算碱度 `S_ALK` 的系数。
+2. **P07–P10 异养菌缺氧生长。** v1 按缺氧产率计算基质消耗，却按好氧产率计算基质带入的氮和磷。将 `S_F` 对应的氮磷补偿项中的 `1/YH` 改为 `1/(YH*nG)`，并重算 `S_ALK` 的系数。
+3. **P24–P27 聚磷菌缺氧生长。** 将 `X_PHA` 的系数从 `-1/YPAO` 改为 `-1/(YPAO*nG)`，并重算 `X_TSS` 的系数。[Solís 博士论文表 A2.5](https://ddd.uab.cat/pub/tesis/2021/hdl_10803_674425/bsd1de1.pdf#page=192) 的后续扩展模型也采用了这一 PHA 系数。
+
+**修订何时影响计算？** 按原文默认值计算，全部 960 个计量系数与 v1 相同。若像原文第 2.5 节那样只把 `nG` 改为 0.9，v1 有 8 个过程共 12 项检查未通过。修订版在理论需氧量、氮、磷、电荷和悬浮固体五个方面的 200 项符号守恒检查全部通过。
 
 <Tabs>
 
@@ -140,7 +150,7 @@ DOI [10.1016/j.cej.2017.10.119](https://doi.org/10.1016/j.cej.2017.10.119)
 
 **游离亚硝酸的单位有歧义。** 补充材料第 13 页的 P35 用 47/14 将氮质量换算为 HNO₂ 质量，第 5 页的半饱和常数却按氮标注。这里保留原式和 0.004 的数值。20 °C、pH 7 时，`fFNA` 约为 0.000861。改变温度或 pH 时需要重算。P9、13、21、26 的抑制项含一氧化氮浓度的平方，转录时写作 `S_NO**2`。
 
-**守恒与耗尽检查。** 按作者的 Excel 工作簿核对 960 个反应系数和 120 个组成系数。改变 `fSI` 会影响 P1–4 的氮磷平衡，改变 `nG` 会影响 P7–10 的氮磷平衡和 P24–27 的 COD 平衡。P31、33、34 缺少碱度耗尽限制，P36 缺少同化氨氮耗尽限制，低浓度下需检查负值。
+**守恒与耗尽检查。** 我们按作者工作簿的默认值核对了 960 个计量系数和 120 个组成系数。两个版本均保留原有速率式。P31、33、34 缺少碱度耗尽限制，P36 缺少同化氨氮耗尽限制，低浓度下需检查负值。
 
 **硝化参数要成组替换。** 图 4 比较两套 NOB 参数。除生长与衰减速率外，补充材料第 iii 节 D 表还给出两种氧半饱和常数。
 
