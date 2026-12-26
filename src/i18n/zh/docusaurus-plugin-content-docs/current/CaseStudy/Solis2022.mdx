@@ -24,11 +24,22 @@ import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment';
 
 :::info[SIMPO 资料库 · Solís 等（2022）]
 
-[生化模型 ASM2d–N₂O #2292 v1](https://dash.simpowater.com/dashboard/biomodels/public/name/Solis2022_Girona_ASM2d_N2O/id/2292/did/2291?lang=zh-CN) · [三组公开项目、数据集与重跑步骤](#replay)
+**ASM2d–N₂O**　[原版 v1（#2292）](https://dash.simpowater.com/dashboard/biomodels/public/name/Solis2022_Girona_ASM2d_N2O/id/2292/did/2291?lang=zh-CN) · [计量勘误版 v2（#2296）](https://dash.simpowater.com/dashboard/biomodels/public/name/Solis2022_Girona_ASM2d_N2O/id/2296/did/2291?lang=zh-CN)
+
+[三组公开项目、数据集与重跑步骤](#replay) · [校准前后参数对照表](#fit-parameters)
 
 :::
 
-**校准后，排放预测更准了吗？** 在前三个好氧池，校准 B 将前 48 h 的平均 NSE 从 **0.288** 提高到 **0.348**，最后 24 h 却从 **0.198** 降到 **0.166**。在[图 6](#fig6)切换两组校准结果，可以看到各池的变化方向并不一致。
+## 校准前后改了什么？ {#calibration}
+
+**校准前**沿用 Solís 等人已校准的论文参数，对应三个 Dash 公开项目使用的 v1。v2 修正了化学计量式，保留了这些参数。在这组参数下，v1 和 v2 给出相同的模拟结果。
+
+**校准 A 和 B** 都在 v2 上重新估计三个参数，进水、初始状态和溶解氧约束保持一致。两组都调整缺氧产率因子 `nG` 和 N₂O 还原因子 `nG5`，区别在于第三个参数。
+
+- **A 组**调整异养菌将硝酸盐还原为亚硝酸盐的速率因子 `nNO3_D`，从 0.28 降至 0.151。
+- **B 组**调整氨氧化菌通过反硝化生成 N₂O 的速率参数 `qAOB_N2O_ND`，从 1.301 升至 1.864 g N/(g COD·d)。
+
+[图 6](#fig6) 对照三个好氧池的 N₂O 排放实测值。**前 48 h 用于校准，B 组拟合最好**，三池平均 NSE 从校准前的 0.288 提高到 0.348，A 组为 0.324。**后 24 h 留作检验，A 组表现最好**，平均 NSE 从 0.198 提高到 0.210，B 组降至 0.166。
 
 | 原图 | SIMPO 校准前与论文的对照 | 决定结果的条件 |
 | --- | --- | --- |
@@ -51,7 +62,7 @@ import PreviewFragment from '@site/src/components/Tutorials/PreviewFragment';
 
 研究人员用三个集气罩轮流接入同一台分析仪。AER1、AER2、AER3 分别有 37、37、38 个实测点，各池采样时间不同。图中速率按 N₂O 中氮的质量计，单位为 kg N₂O-N/d。
 
-我们在单线承担 50% 进水的工况下，用前 48 h 的 78 个排放点校准，两组都以三池 NSE 的算术平均值为目标。最后 24 h 的 34 个点只用于检验。校准 B 在前 48 h 得分最高，因此默认显示这组曲线。[查看两组参数](#parameters)。
+我们在单线承担 50% 进水的工况下，用前 48 h 的 78 个排放点校准，两组都以三池 NSE 的算术平均值为目标。最后 24 h 的 34 个点只用于检验。校准 B 在前 48 h 得分最高，因此默认显示这组曲线。[查看两组参数](#fit-parameters)。
 
 <Comparison panel="emissions" />
 
@@ -117,9 +128,9 @@ AER1 以硝化菌反硝化（ND）为主。该途径占比的时间均值在作�
 
 [计量修订版 #2296 v2](https://dash.simpowater.com/dashboard/biomodels/public/name/Solis2022_Girona_ASM2d_N2O/id/2296/did/2291?lang=zh-CN) · [下载修订版工作簿](/files/massara-2018/Solis2022_Girona_ASM2d_N2O_v2.xlsx) · <a href="/files/massara-2018/Solis2022_Girona_ASM2d_N2O_v2.json" download>下载修订版 JSON</a>
 
-**校准前**指公开项目采用的原文参数。图 5–7 的校准前曲线取自 Dash。三个公开项目使用 BioModel #2292 v1，取 `fSI = 0`、`nG = 1`。在这些参数下，换用 #2296 v2 后计量系数逐项相同。
+### 校准前后参数对照表 {#fit-parameters}
 
-**校准 A 和 B** 使用修订版 #2296 v2，由本地 SimpoPro 通过 SCE-UA 分别评估 84 和 80 组参数。两组都调整缺氧产率因子 `nG` 和 N₂O 还原因子 `nG5`。A 组另调硝酸盐反硝化因子，B 组另调硝化菌反硝化生成 N₂O 的速率参数。
+图 5–7 的校准前曲线取自 Dash。三个公开项目均取 `fSI = 0`、`nG = 1`，此时 v1 和 v2 的计量系数逐项相同。下表中的 A、B 两组参数来自本地 SimpoPro 对 v2 的校准。SCE-UA 算法分别评估了 84 和 80 组参数组合。
 
 | 参数 | 校准前 | 校准 A | 校准 B |
 | --- | ---: | ---: | ---: |

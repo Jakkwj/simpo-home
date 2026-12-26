@@ -24,11 +24,22 @@ The Girona plant in Spain operates two parallel five-stage Bardenpho treatment l
 
 :::info[SIMPO library · Solís et al. (2022)]
 
-[ASM2d–N₂O BioModel #2292 v1](https://dash.simpowater.com/dashboard/biomodels/public/name/Solis2022_Girona_ASM2d_N2O/id/2292/did/2291?lang=en-US) · [Three public Projects, DataSets and replay steps](#replay)
+**ASM2d–N₂O** · [Original v1 (#2292)](https://dash.simpowater.com/dashboard/biomodels/public/name/Solis2022_Girona_ASM2d_N2O/id/2292/did/2291?lang=en-US) · [Corrected stoichiometry v2 (#2296)](https://dash.simpowater.com/dashboard/biomodels/public/name/Solis2022_Girona_ASM2d_N2O/id/2296/did/2291?lang=en-US)
+
+[Three public Projects, DataSets and replay steps](#replay) · [Parameter values before and after calibration](#fit-parameters)
 
 :::
 
-**Did calibration improve the emission predictions?** Across the first three aerobic tanks, calibration B raised mean NSE from **0.288** to **0.348** in the first 48 h. In the final 24 h, it fell from **0.198** to **0.166**. Switch between the two calibrations in [Figure 6](#fig6) to see how each tank responded.
+## What changed with calibration? {#calibration}
+
+**Original SIMPO** uses the parameters that Solís and colleagues calibrated in the paper. All three public Dash Projects use v1. Version 2 corrects the stoichiometric equations and retains the published parameter values. At these values, both versions give the same results.
+
+**Fits A and B** each re-estimate three parameters in v2 while keeping the influent, initial state and dissolved oxygen constraints fixed. Both adjust the anoxic yield factor `nG` and the N₂O reduction factor `nG5`. They differ in the third parameter.
+
+- **Fit A** lowers `nNO3_D`, the rate factor for heterotrophic reduction of nitrate to nitrite, from 0.28 to 0.151.
+- **Fit B** raises `qAOB_N2O_ND`, the rate parameter for N₂O production by ammonia-oxidizing bacteria during denitrification, from 1.301 to 1.864 g N/(g COD·d).
+
+[Figure 6](#fig6) compares the runs with measured N₂O emissions in three aerobic tanks. **B fit the first 48 h best.** Mean NSE across the tanks rose from 0.288 to 0.348 with B and to 0.324 with A. **A performed best in the final 24 h**, which were held out of the fit. Mean NSE rose from 0.198 to 0.210 with A and fell to 0.166 with B.
 
 | Paper figures | SIMPO before calibration vs. the paper | Key condition |
 | --- | --- | --- |
@@ -51,7 +62,7 @@ The plots show the original SIMPO run and calibration B together by default. Swi
 
 A single analyser sampled three gas collection hoods in turn. AER1, AER2 and AER3 have 37, 37 and 38 readings, respectively, at different times. Rates are expressed as the mass of nitrogen emitted as N₂O per day (kg N₂O-N/d).
 
-We fitted [two sets of parameters](#parameters) to the 78 emission readings in the first 48 h at 50% flow. Both fits maximized the arithmetic mean of the three tank NSE scores. We reserved the 34 readings in the final 24 h for testing. Calibration B appears by default because it scored highest in the first 48 h.
+We fitted [two sets of parameters](#fit-parameters) to the 78 emission readings in the first 48 h at 50% flow. Both fits maximized the arithmetic mean of the three tank NSE scores. We reserved the 34 readings in the final 24 h for testing. Calibration B appears by default because it scored highest in the first 48 h.
 
 <Comparison panel="emissions" />
 
@@ -117,9 +128,9 @@ The extended ASM2d–N₂O reactions draw on supplementary Tables S5–S6 and [t
 
 [Corrected BioModel #2296 v2](https://dash.simpowater.com/dashboard/biomodels/public/name/Solis2022_Girona_ASM2d_N2O/id/2296/did/2291?lang=en-US) · [Download v2 workbook](/files/massara-2018/Solis2022_Girona_ASM2d_N2O_v2.xlsx) · <a href="/files/massara-2018/Solis2022_Girona_ASM2d_N2O_v2.json" download>Download v2 JSON</a>
 
-**Before calibration** refers to the published parameter values in the three public Projects. The original SIMPO curves in Figures 5–7 come from Dash. All three Projects use BioModel #2292 v1 with `fSI = 0` and `nG = 1`. At those values, #2296 v2 gives identical stoichiometric coefficients.
+### Parameter values before and after calibration {#fit-parameters}
 
-**Calibrations A and B** used the corrected #2296 v2 locally in SimpoPro. The SCE-UA algorithm evaluated 84 parameter sets for A and 80 for B. Both fits adjusted the anoxic yield factor `nG` and the N₂O reduction factor `nG5`. A also adjusted the nitrate reduction factor and B the rate of N₂O production by nitrifier denitrification.
+The original SIMPO curves in Figures 5–7 come from Dash. All three public Projects use `fSI = 0` and `nG = 1`, at which every stoichiometric coefficient agrees between v1 and v2. Local SimpoPro runs fitted the two parameter sets below using v2. SCE-UA evaluated 84 combinations for A and 80 for B.
 
 | Parameter | Before calibration | Calibration A | Calibration B |
 | --- | ---: | ---: | ---: |
