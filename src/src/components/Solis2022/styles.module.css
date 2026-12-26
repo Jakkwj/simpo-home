@@ -34,3 +34,48 @@ i.band {display: inline-block; width: 1.35rem; height: .78rem; background: var(-
   color: var(--muted);
 }
 .footer button {margin: 0 0 0 auto; font-size: .78rem;}
+
+.calibrated {color: #2456c4;}
+:global([data-theme='dark']) .calibrated {color: #8eb8ff;}
+.boundary {stroke: var(--muted); stroke-width: 1; stroke-dasharray: 5 3;}
+i.boundary {height: 1rem; border-left: 1px dashed var(--muted);}
+
+.switcher {display: inline-flex; align-items: center; gap: .35rem;}
+.switcher button {
+  min-width: 2rem;
+  padding: .22rem .5rem;
+  border: 1px solid var(--rule);
+  border-radius: .3rem;
+  background: var(--paper);
+  color: inherit;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.switcher button[aria-pressed='true'] {color: white; background: #2456c4; border-color: #2456c4;}
+.switcher button:focus-visible {outline: 2px solid var(--ref); outline-offset: 2px;}
+
+.scores {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: baseline;
+  gap: .14rem .55rem;
+  margin-top: auto;
+  padding-top: .35rem;
+  border-top: 1px solid var(--grid);
+  color: var(--muted);
+  font-size: .73rem;
+}
+.scores strong, .scores b {text-align: right; white-space: nowrap; font-weight: 650;}
+.scores strong {color: var(--ifm-font-color-base);}
+.note {grid-column: 1 / -1; margin-top: .22rem; text-align: right;}
+
+table.summary {font-size: .82rem; overflow-x: auto;}
+.summary :is(th, td) {min-width: auto; padding: .48rem .55rem;}
+.summary thead th {text-align: center;}
+.summary thead tr:nth-child(2) th {
+  position: static;
+  white-space: nowrap;
+  background: inherit;
+  box-shadow: none;
+}

@@ -1,7 +1,7 @@
 ---
 title: Reproducing N₂O emissions at the Girona plant with extended ASM2d
 sidebar_label: Girona plant · ASM2d–N₂O
-description: Compare three days of SIMPO results with published N₂O emissions and nitrogen measurements in seven tanks at Girona, then test how an uneven flow split affects total emissions.
+description: Compare SIMPO before and after calibration with Girona measurements and published curves. Check emissions on the final day and under different flow splits.
 ---
 
 import projectLinks from '@site/src/data/solis2022ProjectLinks.json';
@@ -28,9 +28,9 @@ The Girona plant in Spain operates two parallel five-stage Bardenpho treatment l
 
 :::
 
-**How much of the measured variation do the models capture?** Over 72 hours, the first three aerobic tanks emitted **7.62 kg** of nitrogen as N₂O in SIMPO, about 5.4% below the **8.05 kg** obtained from the authors’ curves. Between hours 24 and 36, however, both models overpredicted emissions when the readings were close to zero.
+**Did calibration improve the emission predictions?** Across the first three aerobic tanks, calibration B raised mean NSE from **0.288** to **0.348** in the first 48 h. In the final 24 h, it fell from **0.198** to **0.166**. Switch between the two calibrations in [Figure 6](#fig6) to see how each tank responded.
 
-| Paper figures | Agreement | Key condition |
+| Paper figures | SIMPO before calibration vs. the paper | Key condition |
 | --- | --- | --- |
 | [Fig. 6 · Emission rates](#fig6) | AER2 has the closest match to the paper, with an NSE of 0.823 against the published curve and 0.460 against measurements. | All 112 samples count, including those in the low-emission interval. |
 | [Fig. 7 · Flow split](#fig7) | Combined emissions change by about 1% when the split changes from 50/50 to 40/60. | Both lines have enough air to maintain the original dissolved oxygen (DO) profiles. |
@@ -43,7 +43,7 @@ The Girona plant in Spain operates two parallel five-stage Bardenpho treatment l
 
 The simulation curves were digitized from the [journal article](https://ddd.uab.cat/pub/artpub/2022/256264/1-s2.0-S1385894722002418-main.pdf) and [Solís’s doctoral thesis](https://hdl.handle.net/10803/674425). Emission measurements come from Figure 6 and water samples from Figures S2–S4 of the [supplementary material](https://ars.els-cdn.com/content/image/1-s2.0-S1385894722002418-mmc1.docx). Reading values from figures introduces uncertainty. Figures 7 and S8 contain simulation results only.
 
-Drag the time cursor to compare values at the same instant. In Figures 5 and 6, toggle the sample markers or select **SIMPO** to open the tank and variable in Dash. Download the displayed curves below each group or get all paired values below the [summary table](#summary).
+The plots show the original SIMPO run and calibration B together by default. Switch to calibration A, toggle the published curves or drag the cursor to compare values at the same instant. Figures 5 and 6 also let you toggle the sample markers. Dash links open the original public results. The CSV below each group includes the A and B predictions and each prediction’s difference from the original SIMPO run. Download all paired values below the [summary table](#summary).
 
 **Nash–Sutcliffe efficiency (NSE)** approaches 1 as predictions approach the reference. A negative value means squared error exceeds that of predicting the reference mean. Curves are plotted at five-minute intervals. Comparisons between simulations use the 73 hourly values from hour 0 to hour 72. Comparisons against measurements use the sampling times for each tank and variable.
 
@@ -51,43 +51,49 @@ Drag the time cursor to compare values at the same instant. In Figures 5 and 6, 
 
 A single analyser sampled three gas collection hoods in turn. AER1, AER2 and AER3 have 37, 37 and 38 readings, respectively, at different times. Rates are expressed as the mass of nitrogen emitted as N₂O per day (kg N₂O-N/d).
 
+We fitted [two sets of parameters](#parameters) to the 78 emission readings in the first 48 h at 50% flow. Both fits maximized the arithmetic mean of the three tank NSE scores. We reserved the 34 readings in the final 24 h for testing. Calibration B appears by default because it scored highest in the first 48 h.
+
 <Comparison panel="emissions" />
 
-**The two curves agree most closely in AER2.** Against its 37 measurements, SIMPO scores an NSE of 0.460 and the published model scores 0.434. Look at hours 24–36. The 30 readings across the three tanks average just 0.019 kg N₂O-N/d. At the corresponding times, the authors’ predictions average 0.765 kg N₂O-N/d and SIMPO averages 0.735 kg N₂O-N/d.
+**Predictions improved in AER2 but worsened in AER1.** Over 72 h, NSE against AER2 measurements rose from 0.460 before calibration to 0.483 with A and 0.502 with B. The authors’ model scored 0.434. In AER1, NSE fell from 0.225 to 0.205 and 0.171, respectively. Calibration A raised the three-tank mean NSE from 0.288 to 0.324 in the first 48 h and from 0.198 to 0.210 in the final 24 h. Most of the final-day gain came from AER3.
 
-All 30 readings contribute to the scores. The gap caused by an instrument failure remains empty. At hour 0 only the two simulations have initial values. Integrating the three rate curves and adding the results gives the 72-hour totals. The field measurements do not cover the entire period.
+**Both fits still overpredict low emissions.** The 30 readings across the three tanks at hours 24–36 averaged just 0.019 kg N₂O-N/d. At the same times, the authors’ predictions averaged 0.765 kg N₂O-N/d. The SIMPO mean fell from 0.735 before calibration to 0.688 with A and 0.627 kg N₂O-N/d with B.
+
+All 30 readings contribute to the scores. The gap caused by an instrument failure remains empty. Hour 0 supplies initial values only. Integrating the three original SIMPO curves gives **7.62 kg** of nitrogen as N₂O over 72 h, about 5.4% below the **8.05 kg** from the authors’ curves. Field sampling does not cover the entire period.
 
 ## Figure 7 · Does an uneven flow split increase total emissions? {#fig7}
 
-Increasing one line’s share of the inflow from 50% to 60% increases its load and emissions. The second line receives the remaining 40% and emits less. The plots show the combined totals by default. Switch to individual lines to see how much each contributes.
+Increasing one line’s share of the inflow from 50% to 60% leaves 40% for the other line. The plots show both lines combined by default. Switch to individual lines to see how much each contributes. We applied the parameters fitted at 50% flow to simulate 40% and 60% flow with each calibration. Neither scenario has corresponding field measurements.
 
 <Comparison panel="split" />
 
-Including all four aerobic tanks, mean daily emissions across both lines change from **6.55** to **6.62 kg N₂O-N/d** in SIMPO. The authors’ curves give about **6.31** and **6.37 kg N₂O-N/d**. The paper summarizes both cases as about 6.3. Within the precision of the digitized curves, the conclusion is that the total changes little, provided the blowers can maintain the original DO profiles.
+**Changing the flow split still shifts total emissions by only about 1%, but both calibrations move the totals further from the authors’ estimates.** As the split changes from 50/50 to 40/60, the authors’ curves give combined daily means of about **6.31** and **6.37 kg N₂O-N/d**. The paper summarizes both as about 6.3. Counting four aerobic tanks per line, SIMPO predicts an increase from **6.55** to **6.62** before calibration, from **5.82** to **5.86** with A and from **5.22** to **5.26 kg N₂O-N/d** with B. All scenarios assume that the blowers can maintain the original DO profiles.
 
-The paper leaves the inclusion of AER4 in Figure 7 unspecified. Counting only the first three tanks gives 5.08 and 5.12 kg N₂O-N/d in SIMPO. The trend holds under both assumptions. Subtracting Figure 6 from Figure 7 cannot establish the AER4 profile. At each time, the emission factor is the combined emission rate divided by the incoming total Kjeldahl nitrogen (TKN) load, expressed as a percentage.
+The paper leaves the inclusion of AER4 in Figure 7 unspecified. Counting only the first three tanks gives 5.08 and 5.12 kg N₂O-N/d in SIMPO before calibration. The trend holds under both assumptions. Subtracting Figure 6 from Figure 7 cannot establish the AER4 profile. At each time, the emission factor is the combined emission rate divided by the incoming total Kjeldahl nitrogen (TKN) load, expressed as a percentage.
 
 ## Figure 5 · Does agreement on ammonia extend to nitrate? {#fig5}
 
-Select any of the seven tanks to compare ammonia, nitrate and nitrite. In AER2, SIMPO scores an NSE of 0.866 against the published ammonia curve and −0.275 against the nitrate curve.
+Select any of the seven tanks to compare ammonia, nitrate and nitrite. We excluded all 299 water samples from both fits. In AER2, SIMPO before calibration scores an NSE of 0.866 against the published ammonia curve and −0.275 against the nitrate curve.
 
 <Comparison panel="water" />
 
-At the sampling times in AER2, nitrate averaged 2.78 mg N/L in the samples, 4.67 mg N/L in the paper and 3.93 mg N/L in SIMPO. **SIMPO predicts less nitrate than the authors, yet both models exceed the measurements.** In the second anoxic tank, ANX2, the ten nitrite readings averaged just 0.025 mg N/L. The authors’ model and SIMPO gave 0.351 and 0.570 mg N/L, respectively.
+**Nitrate remains high even where the emission fit improves.** In AER2, nitrate averaged 2.78 mg N/L in the samples and 4.67 mg N/L in the authors’ simulation. At the same times, SIMPO gave 3.93 mg N/L before calibration, 3.98 with A and 3.92 with B.
+
+In the second anoxic tank, ANX2, the ten nitrite readings averaged just 0.025 mg N/L. The authors’ model gave 0.351 mg N/L. The SIMPO mean fell from 0.570 mg N/L before calibration to 0.341 with A and remained close to the original at 0.568 with B.
 
 ## Figure S8 · Which pathways produce N₂O? {#figs8}
 
-Dissolved N₂O can travel to the next tank with the mixed liquor, undergo further reduction or escape during aeration. Figure 6 tracks emissions to the air. Figure S8 tracks production in the liquid by dividing each pathway’s gross production rate by the total gross production rate at the same instant. Figures 5–7 use the saved Dash simulation outputs. Figure S8 uses reaction rates from a local SIMPO run under the same conditions.
+Dissolved N₂O can travel to the next tank with the mixed liquor, undergo further reduction or escape during aeration. Figure 6 tracks emissions to the air. Figure S8 uses reaction rates from local runs under the same conditions before and after calibration. Each curve shows a pathway’s gross production rate as a fraction of the total gross production rate in the liquid at that instant.
 
 <Comparison panel="pathways" />
 
-Nitrifier denitrification (ND) dominates in AER1. Its contribution averages **74.0%** over time in the published curve and **74.4%** in SIMPO. At hour 14 the two shares differ by about 71 percentage points. The time average of the plotted curve does not explain the 82% reported in the text.
+Nitrifier denitrification (ND) dominates in AER1. Its share averages **74.0%** over time in the published curve and **74.4%** in SIMPO before calibration. Calibration A lowers the mean to **73.8%** and B raises it to **80.2%**. Despite the close agreement in the original means, the published and original SIMPO shares differ by about 71 percentage points at hour 14. The time average of the published curve does not explain the 82% reported in the text.
 
-Denitrification (DEN) accounts for a larger share in AER3, averaging 46.7% in the paper and 37.1% in SIMPO. Here DEN includes denitrification by heterotrophs and phosphorus-accumulating organisms. Nitrifier nitrification (NN) makes a smaller contribution in all three tanks.
+In AER3, the share of denitrification (DEN) averages 46.7% in the published curve. The SIMPO mean rises from 37.1% before calibration to 38.2% with A and falls to 32.0% with B. Here DEN includes denitrification by heterotrophs and phosphorus-accumulating organisms. Nitrifier nitrification (NN) makes a smaller contribution in all three tanks.
 
 ## How to replay the simulations in SIMPO {#replay}
 
-| Paper figures | Public Dash Project | Public DataSet | Dynamic output over 72 h |
+| Paper figures | Public Dash Project before calibration | Public DataSet | Dynamic output over 72 h |
 | --- | --- | --- | --- |
 | [Figs. 5](#fig5), [6](#fig6), [7](#fig7), [S8](#figs8) | <PublicResultLink project={projectLinks.q50} target="E_N2O" panel="Fig. 6" label="Single line 50% · #9511"/> | <a href={dataSetLinks.q50 + "?lang=en-US"} target="_blank" rel="noopener noreferrer">Flow 50% · #9018</a> | 977 times including 112 gas samples |
 | [Fig. 7](#fig7) | <PublicResultLink project={projectLinks.q40} target="E_N2O" panel="Fig. 7" label="Single line 40% · #9510"/> | <a href={dataSetLinks.q40 + "?lang=en-US"} target="_blank" rel="noopener noreferrer">Flow 40% · #9016</a> | 865 times, no samples |
@@ -111,13 +117,22 @@ The extended ASM2d–N₂O reactions draw on supplementary Tables S5–S6 and [t
 
 [Corrected BioModel #2296 v2](https://dash.simpowater.com/dashboard/biomodels/public/name/Solis2022_Girona_ASM2d_N2O/id/2296/did/2291?lang=en-US) · [Download v2 workbook](/files/massara-2018/Solis2022_Girona_ASM2d_N2O_v2.xlsx) · <a href="/files/massara-2018/Solis2022_Girona_ASM2d_N2O_v2.json" download>Download v2 JSON</a>
 
-**Effect of the stoichiometric corrections.** All three public Projects use BioModel #2292 v1 with `fSI = 0` and `nG = 1`. At these values, the three corrections to the Massara model leave the Girona coefficients unchanged, so the simulated curves and NSE scores on this page stay the same.
+**Before calibration** refers to the published parameter values in the three public Projects. The original SIMPO curves in Figures 5–7 come from Dash. All three Projects use BioModel #2292 v1 with `fSI = 0` and `nG = 1`. At those values, #2296 v2 gives identical stoichiometric coefficients.
 
-**Each Project replays one fixed scenario.** An external BDF solver supplied the initial conditions and time-dependent stripping coefficients for each run. Recalculate both inputs when changing flow, tank volume, aeration or kinetics.
+**Calibrations A and B** used the corrected #2296 v2 locally in SimpoPro. The SCE-UA algorithm evaluated 84 parameter sets for A and 80 for B. Both fits adjusted the anoxic yield factor `nG` and the N₂O reduction factor `nG5`. A also adjusted the nitrate reduction factor and B the rate of N₂O production by nitrifier denitrification.
+
+| Parameter | Before calibration | Calibration A | Calibration B |
+| --- | ---: | ---: | ---: |
+| `nG` | 1 | 0.99842733 | 0.99419882 |
+| `nG5` | 0.35 | 0.36212957 | 0.51465450 |
+| `nNO3_D` | 0.28 | 0.15054533 | 0.28 |
+| `qAOB_N2O_ND`, g N/(g COD·d) | 1.3008 | 1.3008 | 1.86442904 |
+
+The table rounds the fitted values. The simulations use full precision. To isolate the effect of parameter changes over 72 h, both calibrations keep each scenario’s original state after the 300-day warm-up, DO constraints and stripping coefficients. An external BDF solver supplied the initial states and stripping coefficients. Recalculate both for different operating conditions or longer forecasts.
 
 ## Summary and analysis {#summary}
 
-The last three columns report NSE. The first comparison uses the authors’ simulation as the reference. The other two compare each model with the same field samples. At each sampling time we interpolate the published curve and take the corresponding SIMPO output. Select a variable to open the public result.
+The table reports NSE over 72 h against the published simulations and the field samples. At each sampling time we interpolate the published curve and take the corresponding SIMPO output. Select a variable to open the original public result.
 
 <Results />
 
@@ -125,7 +140,7 @@ The 411 pairs include 112 emission samples from Figure 6 and 299 water samples f
 
 ### Reproduction gaps and causes {#reproduction-gaps}
 
-NSE uses the authors’ curves at the 73 hourly timestamps. The largest absolute differences are taken over all 865 five-minute timestamps. A positive difference means SIMPO is higher. Figure 7 uses the 40/60 split with four aerobic tanks per line.
+The table below compares SIMPO before calibration with the authors’ curves. NSE uses the 73 hourly timestamps. The largest absolute differences are taken over all 865 five-minute timestamps. A positive difference means SIMPO is higher. Figure 7 uses the 40/60 split with four aerobic tanks per line.
 
 <div className={styles.gaps}>
 
@@ -148,8 +163,8 @@ NSE uses the authors’ curves at the 73 hourly timestamps. The largest absolute
 - **Combined emissions**　Sum the selected aerobic tanks first. For 50/50, double the 50% Project’s result. For 40/60, add the 40% and 60% results at each timestamp.
 - **Production pathways**　Multiply each reaction rate by its N₂O stoichiometric coefficient. Use P35 for ND, P34 for NN and the sum of P09, P13, P21 and P26 for DEN. Only positive production enters the denominator. Consumption and stripping are counted separately.
 
-**Mass balance**　Nitrogen and phosphorus balances close in all three runs after accounting for constraints. At 40%, 50% and 60% flow, dissolved N₂O has relative residuals of 0.072%, 0.031% and 0.103%. The last slightly exceeds the 0.1% tolerance. Nitric oxide (`S_NO`) exceeds it in all three runs at 0.532%, 0.586% and 0.735%. Interpret short-term pathway estimates with care.
+**Mass balance before calibration**　Nitrogen and phosphorus balances close in all three runs after accounting for constraints. At 40%, 50% and 60% flow, dissolved N₂O has relative residuals of 0.072%, 0.031% and 0.103%. The last slightly exceeds the 0.1% tolerance. Nitric oxide (`S_NO`) exceeds it in all three runs at 0.532%, 0.586% and 0.735%. Interpret short-term pathway estimates with care.
 
 </details>
 
-This case covers **the July 2017 calibration period and the flow split scenarios**. It omits tracer parameter estimation, global sensitivity analysis and parameter optimization. Section S8 of the supplement reports a separate AER2 validation in November 2016 (Figure S10). Figure S8 covers production pathways only. The present reconstruction has yet to be tested against that independent period.
+This case covers **the 72 h campaign in July 2017 and the flow split scenarios**. A and B are additional fits. We did not repeat the authors’ tracer parameter estimation or global sensitivity analysis. The original study used the full 72 h, so the final day tests only the new fits within the same campaign. Section S8 of the supplement reports a separate AER2 validation in November 2016 (Figure S10). The present reconstruction has yet to be tested against that independent period.
